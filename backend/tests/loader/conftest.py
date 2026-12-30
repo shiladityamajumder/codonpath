@@ -4,6 +4,7 @@ import gzip
 import json
 from collections.abc import Callable, Iterator
 from datetime import date
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -14,33 +15,36 @@ from loader.database import Connection, connect
 from loader.downloads import SourceFile
 from loader.releases import Candidate, Release, Report
 from loader.sources import alphafold, clinvar, hgnc, mane, uniprot
-from tests.integration.conftest import database_url  # noqa: F401 - used as a fixture
 
 FIXTURES = Path(__file__).parent / "fixtures"
 RELEASED = date(2026, 12, 28)
 
 
+def make_source_file(folder: Path, name: str) -> SourceFile:
+    """A test file, compressed when the real one is."""
+    path = FIXTURES / name
+    if not name.startswith("hgnc"):
+        path = folder / f"{name}.gz"
+        path.write_bytes(gzip.compress((FIXTURES / name).read_bytes()))
+    return SourceFile(path, f"https://example.org/{name}", "checksum", RELEASED)
+
+
 @pytest.fixture
 def source_file(tmp_path: Path) -> Callable[[str], SourceFile]:
-    """A test file, compressed when the real one is."""
-
-    def make(name: str) -> SourceFile:
-        path = FIXTURES / name
-        if not name.startswith("hgnc"):
-            path = tmp_path / f"{name}.gz"
-            path.write_bytes(gzip.compress((FIXTURES / name).read_bytes()))
-        return SourceFile(path, f"https://example.org/{name}", "checksum", RELEASED)
-
-    return make
+    return partial(make_source_file, tmp_path)
 
 
 @pytest.fixture
-def connection(database_url: URL) -> Iterator[Connection]:  # noqa: F811
+def connection(database_url: URL) -> Iterator[Connection]:
     """The loader commits its work, so these tests empty the tables afterwards."""
     with connect(database_url.render_as_string(hide_password=False)) as connection:
         yield connection
-        connection.execute("DROP SCHEMA IF EXISTS incoming CASCADE")
-        connection.execute("TRUNCATE data_release, condition RESTART IDENTITY CASCADE")
+        empty_tables(connection)
+
+
+def empty_tables(connection: Connection) -> None:
+    connection.execute("DROP SCHEMA IF EXISTS incoming CASCADE")
+    connection.execute("TRUNCATE data_release, condition RESTART IDENTITY CASCADE")
 
 
 class Loaders:

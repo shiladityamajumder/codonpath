@@ -1,4 +1,4 @@
-"""One HTTP client for all public scientific services: same time limits, retries and errors."""
+"""One way to call public scientific services: same time limits, retries, pauses and errors."""
 
 import asyncio
 from http import HTTPStatus
@@ -8,6 +8,7 @@ import httpx2 as httpx
 
 from app.core.config import Settings
 from app.core.errors import NotFoundError, SourceTimeoutError, SourceUnavailableError
+from app.core.pause import Pause
 
 _RETRYABLE = {
     HTTPStatus.TOO_MANY_REQUESTS,
@@ -17,6 +18,8 @@ _RETRYABLE = {
     HTTPStatus.GATEWAY_TIMEOUT,
 }
 _MAX_WAIT_SECONDS = 5.0
+_FAILURES_BEFORE_PAUSE = 3
+_PAUSE_SECONDS = 30
 
 
 class SourceClient:
@@ -25,11 +28,31 @@ class SourceClient:
         self._client = client
         self._attempts = settings.source_max_retries + 1
         self._timeout = settings.source_timeout_seconds
+        self._pause = Pause(_FAILURES_BEFORE_PAUSE, _PAUSE_SECONDS)
 
-    async def get_json(self, url: str, params: dict[str, str | int] | None = None) -> Any:
-        response = await self._get(url, params or {})
-        if response.status_code == HTTPStatus.NOT_FOUND:
+    async def get_json(
+        self,
+        url: str,
+        params: dict[str, str | int] | None = None,
+        unknown: HTTPStatus = HTTPStatus.NOT_FOUND,
+    ) -> Any:
+        """`unknown` is the status this source uses for "we have no such record"."""
+        if self._pause.active:
+            raise SourceUnavailableError(f"{self._source} is not available right now.")
+        try:
+            answer = await self._ask(url, params or {}, unknown)
+        except SourceUnavailableError:
+            self._pause.record_failure()
+            raise
+        self._pause.record_success()
+        if answer is None:
             raise NotFoundError(f"{self._source} has no record for this request.")
+        return answer
+
+    async def _ask(self, url: str, params: dict[str, str | int], unknown: HTTPStatus) -> Any:
+        response = await self._get(url, params)
+        if response.status_code == unknown:
+            return None
         if not response.is_success:
             raise SourceUnavailableError(f"{self._source} is not available right now.")
         try:

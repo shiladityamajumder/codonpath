@@ -5,7 +5,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from loader import reference_variants, swap
-from loader.database import connection_url, copy_rows
+from loader.database import Connection, connection_url, copy_rows
 from loader.downloads import SourceFile
 from loader.releases import Release, Report
 from loader.sources.clinvar.files import Pieces, condition_rows, cut_into_pieces
@@ -18,6 +18,7 @@ _TABLES = (
     "clinvar_record",
     "condition",
     "clinvar_record_condition",
+    "condition_gene",
 )
 # Each process needs about 300 MB, and PostgreSQL does as much work as they do.
 _PARALLEL_PIECES = 4
@@ -48,6 +49,7 @@ def _load_pieces(release: Release, pieces: Pieces) -> Report:
     report = Report(loaded=total.loaded, skipped=pieces.skipped)
     report.skipped["repeated row"] += total.counts["repeated row"]
     _check_counts(report, pieces, total)
+    report.checks["genes_with_conditions"] = _count_genes_per_condition(release.connection)
 
     swap.add_indexes_and_links(release.connection, url, _TABLES)
     wrong = reference_variants.check(release.connection, schema="incoming")
@@ -60,6 +62,20 @@ def _load_pieces(release: Release, pieces: Pieces) -> Report:
                 f" (SELECT coalesce(max(id), 1) FROM {table}))"
             )
     return report
+
+
+def _count_genes_per_condition(connection: Connection) -> int:
+    return connection.execute(
+        "INSERT INTO incoming.condition_gene"
+        " (condition_id, gene_id, variant_count, pathogenic_count)"
+        " SELECT condition_id, gene_id, count(DISTINCT variant_id),"
+        " count(DISTINCT variant_id) FILTER"
+        " (WHERE kind = 'germline' AND classification_group = 'pathogenic')"
+        " FROM incoming.clinvar_record_condition"
+        " JOIN incoming.clinvar_record USING (variant_id, kind)"
+        " JOIN incoming.variant_consequence USING (variant_id)"
+        " JOIN transcript ON transcript.id = transcript_id GROUP BY condition_id, gene_id"
+    ).rowcount
 
 
 def _process_all(url: str, pieces: Pieces, release_id: int) -> PieceResult:

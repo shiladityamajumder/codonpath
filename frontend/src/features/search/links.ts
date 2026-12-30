@@ -1,15 +1,15 @@
-import type { Interpretation } from "@/lib/api/client";
+import type { SearchResult, Suggestion } from "@/lib/api/client";
 
-export const KIND_LABELS: Record<Interpretation["kind"], string> = {
+export const KIND_LABELS: Record<Suggestion["kind"], string> = {
   gene: "Gene",
   variant: "Variant",
   rsid: "Variant",
   protein: "Protein",
-  protein_change: "Protein change",
+  condition: "Condition",
 };
 
 /** The page for a search result, or null if that kind has no page yet. */
-export function pageFor({ kind, identifier }: Interpretation): string | null {
+export function pageFor({ kind, identifier }: Suggestion): string | null {
   const id = encodeURIComponent(identifier);
   switch (kind) {
     case "gene":
@@ -19,8 +19,19 @@ export function pageFor({ kind, identifier }: Interpretation): string | null {
       return `/variant/${id}`;
     case "protein":
       return `/protein/${id}`;
-    case "protein_change":
-      // Finding the variant behind a protein change needs the database (phase 4).
-      return null;
+    case "condition":
+      return null; // Planned with the new search page.
   }
+}
+
+/** The result to open at once: the text has one exact meaning, and it leads to one page. */
+export function onlyAnswer({ interpretations, suggestions }: SearchResult): string | null {
+  const [exact, ...otherMeanings] = interpretations;
+  if (!exact || otherMeanings.length > 0) return null;
+  if (exact.kind === "protein_change") {
+    const [variant, ...others] = suggestions;
+    return variant && others.length === 0 ? pageFor(variant) : null;
+  }
+  const { kind, identifier } = exact;
+  return pageFor({ kind, identifier, title: identifier, context: null, note: null });
 }

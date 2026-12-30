@@ -3,7 +3,7 @@ import type { components } from "./schema";
 
 type Schemas = components["schemas"];
 export type SearchResult = Schemas["SearchResult"];
-export type Interpretation = Schemas["Interpretation"];
+export type Suggestion = Schemas["Suggestion"];
 
 /** A failed request, with a message that is safe to show to the user. */
 export class ApiError extends Error {

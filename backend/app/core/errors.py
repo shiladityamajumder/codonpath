@@ -7,9 +7,10 @@ stable `code`, and never see internal details such as SQL or stack traces.
 from http import HTTPStatus
 
 import structlog
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import InterfaceError, OperationalError
 from starlette.exceptions import HTTPException
 
 from app.core.schemas import APIModel
@@ -50,6 +51,11 @@ class NotFoundError(AppError):
     code = "not_found"
 
 
+class TooManyRequestsError(AppError):
+    status = HTTPStatus.TOO_MANY_REQUESTS
+    code = "too_many_requests"
+
+
 class SourceUnavailableError(AppError):
     """A public database we depend on failed or returned something unusable."""
 
@@ -60,6 +66,14 @@ class SourceUnavailableError(AppError):
 class SourceTimeoutError(SourceUnavailableError):
     status = HTTPStatus.GATEWAY_TIMEOUT
     code = "source_timeout"
+
+
+class NotModifiedError(Exception):
+    """Not a failure: the browser already has the newest answer, so we send no body."""
+
+    def __init__(self, tag: str, cache_control: str) -> None:
+        super().__init__(tag)
+        self.headers = {"ETag": tag, "Cache-Control": cache_control}
 
 
 def _problem(request: Request, status: int, code: str, detail: str) -> JSONResponse:
@@ -77,10 +91,18 @@ def _problem(request: Request, status: int, code: str, detail: str) -> JSONRespo
     )
 
 
+async def _handle_not_modified(_: Request, error: NotModifiedError) -> Response:
+    return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=error.headers)
+
+
+def problem_response(request: Request, error: AppError) -> JSONResponse:
+    return _problem(request, error.status, error.code, error.message)
+
+
 async def _handle_app_error(request: Request, error: AppError) -> JSONResponse:
     if error.status >= HTTPStatus.INTERNAL_SERVER_ERROR:
         logger.error("request_failed", code=error.code, exc_info=error)
-    return _problem(request, error.status, error.code, error.message)
+    return problem_response(request, error)
 
 
 async def _handle_validation_error(request: Request, error: RequestValidationError) -> JSONResponse:
@@ -91,6 +113,16 @@ async def _handle_validation_error(request: Request, error: RequestValidationErr
 async def _handle_http_error(request: Request, error: HTTPException) -> JSONResponse:
     code = HTTPStatus(error.status_code).name.lower()
     return _problem(request, error.status_code, code, str(error.detail))
+
+
+async def _handle_database_error(request: Request, error: Exception) -> JSONResponse:
+    logger.error("database_unavailable", exc_info=error)
+    return _problem(
+        request,
+        HTTPStatus.SERVICE_UNAVAILABLE,
+        "database_unavailable",
+        "Our database is not available right now. Please try again in a minute.",
+    )
 
 
 async def _handle_unexpected_error(request: Request, error: Exception) -> JSONResponse:
@@ -105,6 +137,9 @@ async def _handle_unexpected_error(request: Request, error: Exception) -> JSONRe
 
 def register_error_handlers(app: FastAPI) -> None:
     app.exception_handler(AppError)(_handle_app_error)
+    app.exception_handler(NotModifiedError)(_handle_not_modified)
     app.exception_handler(RequestValidationError)(_handle_validation_error)
     app.exception_handler(HTTPException)(_handle_http_error)
+    for database_error in (OperationalError, InterfaceError, ConnectionError, TimeoutError):
+        app.exception_handler(database_error)(_handle_database_error)
     app.exception_handler(Exception)(_handle_unexpected_error)

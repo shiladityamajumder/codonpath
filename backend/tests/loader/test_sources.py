@@ -164,6 +164,20 @@ def test_clinvar_accounts_for_every_row(loaders: Loaders) -> None:
     assert any("sickle cell" in name.lower() for name in sickle[3])
 
 
+def test_counts_the_genes_of_each_condition(loaders: Loaders) -> None:
+    for load in (loaders.hgnc, loaders.mane, loaders.clinvar):
+        load()
+
+    [(symbol, variants, pathogenic)] = rows(
+        loaders.connection,
+        "SELECT symbol, variant_count, pathogenic_count FROM condition_gene"
+        " JOIN gene ON gene.id = gene_id JOIN condition ON condition.id = condition_id"
+        " WHERE condition.name = 'Sickle cell-hemoglobin SS disease'",
+    )
+    assert symbol == "HBB"
+    assert 1 <= pathogenic <= variants
+
+
 def test_a_failed_check_keeps_the_old_data(
     loaders: Loaders, monkeypatch: pytest.MonkeyPatch
 ) -> None:

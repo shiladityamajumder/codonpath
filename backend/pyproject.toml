@@ -35,6 +35,8 @@ markers = ["integration: needs PostgreSQL and Redis (docker compose up -d)"]
 
 [tool.coverage.run]
 branch = true
+# SQLAlchemy runs database calls in greenlets, and the test client runs the app in a thread.
+concurrency = ["greenlet", "thread"]
 source = ["app", "loader"]
 
 [tool.ruff]

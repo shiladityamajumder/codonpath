@@ -35,6 +35,15 @@ class Consequence(StrEnum):
 
 
 @dataclass(frozen=True, slots=True)
+class CodingEdit:
+    """Letters `start` up to, but not including, `end` of the coding sequence become `inserted`."""
+
+    start: int
+    end: int
+    inserted: str
+
+
+@dataclass(frozen=True, slots=True)
 class Effect:
     # Empty when we cannot tell, for example in genes that shift the reading frame on purpose.
     consequence: Consequence | None
@@ -46,6 +55,7 @@ class Effect:
     alt_amino_acid: str | None = None
     protein_position: int | None = None
     protein_change: ProteinChange | None = None
+    coding_edit: CodingEdit | None = None
     # False when the letter we were told to replace is not the letter in the transcript.
     reference_matches: bool | None = None
 
@@ -207,6 +217,7 @@ def _coding_effect(
         hgvs_p=_protein_name(protein, change, codon, last_codon),
         protein_position=(codon if change.changes_nothing else change.start) + 1,
         protein_change=change,
+        coding_edit=CodingEdit(start, end, edit.inserted),
         reference_matches=True,
     )
     if codon != last_codon or len(edit.removed) != len(edit.inserted):

@@ -53,9 +53,173 @@ export interface paths {
     };
     /**
      * Search
-     * @description Explain what the search text could refer to.
+     * @description Find genes, variants, proteins and conditions. Quick enough to use while typing.
      */
     get: operations["search_api_v1_search_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/genes/{symbol}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Gene
+     * @description A gene, its reference transcripts and exons, and the protein it makes.
+     *
+     *     Also finds a gene by a symbol it used to have. `symbol` in the answer is the current one.
+     */
+    get: operations["get_gene_api_v1_genes__symbol__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/genes/{symbol}/variants": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Variants
+     * @description The variants of a gene's main transcript, page by page.
+     */
+    get: operations["list_variants_api_v1_genes__symbol__variants_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/genes/{symbol}/variant-map": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Variant Map
+     * @description All variants of a gene in one small answer, for drawing them along the protein.
+     */
+    get: operations["get_variant_map_api_v1_genes__symbol__variant_map_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/variants/{variant_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Variant
+     * @description One letter change: what it does, and what ClinVar says about it.
+     *
+     *     Changes that ClinVar does not have are calculated, when they are inside a coding sequence.
+     */
+    get: operations["get_variant_api_v1_variants__variant_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/rsids/{rsid}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Rsid
+     * @description All letter changes that share one rsID. One rsID can mean several changes.
+     */
+    get: operations["get_rsid_api_v1_rsids__rsid__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/proteins/{accession}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Protein
+     * @description A protein: what it does, its parts, its properties and its predicted shape.
+     */
+    get: operations["get_protein_api_v1_proteins__accession__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/conditions/{key}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Condition
+     * @description A disease or trait, and the genes with variants reported for it.
+     */
+    get: operations["get_condition_api_v1_conditions__key__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/sources": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Sources
+     * @description Every source we use: its version, date, terms, and what we left out.
+     */
+    get: operations["list_sources_api_v1_sources_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -68,6 +232,239 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** AliasInfo */
+    AliasInfo: {
+      /** Alias */
+      alias: string;
+      kind: components["schemas"]["AliasKind"];
+    };
+    /**
+     * AliasKind
+     * @enum {string}
+     */
+    AliasKind: "previous" | "alternative";
+    /** AminoAcidInfo */
+    AminoAcidInfo: {
+      /** Code */
+      code: string;
+      /** Threeletter */
+      threeLetter: string;
+      /** Name */
+      name: string;
+      /** Sidechain */
+      sideChain: string;
+      charge: components["schemas"]["Charge"];
+      /** Ispolar */
+      isPolar: boolean;
+      /** Hydropathy */
+      hydropathy: number;
+      /** Massda */
+      massDa: number;
+    };
+    /**
+     * Charge
+     * @description Charge of the side chain at physiological pH (about 7.4).
+     * @enum {string}
+     */
+    Charge: "negative" | "positive" | "mostly_neutral" | "neutral";
+    /**
+     * ClassificationGroup
+     * @description Coarse groups for filters and colours. Not a classification of our own.
+     * @enum {string}
+     */
+    ClassificationGroup: "pathogenic" | "uncertain" | "benign" | "conflicting" | "other";
+    /**
+     * ClinvarAnswer
+     * @description What ClinVar says. The three kinds answer different questions and must not be mixed.
+     */
+    ClinvarAnswer: {
+      kind: components["schemas"]["ClinvarKind"];
+      /** Classification */
+      classification: string;
+      group: components["schemas"]["ClassificationGroup"];
+      /** Reviewstatus */
+      reviewStatus: string;
+      /** Stars */
+      stars: number;
+      /** Submittercount */
+      submitterCount: number | null;
+      /** Lastevaluated */
+      lastEvaluated: string | null;
+      /** Conditions */
+      conditions: components["schemas"]["ConditionRef"][];
+    };
+    /**
+     * ClinvarKind
+     * @description ClinVar answers three separate questions. Their answers must never be mixed.
+     * @enum {string}
+     */
+    ClinvarKind: "germline" | "somatic_impact" | "oncogenicity";
+    /** ClinvarSummary */
+    ClinvarSummary: {
+      /** Classification */
+      classification: string;
+      group: components["schemas"]["ClassificationGroup"];
+      /** Stars */
+      stars: number;
+    };
+    /** CodonInfo */
+    CodonInfo: {
+      /** Letters */
+      letters: string;
+      /** Aminoacid */
+      aminoAcid: string;
+    };
+    /**
+     * ConditionDetail
+     * @description A disease or trait, and the genes in which ClinVar has variants reported for it.
+     *
+     *     A gene in this list does not have to cause the condition: many reports are uncertain or benign.
+     */
+    ConditionDetail: {
+      condition: components["schemas"]["ConditionRef"];
+      /** Genecount */
+      geneCount: number;
+      /** Genes */
+      genes: components["schemas"]["ConditionGeneInfo"][];
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
+    /** ConditionGeneInfo */
+    ConditionGeneInfo: {
+      /** Symbol */
+      symbol: string;
+      /** Name */
+      name: string;
+      /** Variantcount */
+      variantCount: number;
+      /** Pathogeniccount */
+      pathogenicCount: number;
+    };
+    /** ConditionRef */
+    ConditionRef: {
+      /** Key */
+      key: string;
+      /** Name */
+      name: string;
+      /** Medgenid */
+      medgenId: string | null;
+      /** Mondoid */
+      mondoId: string | null;
+    };
+    /**
+     * Consequence
+     * @description Sequence Ontology terms, spelled as Ensembl spells them.
+     * @enum {string}
+     */
+    Consequence:
+      | "missense_variant"
+      | "synonymous_variant"
+      | "stop_gained"
+      | "stop_lost"
+      | "start_lost"
+      | "frameshift_variant"
+      | "inframe_deletion"
+      | "inframe_insertion"
+      | "inframe_indel"
+      | "splice_donor_variant"
+      | "splice_acceptor_variant"
+      | "intron_variant"
+      | "5_prime_UTR_variant"
+      | "3_prime_UTR_variant"
+      | "non_coding_transcript_variant"
+      | "upstream_gene_variant"
+      | "downstream_gene_variant";
+    /**
+     * ExonInfo
+     * @description Exon 1 is read first. `start` is always the lower position on the chromosome.
+     */
+    ExonInfo: {
+      /** Number */
+      number: number;
+      /** Start */
+      start: number;
+      /** End */
+      end: number;
+    };
+    /** FeatureInfo */
+    FeatureInfo: {
+      /** Kind */
+      kind: string;
+      /** Start */
+      start: number | null;
+      /** End */
+      end: number | null;
+      /** Description */
+      description: string | null;
+    };
+    /** GeneDetail */
+    GeneDetail: {
+      /** Symbol */
+      symbol: string;
+      /** Name */
+      name: string;
+      /** Hgncid */
+      hgncId: string;
+      /** Ensemblid */
+      ensemblId: string | null;
+      /** Ncbiid */
+      ncbiId: number | null;
+      /** Locusgroup */
+      locusGroup: string;
+      /** Cytogeneticlocation */
+      cytogeneticLocation: string | null;
+      /**
+       * Genomebuild
+       * @default GRCh38
+       */
+      genomeBuild: string;
+      /** Aliases */
+      aliases: components["schemas"]["AliasInfo"][];
+      /** Transcripts */
+      transcripts: components["schemas"]["TranscriptInfo"][];
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
+    /** GeneProtein */
+    GeneProtein: {
+      /** Accession */
+      accession: string;
+      /** Name */
+      name: string;
+      /** Length */
+      length: number;
+      /** Canshowposition */
+      canShowPosition: boolean;
+    };
+    /** GeneVariant */
+    GeneVariant: {
+      /** Id */
+      id: string;
+      kind: components["schemas"]["VariantKind"];
+      /** Rsid */
+      rsid: string | null;
+      /** Hgvsc */
+      hgvsC: string | null;
+      /** Hgvsp */
+      hgvsP: string | null;
+      consequence: components["schemas"]["Consequence"];
+      /** Proteinposition */
+      proteinPosition: number | null;
+      proteinChangeCheck: components["schemas"]["ProteinChangeCheck"];
+      germline: components["schemas"]["ClinvarSummary"] | null;
+    };
+    /**
+     * GeneVariantPage
+     * @description In the order of the protein. Variants outside the coding sequence come last.
+     */
+    GeneVariantPage: {
+      /** Variants */
+      variants: components["schemas"]["GeneVariant"][];
+      /** Nextcursor */
+      nextCursor: string | null;
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
     /**
      * IdentifierKind
      * @enum {string}
@@ -82,6 +479,22 @@ export interface components {
       /** Identifier */
       identifier: string;
     };
+    /**
+     * LiveSource
+     * @description Asked at the moment a visitor needs it, so it has no version here.
+     */
+    LiveSource: {
+      /** Name */
+      name: string;
+      /** Usedfor */
+      usedFor: string;
+      /** Website */
+      website: string;
+      /** Credit */
+      credit: string;
+      /** License */
+      license: string | null;
+    };
     /** Liveness */
     Liveness: {
       /**
@@ -90,6 +503,31 @@ export interface components {
        * @constant
        */
       status: "alive";
+    };
+    /**
+     * ManeStatus
+     * @enum {string}
+     */
+    ManeStatus: "select" | "plus_clinical";
+    /**
+     * Origin
+     * @enum {string}
+     */
+    Origin: "clinvar" | "calculated" | "ensembl";
+    /**
+     * Place
+     * @description Where in the gene the change begins. The number is that of the exon, or of the intron.
+     */
+    Place: {
+      /**
+       * Region
+       * @enum {string}
+       */
+      region: "exon" | "intron" | "outside";
+      /** Number */
+      number: number | null;
+      /** Exoncount */
+      exonCount: number;
     };
     /**
      * Problem
@@ -112,6 +550,62 @@ export interface components {
       /** Requestid */
       requestId: string | null;
     };
+    /**
+     * PropertiesInfo
+     * @description Calculated by us from the whole sequence, before any part is cut off or modified.
+     */
+    PropertiesInfo: {
+      /** Isoelectricpoint */
+      isoelectricPoint: number;
+      /** Averagehydropathy */
+      averageHydropathy: number;
+      /** Composition */
+      composition: {
+        [key: string]: number;
+      };
+    };
+    /**
+     * ProteinChangeCheck
+     * @description Did our own calculation reach the protein change that ClinVar states?
+     * @enum {string}
+     */
+    ProteinChangeCheck: "matches" | "differs" | "not_checked";
+    /** ProteinDetail */
+    ProteinDetail: {
+      /** Accession */
+      accession: string;
+      /** Entryname */
+      entryName: string;
+      /** Name */
+      name: string;
+      /** Function */
+      function: string | null;
+      /** Sequence */
+      sequence: string;
+      /** Length */
+      length: number;
+      /** Massda */
+      massDa: number;
+      properties: components["schemas"]["PropertiesInfo"] | null;
+      /** Features */
+      features: components["schemas"]["FeatureInfo"][];
+      structure: components["schemas"]["StructureInfo"] | null;
+      /** Genes */
+      genes: components["schemas"]["ProteinGene"][];
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
+    /** ProteinGene */
+    ProteinGene: {
+      /** Symbol */
+      symbol: string;
+      /** Name */
+      name: string;
+      /** Transcriptid */
+      transcriptId: string;
+      /** Canshowposition */
+      canShowPosition: boolean;
+    };
     /** Readiness */
     Readiness: {
       /** Ready */
@@ -127,12 +621,328 @@ export interface components {
        */
       cache: "ok" | "unavailable";
     };
+    /**
+     * Reading
+     * @description The codons around the change, in reading direction, and the length of the protein.
+     *
+     *     Both lists start at codon `first_codon`. `length_after` is empty when it cannot be known.
+     */
+    Reading: {
+      /** Firstcodon */
+      firstCodon: number;
+      /** Before */
+      before: components["schemas"]["CodonInfo"][];
+      /** After */
+      after: components["schemas"]["CodonInfo"][];
+      /** Lengthbefore */
+      lengthBefore: number;
+      /** Lengthafter */
+      lengthAfter: number | null;
+    };
+    /**
+     * RsidAllele
+     * @description One letter change that has this rsID.
+     */
+    RsidAllele: {
+      /** Id */
+      id: string;
+      /** Ref */
+      ref: string;
+      /** Alt */
+      alt: string;
+      origin: components["schemas"]["Origin"];
+      /** Genesymbol */
+      geneSymbol: string | null;
+      /** Hgvsp */
+      hgvsP: string | null;
+      germline: components["schemas"]["ClinvarSummary"] | null;
+    };
+    /** RsidResult */
+    RsidResult: {
+      /** Rsid */
+      rsid: string;
+      /** Alleles */
+      alleles: components["schemas"]["RsidAllele"][];
+      /**
+       * Livelookup
+       * @enum {string}
+       */
+      liveLookup: "done" | "unavailable";
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
     /** SearchResult */
     SearchResult: {
       /** Query */
       query: string;
       /** Interpretations */
       interpretations: components["schemas"]["Interpretation"][];
+      /** Suggestions */
+      suggestions: components["schemas"]["Suggestion"][];
+      /** Message */
+      message: string | null;
+    };
+    /**
+     * Source
+     * @enum {string}
+     */
+    Source: "hgnc" | "mane" | "uniprot" | "alphafold" | "clinvar";
+    /** SourceDetail */
+    SourceDetail: {
+      source: components["schemas"]["Source"];
+      /** Name */
+      name: string;
+      /** Version */
+      version: string;
+      /** Releasedon */
+      releasedOn: string | null;
+      /** Usedfor */
+      usedFor: string;
+      /** Website */
+      website: string;
+      /** Credit */
+      credit: string;
+      /** License */
+      license: string | null;
+      /** Fileurl */
+      fileUrl: string;
+      /** Loadedat */
+      loadedAt: string | null;
+      /** Rowcount */
+      rowCount: number | null;
+      /** Skipped */
+      skipped: {
+        [key: string]: number;
+      };
+    };
+    /** SourceList */
+    SourceList: {
+      /**
+       * Genomebuild
+       * @default GRCh38
+       */
+      genomeBuild: string;
+      /** Sources */
+      sources: components["schemas"]["SourceDetail"][];
+      /** Livesources */
+      liveSources: components["schemas"]["LiveSource"][];
+    };
+    /**
+     * SourceRef
+     * @description Where the values in a response come from.
+     */
+    SourceRef: {
+      source: components["schemas"]["Source"];
+      /** Name */
+      name: string;
+      /** Version */
+      version: string;
+      /** Releasedon */
+      releasedOn: string | null;
+    };
+    /**
+     * StructureInfo
+     * @description A predicted model from AlphaFold, not an experiment.
+     */
+    StructureInfo: {
+      /** Modelid */
+      modelId: string;
+      /** Modelversion */
+      modelVersion: number;
+      /** Modelurl */
+      modelUrl: string;
+      /** Confidenceurl */
+      confidenceUrl: string | null;
+      /** Alignederrorurl */
+      alignedErrorUrl: string | null;
+      /** Meanconfidence */
+      meanConfidence: number;
+      /** Start */
+      start: number;
+      /** End */
+      end: number;
+    };
+    /**
+     * Substitution
+     * @description Chemistry of the two amino acids. It does not show whether the change is harmful.
+     */
+    Substitution: {
+      before: components["schemas"]["AminoAcidInfo"];
+      after: components["schemas"]["AminoAcidInfo"];
+      /** Chargechanged */
+      chargeChanged: boolean;
+      /** Polaritychanged */
+      polarityChanged: boolean;
+      /** Hydropathychange */
+      hydropathyChange: number;
+      /** Masschangeda */
+      massChangeDa: number;
+    };
+    /**
+     * Suggestion
+     * @description Something that exists and matches the text, with enough detail to choose from.
+     */
+    Suggestion: {
+      kind: components["schemas"]["SuggestionKind"];
+      /** Identifier */
+      identifier: string;
+      /** Title */
+      title: string;
+      /** Context */
+      context: string | null;
+      /** Note */
+      note?: string | null;
+    };
+    /**
+     * SuggestionKind
+     * @enum {string}
+     */
+    SuggestionKind: "gene" | "variant" | "rsid" | "protein" | "condition";
+    /**
+     * TranscriptInfo
+     * @description A reference transcript (MANE). It has no position in a few genes, such as ABO.
+     */
+    TranscriptInfo: {
+      /** Refseqid */
+      refseqId: string;
+      /** Ensemblid */
+      ensemblId: string;
+      maneStatus: components["schemas"]["ManeStatus"];
+      /** Chromosome */
+      chromosome: string | null;
+      /** Start */
+      start: number | null;
+      /** End */
+      end: number | null;
+      /** Strand */
+      strand: number | null;
+      /** Codingstart */
+      codingStart: number | null;
+      /** Codingend */
+      codingEnd: number | null;
+      /** Proteinlength */
+      proteinLength: number | null;
+      /** Exons */
+      exons: components["schemas"]["ExonInfo"][];
+      protein: components["schemas"]["GeneProtein"] | null;
+    };
+    /** VariantDetail */
+    VariantDetail: {
+      /** Id */
+      id: string;
+      /**
+       * Genomebuild
+       * @default GRCh38
+       */
+      genomeBuild: string;
+      /** Chromosome */
+      chromosome: string;
+      /** Position */
+      position: number;
+      /** Ref */
+      ref: string;
+      /** Alt */
+      alt: string;
+      kind: components["schemas"]["VariantKind"];
+      /** Rsid */
+      rsid: string | null;
+      /** Clinvarid */
+      clinvarId: number | null;
+      origin: components["schemas"]["Origin"];
+      /** Effects */
+      effects: components["schemas"]["VariantEffect"][];
+      /** Clinvar */
+      clinvar: components["schemas"]["ClinvarAnswer"][];
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
+    /**
+     * VariantEffect
+     * @description What the change does to one reference transcript.
+     */
+    VariantEffect: {
+      /** Genesymbol */
+      geneSymbol: string;
+      /** Genename */
+      geneName: string;
+      /** Transcriptid */
+      transcriptId: string;
+      maneStatus: components["schemas"]["ManeStatus"];
+      /** Strand */
+      strand: number | null;
+      consequence: components["schemas"]["Consequence"];
+      /** Hgvsc */
+      hgvsC: string | null;
+      /** Hgvsp */
+      hgvsP: string | null;
+      /** Proteinposition */
+      proteinPosition: number | null;
+      proteinChangeCheck: components["schemas"]["ProteinChangeCheck"];
+      /** Readingref */
+      readingRef: string;
+      /** Readingalt */
+      readingAlt: string;
+      place: components["schemas"]["Place"] | null;
+      reading: components["schemas"]["Reading"] | null;
+      substitution: components["schemas"]["Substitution"] | null;
+      protein: components["schemas"]["VariantProtein"] | null;
+    };
+    /**
+     * VariantKind
+     * @enum {string}
+     */
+    VariantKind:
+      | "single_nucleotide"
+      | "deletion"
+      | "insertion"
+      | "duplication"
+      | "indel"
+      | "microsatellite"
+      | "inversion"
+      | "other";
+    /**
+     * VariantMap
+     * @description All variants of a gene, small enough to draw at once.
+     *
+     *     Each point is `[position, consequence, classification, stars, count]`. The second and third
+     *     numbers are places in the lists `consequences` and `classifications`, counted from 0.
+     *     A classification or stars of -1 means that ClinVar has no answer for the inherited change.
+     */
+    VariantMap: {
+      /** Proteinlength */
+      proteinLength: number | null;
+      /** Consequences */
+      consequences: string[];
+      /** Classifications */
+      classifications: string[];
+      /** Points */
+      points: [number, number, number, number, number][];
+      /** Total */
+      total: number;
+      /** Byconsequence */
+      byConsequence: {
+        [key: string]: number;
+      };
+      /** Byclassification */
+      byClassification: {
+        [key: string]: number;
+      };
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
+    /** VariantProtein */
+    VariantProtein: {
+      /** Accession */
+      accession: string;
+      /** Name */
+      name: string;
+      /** Length */
+      length: number;
+      /** Canshowposition */
+      canShowPosition: boolean;
+      /** Features */
+      features: components["schemas"]["FeatureInfo"][];
+      structure: components["schemas"]["StructureInfo"] | null;
     };
   };
   responses: never;
@@ -214,6 +1024,429 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_gene_api_v1_genes__symbol__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Symbol, Ensembl ID or HGNC ID */
+        symbol: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GeneDetail"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  list_variants_api_v1_genes__symbol__variants_get: {
+    parameters: {
+      query?: {
+        consequence?: components["schemas"]["Consequence"][];
+        classification?: components["schemas"]["ClassificationGroup"][];
+        minStars?: number;
+        /** @description First protein position */
+        from?: number | null;
+        /** @description Last protein position */
+        to?: number | null;
+        /** @description Condition key */
+        condition?: string | null;
+        cursor?: string | null;
+        limit?: number;
+      };
+      header?: never;
+      path: {
+        /** @description Symbol, Ensembl ID or HGNC ID */
+        symbol: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GeneVariantPage"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_variant_map_api_v1_genes__symbol__variant_map_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Symbol, Ensembl ID or HGNC ID */
+        symbol: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VariantMap"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_variant_api_v1_variants__variant_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        variant_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VariantDetail"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_rsid_api_v1_rsids__rsid__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        rsid: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RsidResult"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Bad Gateway */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Gateway Timeout */
+      504: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_protein_api_v1_proteins__accession__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        accession: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProteinDetail"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_condition_api_v1_conditions__key__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConditionDetail"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  list_sources_api_v1_sources_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SourceList"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };

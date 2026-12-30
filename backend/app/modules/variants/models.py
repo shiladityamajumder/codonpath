@@ -182,3 +182,23 @@ class ClinvarRecordCondition(Base):
     variant_id: Mapped[int] = mapped_column(primary_key=True)
     kind: Mapped[ClinvarKind] = mapped_column(one_of(ClinvarKind, "kind"), primary_key=True)
     condition_id: Mapped[int] = mapped_column(ForeignKey("condition.id"), primary_key=True)
+
+
+class ConditionGene(Base):
+    """How many variants of a gene are reported for a condition.
+
+    This can be counted from the tables above, but takes almost a second for common conditions. The
+    loader counts it once instead.
+    """
+
+    __tablename__ = "condition_gene"
+
+    condition_id: Mapped[int] = mapped_column(
+        ForeignKey("condition.id", ondelete="CASCADE"), primary_key=True
+    )
+    gene_id: Mapped[int] = mapped_column(
+        ForeignKey("gene.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    variant_count: Mapped[int]
+    # Reported as pathogenic or likely pathogenic when inherited.
+    pathogenic_count: Mapped[int]

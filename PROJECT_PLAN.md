@@ -1,6 +1,6 @@
 # Codonpath: Product and Engineering Plan (v2)
 
-**Status:** phase 3 built, waiting for review · **Updated:** 30 December 2026 · **Replaces:** plan v1
+**Status:** phase 4 built, waiting for review · **Updated:** 30 December 2026 · **Replaces:** plan v1
 
 > **See what one DNA letter can change.** Search a human genetic variant and follow it from DNA to protein to 3D structure, using real, sourced data.
 
@@ -13,8 +13,8 @@ We build in phases, in order. A phase starts only when the one before it meets i
 | 0. Planning | This document agreed | Done |
 | 1. Project structure | `backend/` and `frontend/` both run locally | Done |
 | 2. Database | Schema created by migrations | Done |
-| 3. Data loading | Real, checked data in PostgreSQL | Built, in review |
-| 4. Backend API | All v1 endpoints working and documented | Not started |
+| 3. Data loading | Real, checked data in PostgreSQL | Done |
+| 4. Backend API | All v1 endpoints working and documented | Built, in review |
 | 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | Design approved |
 | 6. Full testing | Tested end to end, fast and accessible | Not started |
 | 7. Go live | Public site on our own domain | Not started |
@@ -339,30 +339,23 @@ download → verify checksum → staging tables → clean → check → publish 
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/v1/search?q=` | Ranked suggestions across genes, variants and proteins |
-| `GET /api/v1/genes/{symbol}` | Summary, transcript, exons, linked protein |
+| `GET /api/v1/search?q=` | Exact matches and suggestions across genes, variants, proteins and conditions |
+| `GET /api/v1/genes/{symbol}` | Summary, transcripts, exons, linked protein |
 | `GET /api/v1/genes/{symbol}/variants` | Filtered, paged variants |
 | `GET /api/v1/genes/{symbol}/variant-map` | Compact points for the variant map |
-| `GET /api/v1/variants/{id}` | One allele: location, consequence, chemistry, ClinVar, protein, structure |
-| `GET /api/v1/rsids/{rsid}` | All alleles for that rsID |
+| `GET /api/v1/variants/{id}` | One change: its effect, the letters around it, chemistry, protein, structure, ClinVar |
+| `GET /api/v1/rsids/{rsid}` | All changes for that rsID, with those only Ensembl knows |
 | `GET /api/v1/proteins/{accession}` | Function, properties, features, structure |
-| `GET /api/v1/sources` | Data versions, dates and credits |
+| `GET /api/v1/conditions/{key}` | A disease, and the genes with variants reported for it |
+| `GET /api/v1/sources` | Data versions, dates, credits and what we left out |
 | `GET /health/live`, `/health/ready` | Monitoring |
 
 - Variant IDs look like `11-5227002-T-A` (chromosome, position, reference, alternate).
 - Responses contain the data directly, plus a `sources` list. Errors follow the standard Problem Details format (RFC 9457) with a stable error code. This replaces the v1 wrapper because HTTP status codes already signal success.
 - Long lists use cursor paging, which stays fast on large tables.
-- Six additions come from the approved design. None of them breaks an existing field.
-
-| Addition | Why |
-|---|---|
-| Search by disease name | Students know diseases, not gene symbols. The index is already in place |
-| Full names in suggestions | People can tell a gene from a protein |
-| A clear "not found" | Made-up names must not open a page |
-| Older numbering | `E6V` finds `p.Glu7Val` |
-| Facts for the drawing | Letters on both strands, protein length before and after, kind of change |
-| Kind and review stars in the variant map | The map can be filtered without more requests |
-
+- **Search explains itself.** `HBB A7V` answers "Position 7 of HBB is glutamate (Glu), not alanine (Ala)".
+- **Older numbering works.** `HBB E6V` finds `p.Glu7Val`, and `F5 R506Q` finds `p.Arg534Gln`. UniProt tells us which part of each protein is cut off.
+- **Changes that ClinVar does not have** are calculated by us and labelled so, but only inside coding sequences, where we can check that the original letters are really there.
 - An rsID we have not loaded is looked up live at Ensembl, cached, and labelled "live result". The same applies to missing alleles: Ensembl lists three for `rs334`, while ClinVar has two under that rsID.
 
 ## 17. Reliability and security
@@ -520,6 +513,18 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 - Add caching, rate limits and API documentation.
 
 **Done when:** all endpoints meet the speed target on full data, tests pass, and the reference variants are correct through the API.
+
+**Result (30 December 2026):** ten endpoints, tested on the full data. All 13 reference variants are correct through the API, and 4,738 requests for randomly chosen records gave no errors.
+
+| Load on one server process | 95% of answers within |
+|---|---|
+| 3 requests at a time | 22 to 38 ms, depending on the endpoint |
+| 20 requests at a time, without a pause | 183 to 481 ms |
+
+The target is 200 ms. For later phases:
+- Phase 5: conditions have an address of their own (`/conditions/C0002895`), but no page is planned yet. Decide this in step D2.
+- Phase 7: run two or more server processes. Set `BUILD_ID` to the Git commit, so that browsers fetch new answers after a release.
+- Phase 7: the limit of 300 requests per minute counts by visitor address. The website's own server shares one address, so it needs an exception. Behind a proxy, the API must also be told to trust the proxy's visitor address.
 
 ### Phase 5: Frontend
 

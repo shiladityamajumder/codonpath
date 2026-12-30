@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy.engine import URL
 
-from tests.integration.conftest import migrate
+from tests.database import migrate
 
 pytestmark = pytest.mark.integration
 

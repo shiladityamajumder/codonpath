@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 
-import { ApiError, searchFor, type SearchResult } from "@/lib/api/client";
-import { KIND_LABELS, pageFor } from "./links";
+import { ApiError, searchFor, type SearchResult, type Suggestion } from "@/lib/api/client";
+import { KIND_LABELS, onlyAnswer, pageFor } from "./links";
 
 type State =
   | { step: "idle" }
@@ -13,7 +13,7 @@ type State =
   | { step: "choose"; result: SearchResult }
   | { step: "problem"; message: string };
 
-const EXAMPLES = ["HBB", "rs334", "P68871"];
+const EXAMPLES = ["HBB", "rs334", "HBB E6V", "sickle cell"];
 
 export function SearchBox() {
   const router = useRouter();
@@ -26,9 +26,8 @@ export function SearchBox() {
     setState({ step: "searching" });
     try {
       const result = await searchFor(query);
-      const [first, ...others] = result.interpretations;
-      const page = first && pageFor(first);
-      if (page && others.length === 0) {
+      const page = onlyAnswer(result);
+      if (page) {
         router.push(page);
         setState({ step: "idle" });
       } else {
@@ -49,7 +48,7 @@ export function SearchBox() {
     <div>
       <form onSubmit={handleSubmit} role="search">
         <label htmlFor={inputId} className="font-medium">
-          Search a gene, variant or protein
+          Search a gene, variant, protein or disease
         </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input
@@ -99,32 +98,40 @@ export function SearchBox() {
 
 function Choices({ result }: { result: SearchResult }) {
   return (
-    <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
-      {result.interpretations.map((item) => {
-        const page = pageFor(item);
-        const label = (
-          <>
-            <span className="text-ink-soft">{KIND_LABELS[item.kind]}</span>{" "}
-            <span className="font-mono">{item.identifier}</span>
-          </>
-        );
-        return (
-          <li key={`${item.kind}-${item.identifier}`} className="px-4 py-3">
-            {page ? (
-              <Link href={page} className="block underline-offset-4 hover:underline">
-                {label}
-              </Link>
-            ) : (
-              <p>
-                {label}
-                <span className="block text-ink-soft">
-                  Searching by protein change is coming soon. For now, try the gene name.
-                </span>
-              </p>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {result.message && <p className="mb-3">{result.message}</p>}
+      {result.suggestions.length > 0 && (
+        <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+          {result.suggestions.map((item) => (
+            <li key={`${item.kind}-${item.identifier}`} className="px-4 py-3">
+              <Choice item={item} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function Choice({ item }: { item: Suggestion }) {
+  const page = pageFor(item);
+  const title = (
+    <>
+      <span className="text-ink-soft">{KIND_LABELS[item.kind]}</span>{" "}
+      <span className="font-medium">{item.title}</span>
+    </>
+  );
+  return (
+    <>
+      {page ? (
+        <Link href={page} className="underline-offset-4 hover:underline">
+          {title}
+        </Link>
+      ) : (
+        <p>{title}</p>
+      )}
+      {item.context && <p className="text-ink-soft">{item.context}</p>}
+      {item.note && <p className="text-ink-soft">{item.note}</p>}
+    </>
   );
 }

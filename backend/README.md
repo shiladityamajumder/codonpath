@@ -13,7 +13,11 @@ uv run alembic upgrade head
 uv run uvicorn app.main:create_app --factory --reload
 ```
 
-API docs: http://localhost:8000/docs
+API docs: http://localhost:8000/docs. Good first requests, once data is loaded:
+
+- `/api/v1/search?q=HBB E6V`
+- `/api/v1/variants/11-5227002-T-A`
+- `/api/v1/genes/HBB/variant-map`
 
 ## Load the data
 

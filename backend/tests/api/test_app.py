@@ -17,6 +17,13 @@ def test_ready_reports_503_when_the_database_is_down(client: TestClient):
     assert response.json() == {"ready": False, "database": "unavailable", "cache": "unavailable"}
 
 
+def test_a_missing_database_is_explained(client: TestClient):
+    response = client.get("/api/v1/genes/HBB")
+
+    assert response.status_code == 503
+    assert response.json()["code"] == "database_unavailable"
+
+
 def test_unknown_route_uses_the_problem_format(client: TestClient):
     response = client.get("/nope")
 

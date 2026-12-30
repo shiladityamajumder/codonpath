@@ -2,20 +2,24 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 
+from app.db.session import SessionDep
 from app.modules.search import service
 from app.modules.search.schemas import SearchResult
+from app.modules.sources.service import ReleasesDep, cache_by_release
 
 router = APIRouter(prefix="/search", tags=["Search"])
 
 
-@router.get("")
+@router.get("", dependencies=[Depends(cache_by_release)])
 async def search(
     q: Annotated[
         str,
-        Query(min_length=1, max_length=64, examples=["HBB", "rs334", "P68871", "HBB E7V"]),
+        Query(min_length=1, max_length=64, examples=["HBB", "rs334", "HBB E7V", "sickle"]),
     ],
+    session: SessionDep,
+    releases: ReleasesDep,
 ) -> SearchResult:
-    """Explain what the search text could refer to."""
-    return service.interpret(q)
+    """Find genes, variants, proteins and conditions. Quick enough to use while typing."""
+    return await service.search(session, releases, q)
