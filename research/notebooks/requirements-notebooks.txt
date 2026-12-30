@@ -1,0 +1,7 @@
+jupyterlab>=4
+nbformat>=5.10
+biopython>=1.86
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.9
+requests>=2.32

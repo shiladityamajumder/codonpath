@@ -1,0 +1,34 @@
+# Codonpath
+
+**See what one DNA letter can change.** Search a human genetic variant and follow it from DNA to
+protein to 3D structure, using real, sourced data.
+
+> Codonpath is for learning and research. It does not give medical advice.
+
+**Status:** the project structure is ready. The database and real data come next. See the
+[project plan](PROJECT_PLAN.md).
+
+## Start it
+
+You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 24.15 or later, and PowerShell 7.
+
+```powershell
+pwsh scripts/dev.ps1
+```
+
+- Website: http://localhost:3000
+- API docs: http://127.0.0.1:8000/docs
+
+## What is where
+
+| Folder | Contents |
+|---|---|
+| [`backend/`](backend/README.md) | FastAPI service, data loader, database migrations |
+| [`frontend/`](frontend/README.md) | Next.js website |
+| [`research/notebooks/`](research/notebooks/README.md) | 27 notebooks behind the science |
+| `scripts/` | Commands for local work |
+| `.github/workflows/` | Checks that run on every pull request |
+
+## License
+
+MIT. The scientific data keeps the license of its source.

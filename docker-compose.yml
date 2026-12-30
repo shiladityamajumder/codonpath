@@ -1,0 +1,32 @@
+# Database and cache for local work. Ports differ from the defaults (5432, 6379) so they do not
+# clash with a PostgreSQL or Redis already installed on your machine.
+name: codonpath
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: codonpath
+      POSTGRES_USER: codonpath
+      POSTGRES_PASSWORD: codonpath_dev
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codonpath -d codonpath"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    # Only temporary data lives here: keep it in memory and drop the least used entries when full.
+    command: ["redis-server", "--save", "", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports: ["127.0.0.1:6380:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:

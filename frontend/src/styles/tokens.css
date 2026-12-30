@@ -1,0 +1,24 @@
+/* Every colour and font in the product. Components use these names, never raw values. */
+@theme {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: light-dark(#fafbfc, #0d1117);
+  --color-surface: light-dark(#ffffff, #161c25);
+  --color-line: light-dark(#d5dbe3, #2c3644);
+  --color-ink: light-dark(#111827, #eef2f7);
+  --color-ink-soft: light-dark(#4b5768, #a5b1c2);
+  --color-brand: light-dark(#0f5f8c, #6cc4f2);
+  --color-on-brand: light-dark(#ffffff, #0d1117);
+  --color-problem: light-dark(#a3261b, #ff9b8f);
+
+  /* DNA letters. Always shown together with the letter, so colour is never the only signal. */
+  --color-base-a: light-dark(#17703f, #6fd69b);
+  --color-base-c: light-dark(#1d5fa8, #7fb8f5);
+  --color-base-g: light-dark(#8a5a00, #f0be5c);
+  --color-base-t: light-dark(#b02a37, #ff94a0);
+}
+
+:root {
+  color-scheme: light dark;
+}
