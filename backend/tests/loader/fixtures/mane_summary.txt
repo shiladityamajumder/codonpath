@@ -1,0 +1,3 @@
+#NCBI_GeneID	Ensembl_Gene	HGNC_ID	symbol	name	RefSeq_nuc	RefSeq_prot	Ensembl_nuc	Ensembl_prot	MANE_status	GRCh38_chr	chr_start	chr_end	chr_strand
+GeneID:28	ENSG00000281879.6	HGNC:79	ABO	ABO, alpha 1-3-N-acetylgalactosaminyltransferase and alpha 1-3-galactosyltransferase	NM_020469.4	NP_065202.3	ENST00000644422.3	ENSP00000494079.1	MANE Select	NW_009646201.1	76358	101295	-
+GeneID:3043	ENSG00000244734.6	HGNC:4827	HBB	hemoglobin subunit beta	NM_000518.5	NP_000509.1	ENST00000335295.4	ENSP00000333994.3	MANE Select	NC_000011.10	5225464	5227071	-

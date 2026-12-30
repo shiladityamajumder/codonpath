@@ -8,6 +8,8 @@ genetic counselling.
 | Topic | What to keep in mind |
 |---|---|
 | Transcripts | One variant can affect several versions of a gene. We show the agreed reference version (MANE). Other versions may be affected differently |
+| Mitochondrial DNA | The agreed reference versions do not include mitochondrial genes. For these variants we show the position and ClinVar's answer, not the effect on the protein |
+| Splicing | We only call the first and last two letters of an intron a splice site. Changes further away can also disturb splicing |
 | Genome build | Positions are only valid for GRCh38. Older papers often use GRCh37, where the same variant has another position |
 | Chemistry | Charge, polarity, water preference and mass describe an amino-acid change. They cannot show whether it is harmful |
 | ClinVar | Classifications come from ClinVar and can change. Submitters sometimes disagree. We show the review status and never decide between them |

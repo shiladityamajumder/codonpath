@@ -17,6 +17,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 from app.db.types import CHROMOSOMES, one_of
+from app.science.consequence import Consequence
 
 
 class VariantKind(StrEnum):
@@ -67,28 +68,6 @@ class Variant(Base):
     release_id: Mapped[int] = mapped_column(ForeignKey("data_release.id"))
 
 
-class Consequence(StrEnum):
-    """Sequence Ontology terms, spelled as Ensembl spells them."""
-
-    MISSENSE = "missense_variant"
-    SYNONYMOUS = "synonymous_variant"
-    STOP_GAINED = "stop_gained"
-    STOP_LOST = "stop_lost"
-    START_LOST = "start_lost"
-    FRAMESHIFT = "frameshift_variant"
-    INFRAME_DELETION = "inframe_deletion"
-    INFRAME_INSERTION = "inframe_insertion"
-    INFRAME_INDEL = "inframe_indel"
-    SPLICE_DONOR = "splice_donor_variant"
-    SPLICE_ACCEPTOR = "splice_acceptor_variant"
-    INTRON = "intron_variant"
-    FIVE_PRIME_UTR = "5_prime_UTR_variant"
-    THREE_PRIME_UTR = "3_prime_UTR_variant"
-    NON_CODING_TRANSCRIPT = "non_coding_transcript_variant"
-    UPSTREAM = "upstream_gene_variant"
-    DOWNSTREAM = "downstream_gene_variant"
-
-
 class VariantConsequence(Base):
     """What a variant does to one reference transcript."""
 
@@ -116,6 +95,7 @@ class VariantConsequence(Base):
     hgvs_p: Mapped[str | None]
     ref_codon: Mapped[str | None]
     alt_codon: Mapped[str | None]
+    # One-letter codes, with * for stop.
     ref_amino_acid: Mapped[str | None]
     alt_amino_acid: Mapped[str | None]
     protein_position: Mapped[int | None]
@@ -173,6 +153,13 @@ class Condition(Base):
             "medgen_id",
             unique=True,
             postgresql_nulls_not_distinct=True,
+        ),
+        # Students search for "sickle cell", not for rs334.
+        Index(
+            "ix_condition_name_trigram",
+            "name",
+            postgresql_using="gin",
+            postgresql_ops={"name": "gin_trgm_ops"},
         ),
     )
 

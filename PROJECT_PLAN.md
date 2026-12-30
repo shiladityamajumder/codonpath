@@ -1,6 +1,6 @@
 # Codonpath: Product and Engineering Plan (v2)
 
-**Status:** phase 2 built, waiting for review · **Updated:** 30 December 2026 · **Replaces:** plan v1
+**Status:** phase 3 built, waiting for review · **Updated:** 30 December 2026 · **Replaces:** plan v1
 
 > **See what one DNA letter can change.** Search a human genetic variant and follow it from DNA to protein to 3D structure, using real, sourced data.
 
@@ -12,10 +12,10 @@ We build in phases, in order. A phase starts only when the one before it meets i
 |---|---|---|
 | 0. Planning | This document agreed | Done |
 | 1. Project structure | `backend/` and `frontend/` both run locally | Done |
-| 2. Database | Schema created by migrations | Built, in review |
-| 3. Data loading | Real, checked data in PostgreSQL | Not started |
+| 2. Database | Schema created by migrations | Done |
+| 3. Data loading | Real, checked data in PostgreSQL | Built, in review |
 | 4. Backend API | All v1 endpoints working and documented | Not started |
-| 5. Frontend | Complete, responsive, animated site | Not started |
+| 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | Design approved |
 | 6. Full testing | Tested end to end, fast and accessible | Not started |
 | 7. Go live | Public site on our own domain | Not started |
 | 8. Promote and grow | Real users and feedback | Not started |
@@ -53,8 +53,9 @@ It is **not** for patients interpreting their own test results. Every variant pa
 
 | Feature | What the user gets |
 |---|---|
-| Smart search | One box for gene, rsID, protein ID or protein change (`HBB E7V`), with suggestions |
+| Smart search | One box for gene, rsID, protein ID or protein change (`HBB E7V`) or disease name, with suggestions |
 | Variant page | The full story above, with an animated step-by-step view |
+| Present mode | The variant page in full screen, one step at a time, for teaching |
 | Gene page | Gene summary, exon map, and a map of known variants along the protein |
 | Protein page | Function, domains, properties, 3D structure |
 | 3D viewer | Predicted structure, confidence colours, changed residue highlighted |
@@ -62,7 +63,7 @@ It is **not** for patients interpreting their own test results. Every variant pa
 | Data and sources | Where every fact comes from, its version and its date |
 | Public API docs | Developers can use the same data |
 
-**Later, only if users ask:** saved lists and accounts, side-by-side comparison, classroom mode, population frequency charts, linked publications, more species.
+**Later, only if users ask:** saved lists and accounts, side-by-side comparison, population frequency charts, linked publications, more species.
 
 **Not in v1:** user accounts, uploads of personal genome files, disease prediction, our own machine-learning scores, a mobile app. Leaving out accounts and uploads also means we hold no sensitive personal data.
 
@@ -258,7 +259,7 @@ Changes from the first draft of this plan, made after measuring the real files:
 - Conditions have their own table, because the same names repeat millions of times.
 - `HBB E7V` needs no separate index. The gene and position index already narrows it to a few rows.
 
-**Size:** 2.6 GB, measured by loading 4,629,624 real variants with one consequence and one ClinVar record each. We expect 3–4 GB once conditions, proteins and exons are added.
+**Size:** 2.7 GB with everything loaded. ClinVar is 2.5 GB of that.
 
 ---
 
@@ -291,7 +292,7 @@ Measured directly from the live sources on 30 December 2026.
 | 1,753,296 (38%) have no rsID | Our own variant ID is necessary |
 | Some names use an older transcript version, such as `NM_000492.3` | Positions are checked against the current version before use |
 
-**Protein matching:** 17,586 of 19,294 MANE Select proteins (91%) are identical to the main UniProt sequence. The 3D highlight can work for those. For the other 9% we show the variant without a 3D highlight and explain why.
+**Protein matching:** 17,582 of the 19,314 protein-coding transcripts we loaded (91%) make exactly the main UniProt sequence. The 3D highlight can work for those. For the other 9% we show the variant without a 3D highlight and explain why.
 
 ## 14. Loading process
 
@@ -302,30 +303,33 @@ download → verify checksum → staging tables → clean → check → publish 
 - **Order:** HGNC → MANE → UniProt → AlphaFold details → ClinVar. Each step needs the one before.
 - **Safe to repeat:** running the same release twice changes nothing.
 - **All or nothing:** if a check fails, the site keeps the previous data.
-- **Commands:** `loader run clinvar`, `loader run all`, `loader check`.
-- **Development set:** a small set of genes that loads quickly, so nobody needs the full data to write code.
+- **Commands:** `loader run clinvar`, `loader run all`, `loader status`, `loader check`.
+- **Fast:** ClinVar is cut into pieces that four processes load side by side, into separate tables that replace the old ones at the end. The site keeps working during a load.
+- **Development set:** `loader run all --sample` loads all genes, but only the variants and structures of six well-known ones. The ClinVar part then takes 45 seconds.
 - **Refresh:** ClinVar monthly, the others when they publish a release. Run by hand first and scheduled once it has proved dependable.
 
 ## 15. How we prove the data is accurate
 
 1. **Row counts** must match the source file, and a large drop from the last release stops the load.
 2. **Reference allele check:** for coding single-letter variants, the reference base must match the transcript sequence, including genes on the reverse strand.
-3. **Independent recalculation:** our science engine works out the amino-acid change and compares it with the one ClinVar states. Every disagreement is reported and reviewed, and is not shown as fact until resolved.
-4. **Reference variants:** a fixed list checked by hand against the source websites and tested on every load.
+3. **Independent recalculation:** our science engine works out the amino-acid change and compares it with the one ClinVar states. We compare the resulting protein, not the text, because one result can have several names. A disagreement is marked, so the site can say it is not confirmed.
+4. **Reference variants:** 13 variants, confirmed with the live Ensembl and ClinVar services on 30 December 2026. A load that gets one of them wrong is not published. The list is in `backend/loader/reference_variants.py`.
 
-Starting list, with values as they appear in the ClinVar file above. We confirm each by hand in phase 3.
-
-| Variant | rsID | Our ID (GRCh38) | Tests |
-|---|---|---|---|
-| HBB p.Glu7Val | rs334 | `11-5227002-T-A` | Reverse strand, several alleles |
-| HBB p.Glu7Ala | rs334 | `11-5227002-T-G` | Same rsID, different result (likely benign) |
-| TP53 p.Arg175His | rs28934578 | `17-7675088-C-T` | Expert-reviewed |
-| CFTR p.Phe508del | rs113993960 | `7-117559590-ATCT-A` | Deletion, forward strand, older transcript version |
-| BRCA1 p.Gln1756fs | rs80357906 | `17-43057062-T-TG` | Duplication and frameshift |
-| BRAF p.Val600Glu | rs113488022 | `7-140753336-A-T` | Germline and somatic must not be mixed |
-| EGFR p.Leu858Arg | rs121434568 | `7-55191822-T-G` | "Drug response" classification |
-
-We add synonymous, stop, splice and non-coding examples during phase 3.
+| Variant | Our ID (GRCh38) | Tests |
+|---|---|---|
+| HBB p.Glu7Val | `11-5227002-T-A` | Reverse strand, several alleles for one rsID |
+| HBB p.Glu7Ala | `11-5227002-T-G` | Same rsID, different answer |
+| HBB p.Glu27Ter | `11-5226943-C-A` | Early stop |
+| HBB p.Gly57= | `11-5226721-G-A` | No protein change, benign |
+| HBB p.Arg31= | `11-5226931-T-G` | No protein change, yet likely pathogenic |
+| HBB c.92+1G>A | `11-5226929-C-T` | Splice site |
+| HBB c.93-21G>A | `11-5226820-C-T` | Deep in an intron, yet pathogenic |
+| HBB c.-78A>G | `11-5227099-T-C` | Before the gene starts |
+| TP53 p.Arg175His | `17-7675088-C-T` | Expert-reviewed |
+| CFTR p.Phe508del | `7-117559590-ATCT-A` | Deletion, older transcript version |
+| BRCA1 p.Gln1756fs | `17-43057062-T-TG` | Duplication and frameshift |
+| BRAF p.Val600Glu | `7-140753336-A-T` | Germline and somatic must not be mixed |
+| EGFR p.Leu858Arg | `7-55191822-T-G` | "Drug response" classification |
 
 ---
 
@@ -348,6 +352,17 @@ We add synonymous, stop, splice and non-coding examples during phase 3.
 - Variant IDs look like `11-5227002-T-A` (chromosome, position, reference, alternate).
 - Responses contain the data directly, plus a `sources` list. Errors follow the standard Problem Details format (RFC 9457) with a stable error code. This replaces the v1 wrapper because HTTP status codes already signal success.
 - Long lists use cursor paging, which stays fast on large tables.
+- Six additions come from the approved design. None of them breaks an existing field.
+
+| Addition | Why |
+|---|---|
+| Search by disease name | Students know diseases, not gene symbols. The index is already in place |
+| Full names in suggestions | People can tell a gene from a protein |
+| A clear "not found" | Made-up names must not open a page |
+| Older numbering | `E6V` finds `p.Glu7Val` |
+| Facts for the drawing | Letters on both strands, protein length before and after, kind of change |
+| Kind and review stars in the variant map | The map can be filtered without more requests |
+
 - An rsID we have not loaded is looked up live at Ensembl, cached, and labelled "live result". The same applies to missing alleles: Ensembl lists three for `rs334`, while ClinVar has two under that rsID.
 
 ## 17. Reliability and security
@@ -379,7 +394,7 @@ We add synonymous, stop, splice and non-coding examples during phase 3.
 
 ## 19. The variant page, our signature experience
 
-As the user scrolls, one connected animation carries the change forward:
+One connected drawing carries the change forward. People step through it at their own pace; nothing is tied to scrolling. In Present mode it fills the screen, one step at a time.
 
 1. **DNA:** the sequence appears and one letter flips.
 2. **Codon:** three letters group together, `GAG → GTG`.
@@ -394,11 +409,13 @@ Not every variant is a simple substitution. Deletions, frameshifts, splice and n
 
 ## 20. Design direction
 
-- **Feel:** a modern science museum. Calm, precise, curious. No stock DNA spirals or glowing neon.
-- **Colour:** neutral background with one brand colour. The four DNA letters and the amino-acid classes have fixed colours used everywhere, always with a letter or label so colour is never the only signal.
-- **Type:** a clear sans-serif for reading and a monospace for sequences.
+**Decided on 30 December 2026: the "Path" direction.** One grey line shows the normal gene and one magenta line shows the variant. They run together until the change, then split.
+
+- **Magenta only ever means "different".** It never means "bad", and it is not used for buttons or decoration.
+- **Evidence stands outside the path.** ClinVar's answer is never part of the drawing. Lines that join again do not mean "harmless", and the page says so.
+- **Colour is never the only signal.** Letters and labels say the same thing.
 - **Light and dark themes** from the start.
-- **Motion has a job:** it shows how one thing becomes another. It never delays reading, and it is replaced by simple fades for people who prefer reduced motion.
+- **Motion has a job:** it shows how one thing becomes another. It never delays the answer, and it is replaced by simple fades for people who prefer reduced motion.
 - **Mobile first:** designed at 375 px, then expanded. Wide sequences scroll inside their own area and never the whole page.
 
 ## 21. Quality bar
@@ -482,6 +499,21 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 
 **Done when:** all checks pass on the full data, every reference variant is correct, repeating a load changes nothing, and actual size and load time are recorded here.
 
+**Result (30 December 2026):** all five sources are loaded, and all 13 reference variants are correct.
+
+| Source | Loaded | Left out | Time |
+|---|---|---|---|
+| HGNC | 45,633 genes | None | 12 s |
+| MANE | 19,384 transcripts | 53 without an HGNC gene | 18 s |
+| UniProt | 20,429 proteins | None | 22 s |
+| AlphaFold | 18,853 structures | 276: no model, or a model of another sequence | 5 s, after a longer first lookup |
+| ClinVar | 4,629,624 variants | 22,827, mostly without exact letters | 5 to 9 minutes |
+
+- **Accuracy:** our own protein calculation matches ClinVar for 3,686,949 changes and differs for 62. In a sample of 183,438 variants, our kind of change matches one of ClinVar's terms in 99.8%.
+- **Repeatable:** two full ClinVar loads gave identical tables.
+- **Size:** 2.7 GB.
+- **For phase 4:** 33,520 variants have no effect on a MANE transcript, and 243,407 have no ClinVar classification. The API must handle both. Listing the genes behind the most common condition takes 0.8 s, so that result needs caching or its own table.
+
 ### Phase 4: Backend API
 - Genes → search → variants → proteins → sources → live lookup.
 - Calculate protein properties with Biopython: mass, charge point (pI), water preference (GRAVY) and composition.
@@ -490,12 +522,20 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 **Done when:** all endpoints meet the speed target on full data, tests pass, and the reference variants are correct through the API.
 
 ### Phase 5: Frontend
-1. Design tokens, core components, home page and search
-2. Variant page without animation, correct and complete
-3. Gene and protein pages
-4. 3D viewer
-5. Signature animation
-6. Learn pages, data page, SEO and share images
+
+D0 and D1 can start during phase 4. The others need the API. Each step ends with a review.
+
+| Step | Result | Accepted when |
+|---|---|---|
+| D0. Test the idea | Clickable prototype, shown to five students or teachers | Four of five can explain the change |
+| D1. Foundations | Colours, type, layout, buttons, page states | Contrast and touch sizes pass in both themes |
+| D2. Search | Suggestions, results page, search in the header | The sample searches work by keyboard and touch |
+| D3. Variant page, no motion | Answer, path, evidence, sources | All reference variants match the sources |
+| D4. Steps and Present mode | Path animation, full-screen mode | Works by keyboard and with reduced motion |
+| D5. Gene page | Variant map, filters, exons | TTN, the largest gene, stays smooth |
+| D6. Protein and 3D | Feature view first, 3D second | The right residue is marked, and the page is complete without 3D |
+| D7. Home, Learn, Sources, sharing | Guides, sources page, share images | A genetics reader has checked the guides |
+| D8. Final check | Browser, accessibility, speed and user tests | Section 21 is met |
 
 **Done when:** every page works on phone and desktop in both themes and meets section 21.
 
@@ -528,7 +568,8 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 | Someone treats the site as medical advice | Clear wording on every variant page, ClinVar attribution, no scores of our own |
 | A source changes its format | Scheduled live check, checks before publishing, previous data stays in place |
 | Wrong residue highlighted | Only map proteins with identical sequences |
-| The database outgrows a small server | Measure real size in phase 3 before choosing hosting. If needed, launch with variants that have at least one review star |
+| The database outgrows a small server | Measured: 2.7 GB. A load needs about twice that for a few minutes, because old and new data exist side by side |
+| AlphaFold files don't load on our site | A scripted download was refused (error 403) on 30 December 2026. Test from a browser before D6. If it fails, host the files ourselves, which CC BY 4.0 allows with credit |
 | Animation makes the site slow | Correct static page first, animation second, speed limits checked automatically |
 | Scope keeps growing | Anything outside section 4 waits until after launch |
 
@@ -536,7 +577,7 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 
 | # | Question | Recommendation | Needed by |
 |---|---|---|---|
-| 1 | Is the main audience students and teachers? | Going ahead with yes, unless the owner objects | Before phase 5 |
+| 1 | Is the main audience students and teachers? | **Decided: yes** (30 December 2026) | Before phase 5 |
 | 2 | Name | **Decided: Codonpath** (30 December 2026). VarLens already exists in the same field. The .com, .org and .app domains were unregistered that day. A trademark check is still needed | Buy the domain soon |
 | 3 | Launch without accounts? | Going ahead with yes, unless the owner objects | Before phase 2 |
 | 4 | Free, or paid later? | Free at launch. This affects the hosting plan | Before phase 7 |

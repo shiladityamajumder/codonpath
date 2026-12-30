@@ -1,0 +1,4204 @@
+{
+ "results": [
+  {
+   "entryType": "UniProtKB reviewed (Swiss-Prot)",
+   "primaryAccession": "P16442",
+   "uniProtkbId": "BGAT_HUMAN",
+   "proteinDescription": {
+    "recommendedName": {
+     "fullName": {
+      "value": "Histo-blood group ABO system transferase"
+     }
+    },
+    "alternativeNames": [
+     {
+      "fullName": {
+       "value": "Fucosylglycoprotein 3-alpha-galactosyltransferase"
+      }
+     },
+     {
+      "fullName": {
+       "value": "Fucosylglycoprotein alpha-N-acetylgalactosaminyltransferase"
+      }
+     },
+     {
+      "fullName": {
+       "value": "Glycoprotein-fucosylgalactoside alpha-N-acetylgalactosaminyltransferase"
+      },
+      "ecNumbers": [
+       {
+        "evidences": [
+         {
+          "evidenceCode": "ECO:0000269",
+          "source": "PubMed",
+          "id": "12198488"
+         },
+         {
+          "evidenceCode": "ECO:0000269",
+          "source": "PubMed",
+          "id": "17259183"
+         }
+        ],
+        "value": "2.4.1.40"
+       }
+      ]
+     },
+     {
+      "fullName": {
+       "value": "Glycoprotein-fucosylgalactoside alpha-galactosyltransferase"
+      },
+      "ecNumbers": [
+       {
+        "evidences": [
+         {
+          "evidenceCode": "ECO:0000269",
+          "source": "PubMed",
+          "id": "12198488"
+         },
+         {
+          "evidenceCode": "ECO:0000269",
+          "source": "PubMed",
+          "id": "17259183"
+         }
+        ],
+        "value": "2.4.1.37"
+       }
+      ]
+     },
+     {
+      "fullName": {
+       "value": "Histo-blood group A transferase"
+      },
+      "shortNames": [
+       {
+        "value": "A transferase"
+       },
+       {
+        "evidences": [
+         {
+          "evidenceCode": "ECO:0000303",
+          "source": "PubMed",
+          "id": "16326711"
+         }
+        ],
+        "value": "GTA"
+       }
+      ]
+     },
+     {
+      "fullName": {
+       "value": "Histo-blood group B transferase"
+      },
+      "shortNames": [
+       {
+        "value": "B transferase"
+       },
+       {
+        "evidences": [
+         {
+          "evidenceCode": "ECO:0000303",
+          "source": "PubMed",
+          "id": "16326711"
+         }
+        ],
+        "value": "GTB"
+       }
+      ]
+     },
+     {
+      "fullName": {
+       "value": "NAGAT"
+      }
+     }
+    ],
+    "contains": [
+     {
+      "recommendedName": {
+       "fullName": {
+        "value": "Fucosylglycoprotein alpha-N-acetylgalactosaminyltransferase soluble form"
+       }
+      }
+     }
+    ]
+   },
+   "comments": [
+    {
+     "texts": [
+      {
+       "value": "This protein is the basis of the ABO blood group system. The histo-blood group ABO involves three carbohydrate antigens: A, B, and H. A, B, and AB individuals express a glycosyltransferase activity that converts the H antigen to the A antigen (by addition of N-acetyl-alpha-D-galactosamine (GalNAc)) or to the B antigen (by addition of galactose (Gal)), whereas O individuals lack such activity and express the H antigen precursor unmodified"
+      }
+     ],
+     "commentType": "FUNCTION"
+    },
+    {
+     "texts": [
+      {
+       "evidences": [
+        {
+         "evidenceCode": "ECO:0000269",
+         "source": "PubMed",
+         "id": "12198488"
+        },
+        {
+         "evidenceCode": "ECO:0000269",
+         "source": "PubMed",
+         "id": "12529355"
+        },
+        {
+         "evidenceCode": "ECO:0000269",
+         "source": "PubMed",
+         "id": "16326711"
+        },
+        {
+         "evidenceCode": "ECO:0000269",
+         "source": "PubMed",
+         "id": "17259183"
+        },
+        {
+         "evidenceCode": "ECO:0000269",
+         "source": "PubMed",
+         "id": "2121736"
+        },
+        {
+         "evidenceCode": "ECO:0000269",
+         "source": "Reference",
+         "id": "Ref.20"
+        }
+       ],
+       "value": "Catalyzes the transfer of GalNAc or Gal in an alpha1,3 linkage to the terminal Gal of all five types of naturally occurring H antigens, forming the antigenic structures of the A and B blood groups"
+      }
+     ],
+     "commentType": "FUNCTION"
+    }
+   ],
+   "features": [
+    {
+     "type": "Topological domain",
+     "location": {
+      "start": {
+       "value": 1,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 32,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Cytoplasmic",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000255"
+      }
+     ]
+    },
+    {
+     "type": "Transmembrane",
+     "location": {
+      "start": {
+       "value": 33,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 53,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Helical; Signal-anchor for type II membrane protein",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000255"
+      }
+     ]
+    },
+    {
+     "type": "Topological domain",
+     "location": {
+      "start": {
+       "value": 54,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 354,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Lumenal",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000255"
+      }
+     ]
+    },
+    {
+     "type": "Active site",
+     "location": {
+      "start": {
+       "value": 303,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 303,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Nucleophile",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000250",
+       "source": "UniProtKB",
+       "id": "P14769"
+      }
+     ]
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 121,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 123,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:67138"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12198488"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15475562"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17259183"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R80"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R81"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R82"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8W"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2O1H"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIX"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ0"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2Y7A"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0D"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0F"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0G"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0I"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0K"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXC"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3U0Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0N"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGF"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FQW"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRM"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC4"
+      }
+     ],
+     "ligand": {
+      "name": "UDP-N-acetyl-alpha-D-galactosamine",
+      "id": "ChEBI:CHEBI:67138"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 126,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 126,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:67138"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12198488"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15475562"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17259183"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R80"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R81"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R82"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8W"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2O1H"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIX"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ0"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2Y7A"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0D"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0F"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0G"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0I"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0K"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXC"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3U0Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0N"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGF"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FQW"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRM"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC4"
+      }
+     ],
+     "ligand": {
+      "name": "UDP-N-acetyl-alpha-D-galactosamine",
+      "id": "ChEBI:CHEBI:67138"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 211,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 213,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:67138"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12198488"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15475562"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17259183"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R80"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R81"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R82"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8W"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2O1H"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIX"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ0"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2Y7A"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0D"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0F"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0G"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0I"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0K"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXC"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3U0Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0N"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGF"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FQW"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRM"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC4"
+      }
+     ],
+     "ligand": {
+      "name": "UDP-N-acetyl-alpha-D-galactosamine",
+      "id": "ChEBI:CHEBI:67138"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 211,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 211,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:29035"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12198488"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17259183"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R80"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2O1H"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIX"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ0"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0F"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3U0Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0M"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0N"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0O"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0P"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGF"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      }
+     ],
+     "ligand": {
+      "name": "Mn(2+)",
+      "id": "ChEBI:CHEBI:29035"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 213,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 213,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:29035"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12198488"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17259183"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1LZJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R80"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2O1H"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIX"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ0"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0F"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3U0Y"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0M"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0N"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0O"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0P"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGF"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      }
+     ],
+     "ligand": {
+      "name": "Mn(2+)",
+      "id": "ChEBI:CHEBI:29035"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 233,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 233,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133509"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->3)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133509"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 233,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 233,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133510"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->4)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133510"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 233,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 233,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:140327"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZHJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0M"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0N"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0O"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0P"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGF"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FQW"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRM"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-fucosyl-(1->2)-beta-D-galactosyl derivative",
+      "id": "ChEBI:CHEBI:140327"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 235,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 235,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133509"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->3)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133509"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 245,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 245,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133509"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->3)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133509"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 245,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 245,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133510"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->4)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133510"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 245,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 245,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:140327"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15475562"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7T"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZHJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZIZ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ0"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIY"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ6"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXC"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0M"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0O"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0P"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FQW"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRM"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-fucosyl-(1->2)-beta-D-galactosyl derivative",
+      "id": "ChEBI:CHEBI:140327"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 303,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 303,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133509"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->3)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133509"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 303,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 303,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133510"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->4)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133510"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 303,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 303,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:140327"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15475562"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7T"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1WT2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZHJ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZIZ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ0"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2A8U"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIY"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ6"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0G"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3I0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3IOI"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SX8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXC"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3SXG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0L"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0M"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0O"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0P"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3ZGG"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FQW"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRA"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRB"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRD"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRE"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRH"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRL"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRM"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRO"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4FRQ"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4GBP"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-fucosyl-(1->2)-beta-D-galactosyl derivative",
+      "id": "ChEBI:CHEBI:140327"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 326,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 326,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133509"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->3)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133509"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 326,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 326,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:133510"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-Fuc-(1->2)-beta-D-Gal-(1->4)-beta-D-GlcNAc derivative",
+      "id": "ChEBI:CHEBI:133510"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 326,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 326,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:140327"
+      }
+     ],
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12972418"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326711"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1R7T"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZI5"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "1ZJ3"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RIY"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ4"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ6"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ7"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ8"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "2RJ9"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0M"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0O"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0P"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "3V0Q"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4C2S"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC1"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC2"
+      },
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PDB",
+       "id": "4KC4"
+      }
+     ],
+     "ligand": {
+      "name": "an alpha-L-fucosyl-(1->2)-beta-D-galactosyl derivative",
+      "id": "ChEBI:CHEBI:140327"
+     }
+    }
+   ],
+   "uniProtKBCrossReferences": [
+    {
+     "database": "HGNC",
+     "id": "HGNC:79",
+     "properties": [
+      {
+       "key": "GeneName",
+       "value": "ABO"
+      }
+     ]
+    }
+   ],
+   "sequence": {
+    "value": "MAEVLRTLAGKPKCHALRPMILFLIMLVLVLFGYGVLSPRSLMPGSLERGFCMAVREPDHLQRVSLPRMVYPQPKVLTPCRKDVLVVTPWLAPIVWEGTFNIDILNEQFRLQNTTIGLTVFAIKKYVAFLKLFLETAEKHFMVGHRVHYYVFTDQPAAVPRVTLGTGRQLSVLEVRAYKRWQDVSMRRMEMISDFCERRFLSEVDYLVCVDVDMEFRDHVGVEILTPLFGTLHPGFYGSSREAFTYERRPQSQAYIPKDEGDFYYLGGFFGGSVQEVQRLTRACHQAMMVDQANGIEAVWHDESHLNKYLLRHKPTKVLSPEYLWDQQLLGWPAVLRKLRFTAVPKNHQAVRNP",
+    "length": 354,
+    "molWeight": 40934,
+    "crc64": "A03DA16E630C1608",
+    "md5": "F4CCECA006041B97740C056A1DB7A427"
+   },
+   "extraAttributes": {
+    "uniParcId": "UPI00001268F6"
+   }
+  },
+  {
+   "entryType": "UniProtKB reviewed (Swiss-Prot)",
+   "primaryAccession": "P68871",
+   "uniProtkbId": "HBB_HUMAN",
+   "proteinDescription": {
+    "recommendedName": {
+     "fullName": {
+      "value": "Hemoglobin subunit beta"
+     }
+    },
+    "alternativeNames": [
+     {
+      "fullName": {
+       "value": "Beta-globin"
+      }
+     },
+     {
+      "fullName": {
+       "value": "Hemoglobin beta chain"
+      }
+     }
+    ],
+    "contains": [
+     {
+      "recommendedName": {
+       "fullName": {
+        "value": "LVV-hemorphin-7"
+       }
+      }
+     },
+     {
+      "recommendedName": {
+       "fullName": {
+        "value": "Spinorphin"
+       }
+      }
+     }
+    ]
+   },
+   "comments": [
+    {
+     "texts": [
+      {
+       "evidences": [
+        {
+         "evidenceCode": "ECO:0000269",
+         "source": "PubMed",
+         "id": "28066926"
+        }
+       ],
+       "value": "Involved in oxygen transport from the lung to the various peripheral tissues"
+      }
+     ],
+     "commentType": "FUNCTION"
+    },
+    {
+     "texts": [
+      {
+       "value": "LVV-hemorphin-7 potentiates the activity of bradykinin, causing a decrease in blood pressure"
+      }
+     ],
+     "commentType": "FUNCTION"
+    },
+    {
+     "texts": [
+      {
+       "value": "Functions as an endogenous inhibitor of enkephalin-degrading enzymes such as DPP3, and as a selective antagonist of the P2RX3 receptor which is involved in pain signaling, these properties implicate it as a regulator of pain and inflammation"
+      }
+     ],
+     "commentType": "FUNCTION",
+     "molecule": "Spinorphin"
+    }
+   ],
+   "features": [
+    {
+     "type": "Domain",
+     "location": {
+      "start": {
+       "value": 3,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 147,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Globin",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000255",
+       "source": "PROSITE-ProRule",
+       "id": "PRU00238"
+      }
+     ]
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 2,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 2,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:58248"
+      }
+     ],
+     "ligand": {
+      "name": "(2R)-2,3-bisphosphoglycerate",
+      "id": "ChEBI:CHEBI:58248"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 3,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 3,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:58248"
+      }
+     ],
+     "ligand": {
+      "name": "(2R)-2,3-bisphosphoglycerate",
+      "id": "ChEBI:CHEBI:58248"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 64,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 64,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "distal binding residue",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:60344"
+      },
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:18248"
+      }
+     ],
+     "ligand": {
+      "name": "heme b",
+      "id": "ChEBI:CHEBI:60344"
+     },
+     "ligandPart": {
+      "name": "Fe",
+      "id": "ChEBI:CHEBI:18248"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 83,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 83,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:58248"
+      }
+     ],
+     "ligand": {
+      "name": "(2R)-2,3-bisphosphoglycerate",
+      "id": "ChEBI:CHEBI:58248"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 93,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 93,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "proximal binding residue",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:60344"
+      },
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:18248"
+      }
+     ],
+     "ligand": {
+      "name": "heme b",
+      "id": "ChEBI:CHEBI:60344"
+     },
+     "ligandPart": {
+      "name": "Fe",
+      "id": "ChEBI:CHEBI:18248"
+     }
+    },
+    {
+     "type": "Binding site",
+     "location": {
+      "start": {
+       "value": 144,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 144,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "",
+     "featureCrossReferences": [
+      {
+       "database": "ChEBI",
+       "id": "CHEBI:58248"
+      }
+     ],
+     "ligand": {
+      "name": "(2R)-2,3-bisphosphoglycerate",
+      "id": "ChEBI:CHEBI:58248"
+     }
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 8,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 9,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 26,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 27,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 30,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 31,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 36,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 37,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 38,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 39,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 46,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 47,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 53,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 54,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 57,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 58,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 60,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 60,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Not glycated",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "7358733"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 72,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 73,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 75,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 76,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 83,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 83,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Not glycated",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "7358733"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 85,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 86,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 93,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 94,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 96,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 96,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Not glycated",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "7358733"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 105,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 106,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 111,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 112,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 120,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 121,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 123,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 124,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 129,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 130,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 141,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 142,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Site",
+     "location": {
+      "start": {
+       "value": 145,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 146,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "(Microbial infection) Cleavage; by N.americanus apr-2",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12552433"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 2,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 2,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "N-acetylvaline",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000250",
+       "source": "UniProtKB",
+       "id": "P02086"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 2,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 2,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "N-pyruvate 2-iminyl-valine; in Hb A1b"
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 10,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 10,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Phosphoserine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PubMed",
+       "id": "24275569"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 13,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 13,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Phosphothreonine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PubMed",
+       "id": "24275569"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 45,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 45,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Phosphoserine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PubMed",
+       "id": "24275569"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 51,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 51,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Phosphothreonine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PubMed",
+       "id": "24275569"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 60,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 60,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "N6-acetyllysine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "4531009"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 83,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 83,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "N6-acetyllysine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "4531009"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 88,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 88,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "Phosphothreonine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0007744",
+       "source": "PubMed",
+       "id": "24275569"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 94,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 94,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "S-nitrosocysteine",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "8637569"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "9843411"
+      }
+     ]
+    },
+    {
+     "type": "Modified residue",
+     "location": {
+      "start": {
+       "value": 145,
+       "modifier": "EXACT"
+      },
+      "end": {
+       "value": 145,
+       "modifier": "EXACT"
+      }
+     },
+     "description": "N6-acetyllysine; alternate",
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "4531009"
+      }
+     ]
+    }
+   ],
+   "uniProtKBCrossReferences": [
+    {
+     "database": "MANE-Select",
+     "id": "ENST00000335295.4",
+     "properties": [
+      {
+       "key": "ProteinId",
+       "value": "ENSP00000333994.3"
+      },
+      {
+       "key": "RefSeqNucleotideId",
+       "value": "NM_000518.5"
+      },
+      {
+       "key": "RefSeqProteinId",
+       "value": "NP_000509.1"
+      }
+     ]
+    },
+    {
+     "database": "HGNC",
+     "id": "HGNC:4827",
+     "properties": [
+      {
+       "key": "GeneName",
+       "value": "HBB"
+      }
+     ]
+    }
+   ],
+   "sequence": {
+    "value": "MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH",
+    "length": 147,
+    "molWeight": 15998,
+    "crc64": "A31F6D621C6556A1",
+    "md5": "209D686939D0B8D1EA089368150140E2"
+   },
+   "extraAttributes": {
+    "uniParcId": "UPI00000015C9"
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
-"""Command-line data loader (phase 3).
+"""Command-line data loader. Run `uv run python -m loader --help`.
 
-Kept outside `app` so that a failed data load can never affect the running API. It will have one
-file per source: hgnc, mane, uniprot, alphafold and clinvar.
+Kept outside `app` so that a failed data load can never affect the running API. Every source follows
+the same steps: download, verify, read, check, then publish in one transaction.
 """

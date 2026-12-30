@@ -5,7 +5,7 @@ protein to 3D structure, using real, sourced data.
 
 > Codonpath is for learning and research. It does not give medical advice.
 
-**Status:** the project structure and database are ready. Loading real data comes next. See the
+**Status:** the database holds 4.6 million real variants. The API comes next. See the
 [project plan](PROJECT_PLAN.md).
 
 ## Start it
@@ -18,6 +18,13 @@ pwsh scripts/dev.ps1
 
 - Website: http://localhost:3000
 - API docs: http://127.0.0.1:8000/docs
+
+Then load the data. The sample is enough for a first look:
+
+```powershell
+cd backend
+uv run python -m loader run --sample
+```
 
 ## What is where
 

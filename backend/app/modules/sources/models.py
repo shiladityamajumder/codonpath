@@ -2,8 +2,10 @@
 
 from datetime import date, datetime
 from enum import StrEnum
+from typing import Any
 
 from sqlalchemy import DateTime, Identity, Index, UniqueConstraint
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -46,3 +48,5 @@ class DataRelease(Base):
     released_on: Mapped[date | None]
     loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     row_count: Mapped[int | None]
+    # What the loader checked, what it skipped and why. Shown on the Sources page.
+    report: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default="{}")
