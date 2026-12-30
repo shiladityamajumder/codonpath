@@ -5,7 +5,7 @@ protein to 3D structure, using real, sourced data.
 
 > Codonpath is for learning and research. It does not give medical advice.
 
-**Status:** the project structure is ready. The database and real data come next. See the
+**Status:** the project structure and database are ready. Loading real data comes next. See the
 [project plan](PROJECT_PLAN.md).
 
 ## Start it
@@ -26,6 +26,7 @@ pwsh scripts/dev.ps1
 | [`backend/`](backend/README.md) | FastAPI service, data loader, database migrations |
 | [`frontend/`](frontend/README.md) | Next.js website |
 | [`research/notebooks/`](research/notebooks/README.md) | 27 notebooks behind the science |
+| `docs/` | [Database guide](docs/DATABASE.md), [scientific limits](docs/SCIENTIFIC_LIMITS.md) |
 | `scripts/` | Commands for local work |
 | `.github/workflows/` | Checks that run on every pull request |
 

@@ -8,8 +8,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.core.config import get_settings
 from app.db.base import Base
-
-# Import each module's models here so Alembic can compare them with the database.
+from app.db.models import __all__ as _all_tables  # noqa: F401 - loads every table
 
 
 def run_migrations(connection: Connection) -> None:

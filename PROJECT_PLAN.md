@@ -1,6 +1,6 @@
 # Codonpath: Product and Engineering Plan (v2)
 
-**Status:** phase 1 built, waiting for review · **Updated:** 30 December 2026 · **Replaces:** plan v1 (`archive/PROJECT_PLAN_v1.md`, kept locally)
+**Status:** phase 2 built, waiting for review · **Updated:** 30 December 2026 · **Replaces:** plan v1
 
 > **See what one DNA letter can change.** Search a human genetic variant and follow it from DNA to protein to 3D structure, using real, sourced data.
 
@@ -11,8 +11,8 @@ We build in phases, in order. A phase starts only when the one before it meets i
 | Phase | Result | State |
 |---|---|---|
 | 0. Planning | This document agreed | Done |
-| 1. Project structure | `backend/` and `frontend/` both run locally | Built, in review |
-| 2. Database | Schema created by migrations | Not started |
+| 1. Project structure | `backend/` and `frontend/` both run locally | Done |
+| 2. Database | Schema created by migrations | Built, in review |
 | 3. Data loading | Real, checked data in PostgreSQL | Not started |
 | 4. Backend API | All v1 endpoints working and documented | Not started |
 | 5. Frontend | Complete, responsive, animated site | Not started |
@@ -230,43 +230,35 @@ codonpath/
 
 ## 11. Design decisions
 
-1. **One row per allele.** `rs334` covers three different DNA changes, so it is three variants. Identity is genome build + chromosome + position + reference + alternate. The rsID is a searchable label and not the key.
-2. **GRCh38 only.** One genome build prevents coordinate mistakes. The build is stored and shown.
+1. **One row per allele.** `rs334` covers three different DNA changes, so it is three variants. Identity is chromosome + position + reference + alternate. The rsID is a searchable label and not the key.
+2. **GRCh38 only.** One genome build prevents coordinate mistakes. The build is shown on every page.
 3. **One reference transcript per gene:** MANE Select, the transcript agreed by NCBI and Ensembl. MANE Plus Clinical is also stored where it exists. This settles most "which transcript?" ambiguity.
 4. **Protein positions are mapped only when sequences match.** We draw a variant on a UniProt or AlphaFold protein only if the MANE protein sequence is identical to it. Otherwise the page explains why the 3D highlight is unavailable. This prevents a highlight on the wrong residue.
 5. **Every row knows its data release**, so any value can be traced to a source file and date.
 
 ## 12. Tables
 
-```text
-data_release ──< (every loaded table)
+The full design, with the reason for each rule, is in [docs/DATABASE.md](docs/DATABASE.md).
 
-gene ──< gene_alias
-  └──< transcript ──< exon
-          │   └── protein_link >── protein ──< protein_feature
-          │                           └──< structure
-          └──< variant_consequence >── variant ── clinvar_record ──< clinvar_condition
-```
+| Table | Holds |
+|---|---|
+| `data_release` | Which version of each source is loaded, with its file, checksum and date |
+| `gene`, `gene_alias` | Official genes and their other names |
+| `transcript`, `exon` | The agreed reference version of each gene, and its parts |
+| `protein`, `protein_feature`, `structure` | UniProt proteins, their domains and sites, and AlphaFold models |
+| `protein_link` | Which protein a transcript makes, and whether the sequences are identical |
+| `variant` | One row per DNA change |
+| `variant_consequence` | What the change does to the transcript and the protein |
+| `clinvar_record`, `clinvar_record_condition`, `condition` | ClinVar's answers and the conditions they are about |
 
-| Table | Main columns | Notes |
-|---|---|---|
-| `data_release` | source, version, file URL, checksum, loaded date, row count, status | One "current" release per source |
-| `gene` | HGNC ID, symbol, name, Ensembl ID, NCBI ID, chromosome, start, end, strand | HGNC ID is the stable identity |
-| `gene_alias` | gene, alias, kind (previous or alternative) | Lets old names still find the gene |
-| `transcript` | gene, RefSeq and Ensembl IDs with versions, MANE status, coding start and end, coding sequence | |
-| `exon` | transcript, number, start, end | Draws the gene map |
-| `protein` | UniProt accession, name, function text, sequence, length, mass | |
-| `protein_link` | transcript, protein, `sequence_identical` | Enforces decision 4 |
-| `protein_feature` | protein, type, start, end, description, evidence | Domains, active sites, binding sites |
-| `structure` | protein, model ID, version, file URLs, average confidence | Files stay at AlphaFold DB |
-| `variant` | build, chromosome, position, ref, alt, type, rsID, ClinVar ID | Unique on the first five |
-| `variant_consequence` | variant, transcript, consequence, HGVS c. and p., codons, amino acids, protein position | |
-| `clinvar_record` | variant, kind (germline, somatic impact or oncogenicity), classification, review status, stars (0–4), last evaluated, submission count | |
-| `clinvar_condition` | ClinVar record, condition name, condition ID | |
+Changes from the first draft of this plan, made after measuring the real files:
 
-**Indexes, driven by real queries:** rsID; ClinVar ID; unique variant identity; gene + protein position (variant map); gene symbol and alias with trigram matching (autocomplete); gene + amino-acid change (`HBB E7V`).
+- No genome build column, because every row is GRCh38.
+- Genes have no position of their own. The transcript has it, and a few transcripts have none.
+- Conditions have their own table, because the same names repeat millions of times.
+- `HBB E7V` needs no separate index. The gene and position index already narrows it to a few rows.
 
-**Expected size:** about 4.6 million variants. The source text for them is about 2 GB, so we plan for **5–10 GB** with indexes. This is an estimate until phase 3 measures it. It is comfortable for PostgreSQL but likely too big for free database plans.
+**Size:** 2.6 GB, measured by loading 4,629,624 real variants with one consequence and one ClinVar record each. We expect 3–4 GB once conditions, proteins and exons are added.
 
 ---
 
@@ -478,6 +470,11 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 
 **Done when:** migrations run cleanly up and down on an empty database, and integration tests prove the uniqueness and linking rules.
 
+**Result (30 December 2026):** 14 tables, tested with every usable ClinVar variant. Lessons for later phases:
+- Phase 3: loading in one worker is slow, mostly because PostgreSQL checks millions of links one by one. Load in parallel, and add the links to `variant_consequence` after its data.
+- Phase 4: look up the transcript first, then its variants. In one combined query, the first page for the largest gene took 144 ms instead of 0.3 ms.
+- Phase 7: set `random_page_cost=1.1` on the live server too.
+
 ### Phase 3: Data loading
 - Build one loader at a time in the order of section 14, development set first.
 - Build the science engine and the accuracy checks.
@@ -487,6 +484,7 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 
 ### Phase 4: Backend API
 - Genes → search → variants → proteins → sources → live lookup.
+- Calculate protein properties with Biopython: mass, charge point (pI), water preference (GRAVY) and composition.
 - Add caching, rate limits and API documentation.
 
 **Done when:** all endpoints meet the speed target on full data, tests pass, and the reference variants are correct through the API.

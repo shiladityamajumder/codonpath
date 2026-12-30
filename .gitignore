@@ -3,9 +3,6 @@
 .env.*
 !.env.example
 
-# The previous backend, kept on this computer for reference until phase 4
-/archive/
-
 # Python
 .venv/
 __pycache__/

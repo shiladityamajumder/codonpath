@@ -5,6 +5,8 @@ name: codonpath
 services:
   postgres:
     image: postgres:17-alpine
+    # The default assumes a spinning disk, which makes PostgreSQL scan whole tables needlessly.
+    command: ["postgres", "-c", "random_page_cost=1.1"]
     environment:
       POSTGRES_DB: codonpath
       POSTGRES_USER: codonpath
