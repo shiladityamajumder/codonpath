@@ -1,5 +1,7 @@
-import { ComingSoon } from "@/components/coming-soon";
+import { PageMessage } from "@/components/page-message";
 
 export default function NotFound() {
-  return <ComingSoon title="Page not found">Check the address, or start a new search.</ComingSoon>;
+  return (
+    <PageMessage title="Page not found">Check the address, or start a new search.</PageMessage>
+  );
 }

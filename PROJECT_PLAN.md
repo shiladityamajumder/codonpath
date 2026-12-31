@@ -14,8 +14,8 @@ We build in phases, in order. A phase starts only when the one before it meets i
 | 1. Project structure | `backend/` and `frontend/` both run locally | Done |
 | 2. Database | Schema created by migrations | Done |
 | 3. Data loading | Real, checked data in PostgreSQL | Done |
-| 4. Backend API | All v1 endpoints working and documented | Built, in review |
-| 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | Design approved |
+| 4. Backend API | All v1 endpoints working and documented | Done |
+| 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | D1 to D5 built, in review |
 | 6. Full testing | Tested end to end, fast and accessible | Not started |
 | 7. Go live | Public site on our own domain | Not started |
 | 8. Promote and grow | Real users and feedback | Not started |
@@ -380,6 +380,7 @@ download → verify checksum → staging tables → clean → check → publish 
 | `/variant/[id]` | The full variant story |
 | `/variant/rs…` | Goes straight to the variant if there is one allele, otherwise shows an allele picker |
 | `/gene/[symbol]` | Gene summary, exon map, variant map |
+| `/condition/[key]` | A disease or trait, and the genes with variants reported for it |
 | `/protein/[accession]` | Protein and 3D structure |
 | `/learn/[topic]` | Interactive explainers |
 | `/data` | Sources, versions, method and limits |
@@ -402,14 +403,23 @@ Not every variant is a simple substitution. Deletions, frameshifts, splice and n
 
 ## 20. Design direction
 
-**Decided on 30 December 2026: the "Path" direction.** One grey line shows the normal gene and one magenta line shows the variant. They run together until the change, then split.
+**Decided on 30 December 2026: the "Path" direction.** One grey line shows the normal gene and one crimson line shows the variant. They run together until the change, then split.
 
-- **Magenta only ever means "different".** It never means "bad", and it is not used for buttons or decoration.
+**Colours and style, chosen by the owner on 30 December 2026.** They replace the first idea of a magenta line and two themes. The style follows the owner's portfolio: Geist type, large tight headlines, thin black lines, and headings on the left with content on the right.
+
+| Colour | Share of a page | Used for |
+|---|---|---|
+| Off-white | about 65% | Background and breathing space |
+| Black and grey | about 25% | Type and dark sections |
+| Crimson | about 7% | The brand, main actions, and the letter that changed |
+| Teal | about 3% | Scientific labels only: positions, codon numbers, notes in drawings |
+
+- **Crimson never means "harmful".** ClinVar's answers are shown in black, with their exact words and stars.
 - **Evidence stands outside the path.** ClinVar's answer is never part of the drawing. Lines that join again do not mean "harmless", and the page says so.
 - **Colour is never the only signal.** Letters and labels say the same thing.
-- **Light and dark themes** from the start.
-- **Motion has a job:** it shows how one thing becomes another. It never delays the answer, and it is replaced by simple fades for people who prefer reduced motion.
-- **Mobile first:** designed at 375 px, then expanded. Wide sequences scroll inside their own area and never the whole page.
+- **One theme.** The black sections are part of the design. A second, dark theme would undo the balance above.
+- **Motion has a job:** it shows how one thing becomes another. It never delays the answer, and it is off for people who prefer reduced motion.
+- **Mobile first:** no page is wider than the screen at 360 px.
 
 ## 21. Quality bar
 
@@ -533,16 +543,26 @@ D0 and D1 can start during phase 4. The others need the API. Each step ends with
 | Step | Result | Accepted when |
 |---|---|---|
 | D0. Test the idea | Clickable prototype, shown to five students or teachers | Four of five can explain the change |
-| D1. Foundations | Colours, type, layout, buttons, page states | Contrast and touch sizes pass in both themes |
-| D2. Search | Suggestions, results page, search in the header | The sample searches work by keyboard and touch |
-| D3. Variant page, no motion | Answer, path, evidence, sources | All reference variants match the sources |
-| D4. Steps and Present mode | Path animation, full-screen mode | Works by keyboard and with reduced motion |
-| D5. Gene page | Variant map, filters, exons | TTN, the largest gene, stays smooth |
+| D1. Foundations (built) | Colours, type, layout, buttons, page states | Contrast and touch sizes pass |
+| D2. Search (built) | Suggestions, results page, search in the header | The sample searches work by keyboard and touch |
+| D3. Variant page, no motion (built) | Answer, path, evidence, sources | All reference variants match the sources |
+| D4. Steps and Present mode (built) | Path animation, full-screen mode | Works by keyboard and with reduced motion |
+| D5. Gene page (built) | Variant map, filters, exons | TTN, the largest gene, stays smooth |
 | D6. Protein and 3D | Feature view first, 3D second | The right residue is marked, and the page is complete without 3D |
 | D7. Home, Learn, Sources, sharing | Guides, sources page, share images | A genetics reader has checked the guides |
 | D8. Final check | Browser, accessibility, speed and user tests | Section 21 is met |
 
-**Done when:** every page works on phone and desktop in both themes and meets section 21.
+**Built on 30 December 2026, waiting for review:** D1 to D5, and from D7 the home and sources pages. The home page starts with the real HBB gene, in which visitors can change any letter. Checked with real data: 95 random pages at phone size, and an automatic accessibility check of 13 pages.
+
+**Still open:**
+
+- D0: show the site to five students or teachers. The site itself now replaces the prototype.
+- D6: the 3D viewer. Pages link to AlphaFold until then.
+- D7: guides for `/learn`, and share images. There is no Learn page or link until a guide exists.
+- D8: the final check on real phones and with a screen reader.
+- Search doesn't know the short form for an early stop, such as `CFTR G542X`.
+
+**Done when:** every page works on phone and desktop and meets section 21.
 
 ### Phase 6: Full testing
 - Browser, accessibility, speed, load and security checks.

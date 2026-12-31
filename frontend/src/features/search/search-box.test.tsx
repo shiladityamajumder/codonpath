@@ -120,3 +120,24 @@ test("does nothing for empty text", async () => {
 
   expect(fetch).not.toHaveBeenCalled();
 });
+
+test("suggests while typing, and opens a disease with the keyboard", async () => {
+  apiReturns(200, {
+    query: "sickle",
+    interpretations: [],
+    suggestions: [suggestion("condition", "C0002895", "Sickle cell-hemoglobin SS disease")],
+    message: "Nothing is called “sickle”.",
+  });
+  render(<SearchBox />);
+  await userEvent.type(screen.getByLabelText(/search a gene/i), "sickle");
+
+  const link = await screen.findByRole("link", { name: /Condition Sickle cell/ });
+  expect(link).toHaveAttribute("href", "/condition/C0002895");
+  expect(screen.queryByText(/Nothing is called/)).toBeNull();
+
+  await userEvent.keyboard("{ArrowDown}");
+  expect(link).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  expect(screen.getByLabelText(/search a gene/i)).toHaveFocus();
+  expect(screen.queryByRole("link")).toBeNull();
+});

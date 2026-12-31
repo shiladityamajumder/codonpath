@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ViewTransition } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -15,12 +16,22 @@ export const metadata: Metadata = {
     "Search a human genetic variant and follow it from DNA to protein, using real, sourced data.",
 };
 
+export const viewport: Viewport = { themeColor: "#f8f8f6" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
+        <a
+          href="#content"
+          className="sr-only z-40 rounded-lg bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to the content
+        </a>
         <SiteHeader />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:py-20">{children}</main>
+        <main id="content" className="flex-1">
+          <ViewTransition>{children}</ViewTransition>
+        </main>
         <SiteFooter />
       </body>
     </html>

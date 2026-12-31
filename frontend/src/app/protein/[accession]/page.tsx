@@ -1,23 +1,137 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { ExternalLink } from "@/components/external-link";
+import { Facts } from "@/components/facts";
+import { LoadFailed } from "@/components/page-message";
+import { PageLoading } from "@/components/page-loading";
+import { Section } from "@/components/section";
+import { SourceSection } from "@/components/source-list";
+import { FeatureTracks } from "@/features/protein/feature-tracks";
+import { getProtein } from "@/lib/api/server";
+import { formatCount } from "@/lib/format";
 
 type Props = PageProps<"/protein/[accession]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { accession } = await params;
-  return { title: decodeURIComponent(accession) };
+  const result = await getProtein(decodeURIComponent((await params).accession));
+  if (!result.ok) return { title: "Protein" };
+  const { name, accession } = result.data;
+  return {
+    title: `${name} (${accession})`,
+    description: `The human protein ${name}: what it does, its parts and its sequence.`,
+  };
 }
 
 export default function ProteinPage({ params }: Props) {
   return (
-    <Suspense fallback={<p>Loading…</p>}>
-      {params.then(({ accession }) => (
-        <ComingSoon title={decodeURIComponent(accession)}>
-          We are building this page. It will show what the protein does and its 3D shape.
-        </ComingSoon>
-      ))}
+    <Suspense fallback={<PageLoading />}>
+      <Protein params={params} />
     </Suspense>
   );
+}
+
+async function Protein({ params }: Pick<Props, "params">) {
+  const result = await getProtein(decodeURIComponent((await params).accession));
+  if (!result.ok) return <LoadFailed {...result} />;
+  const protein = result.data;
+  const { accession, name, length, structure, properties, genes } = protein;
+  const [lead, ...more] = protein.function?.split(/\n+/) ?? [];
+
+  return (
+    <>
+      <div className="shell pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <p className="text-lg">
+          {genes.length > 0 && "Made by "}
+          {genes.map(({ symbol }, index) => (
+            <span key={symbol}>
+              {index > 0 && ", "}
+              <Link href={`/gene/${symbol}`} className="font-medium text-link">
+                {symbol}
+              </Link>
+            </span>
+          ))}
+        </p>
+        <h1 className="mt-5 max-w-5xl animate-rise title-xl hyphens-auto">{name}</h1>
+        {lead && <p className="mt-6 max-w-3xl lead text-ink-soft">{lead}</p>}
+        {more.length > 0 && (
+          <details className="mt-3 max-w-3xl text-ink-soft">
+            <summary className="min-h-11 py-2 text-ink">
+              <span className="text-link">More about what it does</span>
+            </summary>
+            {more.map((paragraph) => (
+              <p key={paragraph} className="mt-3">
+                {paragraph}
+              </p>
+            ))}
+          </details>
+        )}
+      </div>
+
+      <div className="bg-night text-on-night">
+        <div className="shell section-space">
+          <h2 className="mb-10 max-w-3xl title-lg">Parts of the protein</h2>
+          <FeatureTracks features={protein.features} length={length} />
+        </div>
+      </div>
+
+      <Section title="Facts" first>
+        <Facts
+          facts={[
+            ["Length", `${formatCount(length)} amino acids`],
+            ["Mass", `${formatCount(protein.massDa)} Da`],
+            ["Neutral at", properties && `pH ${properties.isoelectricPoint}`],
+            [
+              "Water",
+              properties &&
+                `${waterInWords(properties.averageHydropathy)} (${properties.averageHydropathy})`,
+            ],
+            [
+              "UniProt",
+              <ExternalLink key="uniprot" href={`https://www.uniprot.org/uniprotkb/${accession}`}>
+                {accession}
+              </ExternalLink>,
+            ],
+          ]}
+        />
+        <p className="mt-5 text-ink-soft">
+          Calculated from the full sequence, before the cell cuts or changes it.
+        </p>
+      </Section>
+
+      {structure && (
+        <Section title="Its predicted shape" intro="A prediction by AlphaFold, not an experiment.">
+          <p className="lead">
+            AlphaFold’s average confidence is {structure.meanConfidence.toFixed(0)} out of 100.{" "}
+            {structure.meanConfidence >= 70
+              ? "Some parts can still be less certain."
+              : "That is low, so don’t draw conclusions from this shape."}
+          </p>
+          <p className="mt-5">
+            <ExternalLink href={`https://alphafold.ebi.ac.uk/entry/${accession}`}>
+              See the 3D shape at AlphaFold
+            </ExternalLink>
+          </p>
+        </Section>
+      )}
+
+      <Section title="Sequence" intro="One letter for each amino acid, in groups of ten.">
+        <p className="max-h-96 overflow-y-auto font-mono leading-8" tabIndex={0}>
+          {protein.sequence.match(/.{1,10}/g)?.map((group, index) => (
+            <span key={index} className="mr-3 inline-block">
+              {group}
+            </span>
+          ))}
+        </p>
+      </Section>
+      <SourceSection sources={protein.sources} />
+    </>
+  );
+}
+
+/** Close to zero, the parts that avoid water and those that mix with it balance out. */
+function waterInWords(averageHydropathy: number): string {
+  if (Math.abs(averageHydropathy) < 0.1) return "Balanced on average";
+  return averageHydropathy > 0 ? "Avoids it on average" : "Mixes with it on average";
 }

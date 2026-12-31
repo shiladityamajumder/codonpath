@@ -1,24 +1,65 @@
-/* Every colour and font in the product. Components use these names, never raw values. */
+/*
+ * Every colour and font in the product. Components use these names, never raw values.
+ *
+ * The balance of a page: about 65% paper, 25% ink and night, 7% crimson, 3% teal.
+ *   Crimson: the brand, main actions, and the letter that changed. It never means "harmful".
+ *   Teal:    scientific detail only, such as positions, codon numbers and labels in drawings.
+ */
 @theme {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-canvas: light-dark(#fafbfc, #0d1117);
-  --color-surface: light-dark(#ffffff, #161c25);
-  --color-line: light-dark(#d5dbe3, #2c3644);
-  --color-ink: light-dark(#111827, #eef2f7);
-  --color-ink-soft: light-dark(#4b5768, #a5b1c2);
-  --color-brand: light-dark(#0f5f8c, #6cc4f2);
-  --color-on-brand: light-dark(#ffffff, #0d1117);
-  --color-problem: light-dark(#a3261b, #ff9b8f);
+  --color-paper: #f8f8f6;
+  --color-surface: #ffffff;
+  --color-line: #e1e1dd;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #595957;
 
-  /* DNA letters. Always shown together with the letter, so colour is never the only signal. */
-  --color-base-a: light-dark(#17703f, #6fd69b);
-  --color-base-c: light-dark(#1d5fa8, #7fb8f5);
-  --color-base-g: light-dark(#8a5a00, #f0be5c);
-  --color-base-t: light-dark(#b02a37, #ff94a0);
-}
+  --color-crimson: #dc143c;
+  --color-crimson-deep: #b80f31;
+  --color-teal: #0f766e;
 
-:root {
-  color-scheme: light dark;
+  /* Dark sections. */
+  --color-night: #0a0a0a;
+  --color-night-raised: #191919;
+  --color-night-line: #333331;
+  --color-on-night: #f8f8f6;
+  --color-on-night-soft: #a8a8a4;
+  --color-crimson-light: #ff5c78;
+  --color-teal-light: #5cc9be;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.7s var(--ease-out) both;
+  --animate-appear: appear 0.5s ease-out both;
+  --animate-roll: roll 0.5s var(--ease-out) both;
+  --animate-draw: draw 1.4s var(--ease-out) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  /* A letter that turns over, like a counter. */
+  @keyframes roll {
+    from {
+      opacity: 0;
+      transform: translateY(-70%);
+    }
+  }
+  /* Shows a drawing from left to right, as if a pen moved along it. */
+  @keyframes draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
 }
