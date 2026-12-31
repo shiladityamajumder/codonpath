@@ -116,6 +116,8 @@ export function StructureViewer({ modelUrl, label, mark }: Props) {
   };
 
   const isReady = status === "ready";
+  // Expected until the shape says otherwise, so that nothing moves when it arrives.
+  const hasMark = mark != null && (isSafe || !isReady);
   const shown = !isReady ? undefined : (pointed ?? (isSafe && from === to ? found : undefined));
 
   return (
@@ -138,7 +140,7 @@ export function StructureViewer({ modelUrl, label, mark }: Props) {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="flex flex-wrap gap-2">
-          {from !== undefined && (
+          {hasMark && (
             <>
               <Control isOn={view === "whole"} isReady={isReady} onClick={() => show("whole")}>
                 Whole protein
@@ -181,7 +183,7 @@ export function StructureViewer({ modelUrl, label, mark }: Props) {
           )
         )}
       </p>
-      <Legend hasMark={from !== undefined} />
+      <Legend hasMark={hasMark} />
     </div>
   );
 }

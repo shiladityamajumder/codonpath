@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 
+import { Reveal } from "@/components/reveal";
 import { Stars } from "@/features/evidence/stars";
 import { CLASSIFICATIONS, CONSEQUENCES } from "@/features/variant-story/wording";
 import {
@@ -88,7 +89,7 @@ export function VariantExplorer({ symbol, lanes, firstPage, condition }: Props) 
   return (
     <>
       <div className="bg-night text-on-night">
-        <div className="shell section-space">
+        <Reveal className="shell section-space">
           <h2 className="max-w-3xl title-lg">
             {formatCount(lanes.total)} known {lanes.total === 1 ? "variant" : "variants"} in{" "}
             {symbol}
@@ -102,7 +103,7 @@ export function VariantExplorer({ symbol, lanes, firstPage, condition }: Props) 
               onLane={(group) => change({ classification: group === classification ? "" : group })}
             />
           )}
-        </div>
+        </Reveal>
       </div>
 
       <div className="shell section-space" id="variants">

@@ -19,7 +19,7 @@ export function describeEdit(codons: string[], { codon, place, letter }: Edit) {
     }
     if (codon === 1) return "The start signal is lost. The cell may not make this protein.";
     if (newAcid === "*") {
-      return `A stop signal. The protein would end after ${codon - 1} of ${codons.length - 1} amino acids.`;
+      return `The protein would end after ${codon - 1} of ${codons.length - 1} amino acids.`;
     }
     if (oldAcid === "*") return "The stop signal is lost. The protein would become longer.";
     if (codon === 7 && newAcid === "V") return "This is the change behind sickle cell disease.";

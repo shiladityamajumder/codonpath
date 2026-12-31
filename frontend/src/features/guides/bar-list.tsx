@@ -18,7 +18,7 @@ export function BarList({ rows }: { rows: { name: string; value: number }[] }) {
             </dt>
             <dd className="mt-2 h-3 rounded-xs bg-line" aria-hidden>
               <div
-                className="h-full rounded-xs bg-ink transition-[width] duration-500 ease-out"
+                className="h-full origin-left rounded-xs bg-ink transition-[width] duration-500 ease-out seen:animate-widen"
                 style={{ width: `${share}%` }}
               />
             </dd>

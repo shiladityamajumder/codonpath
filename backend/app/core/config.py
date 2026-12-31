@@ -4,7 +4,7 @@ from functools import lru_cache
 from typing import Literal
 from uuid import uuid4
 
-from pydantic import Field, PostgresDsn, RedisDsn
+from pydantic import Field, PostgresDsn, RedisDsn, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     database_pool_size: int = Field(default=10, ge=1, le=50)
 
     rate_limit_per_minute: int = Field(default=300, ge=1)
+    # A secret shared with the website's server, which loads pages for all visitors.
+    website_key: SecretStr | None = Field(default=None, min_length=32)
+    website_rate_limit_per_minute: int = Field(default=3000, ge=1)
     # Set it to the Git commit when deploying. Browsers keep answers until it or the data changes.
     build_id: str = Field(default_factory=lambda: uuid4().hex)
 

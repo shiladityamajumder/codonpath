@@ -6,6 +6,7 @@ import { ExternalLink } from "@/components/external-link";
 import { Facts } from "@/components/facts";
 import { LoadFailed } from "@/components/page-message";
 import { PageLoading } from "@/components/page-loading";
+import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { SourceSection } from "@/components/source-list";
 import { FeatureTracks } from "@/features/protein/feature-tracks";
@@ -72,11 +73,11 @@ async function Protein({ params }: Pick<Props, "params">) {
       </div>
 
       <div className="bg-night text-on-night">
-        <div className="shell section-space">
+        <Reveal className="shell section-space">
           <h2 className="mb-10 max-w-3xl title-lg">Parts of the protein</h2>
           <FeatureTracks features={protein.features} length={length} />
           <Shape protein={protein} />
-        </div>
+        </Reveal>
       </div>
 
       <Section title="Facts" first>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { ArrowRight } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import type { ChromosomeInfo } from "@/lib/api/server";
 import { formatCount } from "@/lib/format";
 import { chromosomeHref } from "./lists";
@@ -24,7 +25,8 @@ export function ChromosomeMap({ chromosomes, first }: Props) {
 
   return (
     <>
-      <div
+      <Reveal
+        each
         role="group"
         aria-label="Choose a chromosome"
         className="grid grid-cols-12 items-end gap-y-6 max-[22rem]:-mx-2 lg:grid-cols-24"
@@ -39,7 +41,7 @@ export function ChromosomeMap({ chromosomes, first }: Props) {
             className="group flex flex-col items-center gap-2 text-on-night-soft transition-colors hover:text-on-night aria-pressed:text-on-night"
           >
             <span
-              className="w-4 rounded-full outline-offset-3 outline-transparent transition-[outline-color] group-hover:outline-2 group-hover:outline-night-line group-aria-pressed:outline-2 group-aria-pressed:outline-crimson-light sm:w-5"
+              className="w-4 rounded-full outline-offset-3 outline-transparent transition-[outline-color] group-hover:outline-2 group-hover:outline-night-line group-aria-pressed:outline-2 group-aria-pressed:outline-crimson-light sm:w-5 seen:animate-grow seen:[animation-delay:var(--delay)]"
               style={{
                 height: `calc(${TALLEST} * ${(chromosome.length / longest).toFixed(3)})`,
                 background: shade(chromosome.genesPerPart, densest),
@@ -48,7 +50,7 @@ export function ChromosomeMap({ chromosomes, first }: Props) {
             <span className="min-h-6 pt-1 text-sm">{chromosome.name}</span>
           </button>
         ))}
-      </div>
+      </Reveal>
       <p className="mt-6 flex items-center gap-3 text-sm text-on-night-soft">
         Few genes
         <span
@@ -81,7 +83,7 @@ export function ChromosomeMap({ chromosomes, first }: Props) {
           </p>
           <ul key={chosen.name} className="animate-appear border-t border-night-line">
             {chosen.topGenes.map(({ symbol, name, start, pathogenicCount }) => (
-              <li key={symbol} className="border-b border-night-line">
+              <li key={symbol} className="row-line border-b border-night-line">
                 <Link
                   href={`/gene/${symbol}`}
                   prefetch={false}

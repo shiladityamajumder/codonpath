@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ExternalLink } from "@/components/external-link";
+import { Reveal } from "@/components/reveal";
 import { StructureViewer } from "@/features/structure-viewer/structure-viewer";
 import { describeMark } from "@/features/structure-viewer/variant-mark";
 import type { FeatureInfo, VariantEffect } from "@/lib/api/client";
@@ -46,7 +47,7 @@ export function ProteinPlace({ effect, protein }: Props) {
 
   return (
     <section className="bg-night text-on-night">
-      <div className="shell section-space">
+      <Reveal className="shell section-space">
         <h2 className="max-w-3xl title-lg">Its place in the protein</h2>
         <p className="mt-4 mb-10 text-on-night-soft">
           <Link href={`/protein/${accession}`} className="text-on-night text-link">
@@ -68,7 +69,7 @@ export function ProteinPlace({ effect, protein }: Props) {
         ) : (
           <div className="max-w-3xl">{words}</div>
         )}
-      </div>
+      </Reveal>
     </section>
   );
 }

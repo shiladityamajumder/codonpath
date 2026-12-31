@@ -35,12 +35,16 @@ export class ApiError extends Error {
   }
 }
 
-export async function get<T>(path: string, query: Query = {}, signal?: AbortSignal): Promise<T> {
+export async function get<T>(
+  path: string,
+  query: Query = {},
+  options?: Pick<RequestInit, "signal" | "headers">,
+): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/api/v1${path}${toQueryString(query)}`, { signal });
+    response = await fetch(`${API_URL}/api/v1${path}${toQueryString(query)}`, options);
   } catch (error) {
-    if (signal?.aborted) throw error;
+    if (options?.signal?.aborted) throw error;
     throw new ApiError("We could not reach the server. Please try again.", "network_error");
   }
   if (response.ok) return response.json();
@@ -63,7 +67,7 @@ function toQueryString(query: Query): string {
 }
 
 export const searchFor = (text: string, signal?: AbortSignal) =>
-  get<SearchResult>("/search", { q: text }, signal);
+  get<SearchResult>("/search", { q: text }, { signal });
 
 export const listGeneVariants = (symbol: string, query: Query, signal?: AbortSignal) =>
-  get<GeneVariantPage>(`/genes/${encodeURIComponent(symbol)}/variants`, query, signal);
+  get<GeneVariantPage>(`/genes/${encodeURIComponent(symbol)}/variants`, query, { signal });

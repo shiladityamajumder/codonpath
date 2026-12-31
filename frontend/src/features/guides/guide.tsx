@@ -39,6 +39,7 @@ export function Guide({
   const following = GUIDES[(GUIDES.indexOf(guideAt(href)) + 1) % GUIDES.length];
   return (
     <article>
+      <div className="reading-line" aria-hidden />
       <div className="shell pt-12 pb-20 lg:pt-20 lg:pb-28">
         <h1 className="max-w-5xl animate-rise title-xl">{guideAt(href).title}</h1>
         <p className="mt-6 mb-14 max-w-2xl animate-rise lead text-ink-soft [animation-delay:0.08s]">
@@ -57,7 +58,7 @@ export function Guide({
         <ul className="border-t border-line">
           {[...links, { href: following.href, name: `Next guide: ${following.title}` }].map(
             (link) => (
-              <li key={link.href} className="border-b border-line">
+              <li key={link.href} className="row-line border-b border-line">
                 <Link
                   href={link.href}
                   className="group flex items-center justify-between gap-6 py-5 text-xl font-medium tracking-tight transition-colors hover:text-crimson"

@@ -20,6 +20,12 @@ const CODING_PARTS = [
   { from: 5225726, to: 5225598 },
 ];
 
+/** How many letters of the code lie side by side in the DNA, before the first part that is cut out. */
+export const FIRST_EXON_LENGTH = CODING_PARTS[0].from - CODING_PARTS[0].to + 1;
+
+/** The letter that differs in sickle cell disease, counted from 0: c.20A>T. */
+export const SICKLE_CELL_LETTER = 19;
+
 const OPPOSITE: Record<string, string> = { A: "T", C: "G", G: "C", T: "A" };
 
 /** The variant ID that the API uses for changing one letter. `index` counts from 0. */

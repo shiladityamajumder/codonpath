@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Facts } from "@/components/facts";
+import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { SourceSection } from "@/components/source-list";
 import { ChemistrySection } from "@/features/evidence/chemistry";
@@ -31,12 +32,12 @@ export function VariantView({ variant }: { variant: VariantDetail }) {
       <Opening variant={variant} effect={effect} />
       {effect && (effect.reading || effect.place) && (
         <div className="bg-night text-on-night">
-          <div className="shell section-space">
+          <Reveal className="shell section-space">
             <VariantStory
               effect={effect}
               title={effect.reading ? "The change, step by step" : "Where the change is"}
             />
-          </div>
+          </Reveal>
         </div>
       )}
       <ClinvarSection variant={variant} />

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* For drawings inside a `Reveal`: they begin when the visitor reaches them. */
+@custom-variant seen (&:is([data-reveal="shown"] *));
+
 :root {
   color-scheme: light;
 }
@@ -38,6 +41,16 @@ summary {
 button:not(:disabled),
 summary {
   cursor: pointer;
+}
+
+/* Set by `Reveal`. On paper everything is visible. */
+@media screen {
+  [data-reveal="waiting"] {
+    opacity: 0;
+  }
+}
+[data-reveal="shown"] {
+  animation: rise 0.8s var(--ease-out) var(--delay, 0s) backwards;
 }
 
 /* The page's content width. The same edges are used from the header to the footer. */
@@ -93,9 +106,51 @@ summary {
   font-weight: 500;
   color: #fff;
   background: var(--color-crimson);
-  transition: background-color 0.2s;
+  transition:
+    background-color 0.2s,
+    scale 0.2s;
   &:hover {
     background: var(--color-crimson-deep);
+  }
+  &:active {
+    scale: 0.97;
+  }
+}
+
+/* A row of a list. When pointed at, a line is drawn along its lower edge. */
+@utility row-line {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--color-crimson);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+  }
+  &:hover::after,
+  &:focus-within::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Shows below the header how far the visitor has read. Browsers that can't do this show nothing. */
+@utility reading-line {
+  display: none;
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      display: block;
+      position: fixed;
+      inset: 4rem 0 auto;
+      z-index: 30;
+      height: 2px;
+      background: var(--color-crimson);
+      transform-origin: left;
+      animation: widen linear both;
+      animation-timeline: scroll();
+    }
   }
 }
 

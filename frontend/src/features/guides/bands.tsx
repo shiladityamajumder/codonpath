@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 
 import { Late } from "@/components/late";
+import { Reveal } from "@/components/reveal";
 import { StructureViewer } from "@/features/structure-viewer/structure-viewer";
 import { describeMark } from "@/features/structure-viewer/variant-mark";
 import { VariantStory } from "@/features/variant-story/variant-story";
@@ -37,7 +38,7 @@ async function Story({ variantId, title, words, note }: StoryProps) {
   const effect = await getEffect(variantId);
   return (
     <div className="bg-night text-on-night">
-      <div className="shell section-space">
+      <Reveal className="shell section-space">
         {effect ? (
           <VariantStory effect={effect} title={title} />
         ) : (
@@ -48,7 +49,7 @@ async function Story({ variantId, title, words, note }: StoryProps) {
           </>
         )}
         {note && <p className="mt-10 max-w-2xl text-on-night-soft">{note}</p>}
-      </div>
+      </Reveal>
     </div>
   );
 }
@@ -75,7 +76,7 @@ async function Place({ variantId, title, label, children }: PlaceProps) {
   const structure = effect?.protein?.structure;
   return (
     <div className="bg-night text-on-night">
-      <div className="shell grid gap-x-10 gap-y-10 section-space lg:grid-cols-12">
+      <Reveal className="shell grid gap-x-10 gap-y-10 section-space lg:grid-cols-12">
         <div className="min-w-0 lg:order-2 lg:col-span-4">
           <h2 className="title-lg">{title}</h2>
           <div className="mt-6 grid gap-5 lead">{children}</div>
@@ -94,7 +95,7 @@ async function Place({ variantId, title, label, children }: PlaceProps) {
             />
           </div>
         )}
-      </div>
+      </Reveal>
     </div>
   );
 }

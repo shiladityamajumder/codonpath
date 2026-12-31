@@ -398,7 +398,7 @@ download → verify checksum → staging tables → clean → check → publish 
 
 ## 19. The variant page, our signature experience
 
-One connected drawing carries the change forward. People step through it at their own pace; nothing is tied to scrolling. In Present mode it fills the screen, one step at a time.
+One connected drawing carries the change forward. People step through it at their own pace. It begins when they reach it, but its steps never depend on scrolling. In Present mode it fills the screen, one step at a time.
 
 1. **DNA:** the sequence appears and one letter flips.
 2. **Codon:** three letters group together, `GAG → GTG`.
@@ -428,7 +428,7 @@ Not every variant is a simple substitution. Deletions, frameshifts, splice and n
 - **Evidence stands outside the path.** ClinVar's answer is never part of the drawing. Lines that join again do not mean "harmless", and the page says so.
 - **Colour is never the only signal.** Letters and labels say the same thing.
 - **One theme.** The black sections are part of the design. A second, dark theme would undo the balance above.
-- **Motion has a job:** it shows how one thing becomes another. It never delays the answer, and it is off for people who prefer reduced motion.
+- **Motion makes the site feel alive, and never gets in the way:** it shows how one thing becomes another, and brings in each part as people reach it. The answer at the top of a page is there at once. Anything that plays by itself for more than a few seconds has a pause button. Motion is off for people who prefer it reduced.
 - **Mobile first:** no page is wider than the screen at 360 px.
 
 ## 21. Quality bar
@@ -469,14 +469,40 @@ The saved real responses matter most: the current bugs passed the old tests beca
 | Part | Plan |
 |---|---|
 | Frontend | Vercel. The free Hobby plan is for non-commercial use only, so we move to a paid plan if we earn money from the site |
-| Backend, PostgreSQL, Redis | One small Linux server with Docker Compose and automatic HTTPS. Simple, predictable cost, and enough for launch |
+| Backend, PostgreSQL, Redis | One small Linux server with Docker Compose and automatic HTTPS: DigitalOcean, 4 GB, about $29 a month with weekly backups (recommended, not decided yet) |
 | Checks | GitHub Actions run all tests on every pull request |
 | Releases | Test environment first, then live, with a one-step return to the previous version |
 | Monitoring | Uptime check, error tracking, basic server metrics |
 | Backups | Daily. Scientific data can also be rebuilt from its sources |
 | Analytics | Privacy-friendly, without personal data |
 
-We compare hosting prices at the start of phase 7, because they change. We move to managed services when traffic justifies it. The containers make that a move, not a rewrite.
+We move to managed services when traffic justifies it. The containers make that a move, not a rewrite.
+
+**Hosting prices, compared on 31 December 2026.** Per month, before tax, for the API, database and cache. Prices change, so look again before paying.
+
+| Choice | Price | For and against |
+|---|---|---|
+| **DigitalOcean, 4 GB** (recommended) | $24, or $28.80 with weekly backups | Fixed price, available now, also in Bangalore. We look after the server ourselves |
+| DigitalOcean, 8 GB | $48, or $57.60 with weekly backups | More room. We can move up later |
+| Hetzner, 8 GB (CX33) | €8.99 | By far the cheapest, but sold out on this day. Its other plans with 4 or 8 GB were too |
+| Render, managed | About $82: API $25, database $55, storage $1.50, before the cache | Less work, but almost three times the price. Prices from other websites |
+| Railway, managed | About $40 for 4 GB of memory, plus processor time | The bill depends on use. Memory price from Railway's own page |
+| Neon, database only | About $77 if a 4 GB database never sleeps, plus storage | Cheaper when it can sleep, but then the first visitor waits. Prices from other websites |
+
+- **Why 4 GB should be enough:** on the development computer, PostgreSQL uses 0.2 to 0.9 GB, one API process about 0.1 GB and Redis under 0.1 GB. The database takes 2.7 GB of the 80 GB disk. A full ClinVar load needs over 1 GB more for a few minutes. Test this on the server before launch.
+- **Region:** choose the one nearest to most visitors. On Vercel, set the functions to the same area, or every page crosses an ocean to reach the API.
+- **Vercel's free plan** stops at 100 GB of transfer, a million requests or four hours of processor time a month, and then waits for up to 30 days. The Pro plan costs $20 a month.
+
+**Settings for the live server:**
+
+| Setting | Where | Value |
+|---|---|---|
+| `WEBSITE_KEY` | API and website | The same secret in both, from `openssl rand -hex 32` |
+| `FORWARDED_ALLOW_IPS` | API | The address of the HTTPS proxy. Never `*` while others can reach the API directly |
+| `WEB_CONCURRENCY` | API | 2 server processes |
+| `BUILD_ID` | API | The Git commit. Without it, each process makes up its own |
+| `CORS_ORIGINS` | API | The public website address |
+| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL` | Website | The public addresses, set before the build |
 
 ---
 
@@ -544,7 +570,7 @@ We compare hosting prices at the start of phase 7, because they change. We move 
 The target is 200 ms. For later phases:
 - Phase 5: conditions have an address of their own (`/conditions/C0002895`), but no page is planned yet. Decide this in step D2.
 - Phase 7: run two or more server processes. Set `BUILD_ID` to the Git commit, so that browsers fetch new answers after a release.
-- Phase 7: the limit of 300 requests per minute counts by visitor address. The website's own server shares one address, so it needs an exception. Behind a proxy, the API must also be told to trust the proxy's visitor address.
+- Phase 7: the limit of 300 requests per minute counts by visitor address. Behind a proxy, the API must be told to trust the proxy's visitor address (`FORWARDED_ALLOW_IPS`). The website's own server has had a limit of its own since 31 December 2026: 3,000 per minute, with a secret key.
 
 ### Phase 5: Frontend
 
@@ -612,6 +638,13 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 - `/robots.txt` names four sitemaps with 46,558 addresses: 62 fixed pages, 18,808 genes with variants, 4,369 conditions with at least 10 pathogenic variants, and the 23,319 variants that experts have reviewed (three or four stars).
 - Every page names its main address, so `/gene/hbb` and `/gene/HBB?condition=…` count as one page.
 - The public address comes from `NEXT_PUBLIC_SITE_URL`. **It must be set before the build that goes live**, or shared links point to localhost.
+
+**Motion, built on 31 December 2026:**
+
+- The gene on the home page plays three real changes once: one without an effect, an early stop, and sickle cell. It has a pause button, and stops when the visitor picks something.
+- Below it, a DNA strand made of the first 92 letters of HBB's code turns as the page is scrolled. Its shape is right: it turns to the right, once every 10.5 pairs, with a wide and a narrow groove.
+- On all pages, sections, lists, bars and numbers come in when the visitor reaches them (`components/reveal.tsx`). Without JavaScript, on paper and with reduced motion, everything is simply there.
+- Checked on 14 pages at three widths: nothing stays hidden and nothing jumps. On a phone screen with the processor slowed down four times, scrolling the home page stays at 60 frames per second for 95% of frames.
 
 **Still open:**
 

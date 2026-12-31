@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 
-import { get, type ClassificationGroup, type Consequence, type VariantMap } from "@/lib/api/client";
+import { type ClassificationGroup, type Consequence, type VariantMap } from "@/lib/api/client";
 import { lifetime, load, type Result } from "@/lib/api/server";
 
 export type KindOfChange = Extract<
@@ -31,7 +31,7 @@ export type GeneAnswers = { counts: AnswerCounts; version: string };
 /** The full map is large. We only keep the counts. */
 export async function getAnswers(symbol: string): Promise<Result<GeneAnswers>> {
   "use cache";
-  const result = await load(get<VariantMap>(`/genes/${encodeURIComponent(symbol)}/variant-map`));
+  const result = await load<VariantMap>(`/genes/${encodeURIComponent(symbol)}/variant-map`);
   cacheLife(lifetime(result));
   if (!result.ok) return result;
   const version = result.data.sources.find(({ source }) => source === "clinvar")?.version ?? "";

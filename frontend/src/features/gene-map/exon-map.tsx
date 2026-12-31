@@ -23,7 +23,7 @@ export function ExonMap({ transcript }: { transcript: TranscriptInfo }) {
   return (
     <figure>
       <div
-        className="relative h-20"
+        className="relative h-20 animate-draw"
         role="img"
         aria-label={`${plural(exons.length, "exon")} across ${formatCount(length)} letters`}
       >

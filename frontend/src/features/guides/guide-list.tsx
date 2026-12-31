@@ -1,13 +1,14 @@
 import Link from "next/link";
 
 import { ArrowRight } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import { GUIDES } from "./guides";
 
 export function GuideList({ as: Heading }: { as: "h2" | "h3" }) {
   return (
-    <ul className="border-t border-ink">
+    <Reveal as="ul" each className="border-t border-ink">
       {GUIDES.map(({ href, title, summary }) => (
-        <li key={href} className="border-b border-line">
+        <li key={href} className="row-line border-b border-line">
           <Link
             href={href}
             className="group grid items-center gap-x-10 gap-y-2 py-6 sm:grid-cols-[1fr_auto] sm:py-7"
@@ -22,6 +23,6 @@ export function GuideList({ as: Heading }: { as: "h2" | "h3" }) {
           </Link>
         </li>
       ))}
-    </ul>
+    </Reveal>
   );
 }

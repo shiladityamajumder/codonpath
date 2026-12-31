@@ -65,7 +65,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # The last middleware added runs first, so every response gets a request ID, CORS included.
     # Level 4 is four times as fast as the default, and the result is hardly larger.
     app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=4)
-    app.add_middleware(RateLimitMiddleware, per_minute=settings.rate_limit_per_minute)
+    app.add_middleware(
+        RateLimitMiddleware,
+        per_minute=settings.rate_limit_per_minute,
+        website_per_minute=settings.website_rate_limit_per_minute,
+        website_key=settings.website_key,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

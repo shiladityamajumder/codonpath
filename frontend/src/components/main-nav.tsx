@@ -23,7 +23,7 @@ export function NavLinks({ current }: { current?: string }) {
           <Link
             href={href}
             aria-current={current === href || current?.startsWith(`${href}/`) ? "page" : undefined}
-            className="inline-flex min-h-11 items-center transition-colors hover:text-crimson aria-[current=page]:text-crimson"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-crimson-deep aria-[current=page]:text-crimson-deep"
           >
             {label}
           </Link>

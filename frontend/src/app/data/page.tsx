@@ -3,6 +3,7 @@ import { connection } from "next/server";
 
 import { ExternalLink } from "@/components/external-link";
 import { Late } from "@/components/late";
+import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { getSources } from "@/lib/api/server";
 import { formatCount, formatDate } from "@/lib/format";
@@ -46,12 +47,12 @@ export default function DataPage() {
         </p>
       </div>
       <div className="bg-night text-on-night">
-        <div className="shell section-space">
+        <Reveal className="shell section-space">
           <h2 className="mb-10 title-lg">Our sources</h2>
           <Late fallback={<div className="h-[36rem]" role="status" aria-label="Loading" />}>
             <Sources />
           </Late>
-        </div>
+        </Reveal>
       </div>
       <Section title="What we can’t know" first>
         <dl className="border-t border-line">
