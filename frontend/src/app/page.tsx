@@ -1,37 +1,23 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { Suspense } from "react";
 
-import { ArrowRight } from "@/components/icons";
+import { Late } from "@/components/late";
 import { Section } from "@/components/section";
 import { GenePlayground } from "@/features/gene-playground/gene-playground";
+import { GuideList } from "@/features/guides/guide-list";
 import { SearchBox } from "@/features/search/search-box";
-import { VariantStory } from "@/features/variant-story/variant-story";
+import { StoryPicker } from "@/features/variant-story/story-picker";
 import { getSources, getVariant } from "@/lib/api/server";
 import { formatCount } from "@/lib/format";
 import { SITE_TAGLINE } from "@/lib/site";
 
-const SICKLE_CELL = "11-5227002-T-A";
-
 /** One well-known example for each way in which a change can act. */
 const EXAMPLES = [
-  { id: SICKLE_CELL, name: "Sickle cell disease", what: "One amino acid is replaced in HBB" },
-  {
-    id: "7-117559590-ATCT-A",
-    name: "Cystic fibrosis, F508del",
-    what: "One amino acid goes missing in CFTR",
-  },
-  {
-    id: "17-43124027-ACT-A",
-    name: "Inherited breast cancer risk",
-    what: "The reading frame shifts in BRCA1",
-  },
-  { id: "1-169549811-C-T", name: "Factor V Leiden", what: "One amino acid is replaced in F5" },
-  {
-    id: "2-135851076-G-A",
-    name: "Drinking milk as an adult",
-    what: "The change is outside the lactase gene",
-  },
+  { id: "11-5227002-T-A", name: "Sickle cell disease" },
+  { id: "7-117559590-ATCT-A", name: "Cystic fibrosis" },
+  { id: "17-43124027-ACT-A", name: "Breast cancer risk" },
+  { id: "1-169549811-C-T", name: "Blood clot risk" },
+  { id: "2-135851076-G-A", name: "Milk as an adult" },
 ];
 
 export default function HomePage() {
@@ -41,46 +27,31 @@ export default function HomePage() {
         <div>
           <h1 className="animate-rise title-xl">{SITE_TAGLINE}</h1>
           <p className="mt-6 mb-10 max-w-md animate-rise lead text-ink-soft [animation-delay:0.08s]">
-            This is a real gene. Pick any three letters, change one, and watch what happens to the
-            protein.
+            Look up any human gene, variant or disease. Or start right here: this is a real gene.
+            Pick three letters, change one, and watch the protein.
           </p>
           <div className="relative z-10 animate-rise [animation-delay:0.16s]">
-            <SearchBox examples={["HBB", "rs334", "CFTR G542X", "sickle cell"]} />
+            <SearchBox examples={["BRCA1", "cystic fibrosis", "CFTR G542X", "rs334"]} />
           </div>
         </div>
         <GenePlayground />
       </div>
 
-      <Suspense fallback={<div className="h-[44rem] bg-night" />}>
-        <SickleCellStory />
-      </Suspense>
+      <Late fallback={<div className="h-[44rem] bg-night" />}>
+        <Stories />
+      </Late>
 
       <Section
-        title="Start with an example"
-        intro="A change in DNA can act in several ways. Each of these shows a different one."
+        title="Learn from real changes"
+        intro="Short guides for students and teachers. Each one answers a question, and you can try things yourself."
         first
       >
-        <ul className="border-t border-ink">
-          {EXAMPLES.map(({ id, name, what }) => (
-            <li key={id} className="border-b border-line">
-              <Link
-                href={`/variant/${id}`}
-                className="group grid items-baseline gap-x-6 py-5 sm:grid-cols-[1fr_1fr_auto]"
-              >
-                <span className="text-xl font-medium tracking-tight transition-colors group-hover:text-crimson sm:text-2xl">
-                  {name}
-                </span>
-                <span className="text-ink-soft">{what}</span>
-                <ArrowRight className="size-5 self-center text-crimson transition-transform group-hover:translate-x-1 max-sm:hidden" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <GuideList as="h3" />
       </Section>
 
-      <Suspense>
+      <Late>
         <DataSection />
-      </Suspense>
+      </Late>
 
       <div className="bg-crimson text-white">
         <div className="shell grid grid-cols-1 items-end gap-x-16 gap-y-8 py-16 lg:grid-cols-2 lg:py-20">
@@ -92,22 +63,19 @@ export default function HomePage() {
   );
 }
 
-async function SickleCellStory() {
+async function Stories() {
   await connection();
-  const variant = await getVariant(SICKLE_CELL);
-  if (!variant.ok || variant.data.effects.length === 0) return null;
+  const variants = await Promise.all(EXAMPLES.map(({ id }) => getVariant(id)));
+  const stories = EXAMPLES.flatMap((example, index) => {
+    const variant = variants[index];
+    const effect = variant.ok ? variant.data.effects[0] : undefined;
+    return effect ? [{ ...example, effect }] : [];
+  });
+  if (stories.length === 0) return null;
   return (
     <div className="bg-night text-on-night">
       <div className="shell section-space">
-        <VariantStory
-          effect={variant.data.effects[0]}
-          title="Follow the sickle cell change, step by step"
-        />
-        <p className="mt-10">
-          <Link href="/learn/sickle-cell" className="text-link">
-            Read how this letter causes the disease
-          </Link>
-        </p>
+        <StoryPicker title="Follow a real change, step by step" stories={stories} />
       </div>
     </div>
   );

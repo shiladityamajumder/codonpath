@@ -24,7 +24,7 @@ export function explain(effect: VariantEffect): Answer {
     case "synonymous_variant":
       return {
         title: "New letters, same protein",
-        detail: `${sameMeaning(effect)}The amino acids of the protein stay the same.`,
+        detail: `${sameMeaning(effect)}By the genetic code, the protein stays the same. In rare cases, such a change still disturbs how the gene is read.`,
       };
     case "stop_gained":
       return {

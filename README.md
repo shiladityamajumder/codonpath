@@ -5,7 +5,7 @@ protein to 3D structure, using real, sourced data.
 
 > Codonpath is for learning and research. It does not give medical advice.
 
-**Status:** the database holds 4.6 million real variants, and the API answers questions about them. The website shows them, and the first guide is in `/learn`. See the
+**Status:** the database holds 4.6 million real variants, and the API answers questions about them. The website shows them, and six guides explain well-known ones in `/learn`. See the
 [project plan](PROJECT_PLAN.md).
 
 ## Start it

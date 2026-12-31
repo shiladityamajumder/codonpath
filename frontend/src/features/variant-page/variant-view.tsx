@@ -6,6 +6,7 @@ import { SourceSection } from "@/components/source-list";
 import { ChemistrySection } from "@/features/evidence/chemistry";
 import { ClinvarSection } from "@/features/evidence/clinvar";
 import { Stars } from "@/features/evidence/stars";
+import { guideAbout } from "@/features/guides/guides";
 import { VariantStory } from "@/features/variant-story/variant-story";
 import { CONSEQUENCES, explain } from "@/features/variant-story/wording";
 import type { VariantDetail, VariantEffect } from "@/lib/api/client";
@@ -50,6 +51,7 @@ export function VariantView({ variant }: { variant: VariantDetail }) {
 
 function Opening({ variant, effect }: { variant: VariantDetail; effect?: VariantEffect }) {
   const answer = effect && explain(effect);
+  const guide = guideAbout(variant.id);
   return (
     <div className="shell grid gap-x-10 gap-y-12 pt-12 pb-16 lg:grid-cols-12 lg:pt-20 lg:pb-24">
       <div className="lg:col-span-8">
@@ -68,6 +70,13 @@ function Opening({ variant, effect }: { variant: VariantDetail; effect?: Variant
           {answer?.detail ??
             "This change isn’t in one of the genes we can read, so we can’t say what it does."}
         </p>
+        {guide && (
+          <p className="mt-6">
+            <Link href={guide.href} className="font-medium text-crimson text-link">
+              Read the guide: {guide.title}
+            </Link>
+          </p>
+        )}
         {effect?.proteinChangeCheck === "differs" && (
           <p className="mt-6 max-w-2xl border-l-2 border-ink pl-4">
             Not confirmed: ClinVar gives this protein change, but our own calculation reaches a

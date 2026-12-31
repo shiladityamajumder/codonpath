@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Choice } from "../choice";
+import { Choice } from "./choice";
 import { chanceOf, childrenOf, type Copies } from "./family";
 
 const OPTIONS: { value: Copies; name: string }[] = [
@@ -11,46 +11,54 @@ const OPTIONS: { value: Copies; name: string }[] = [
   { value: 2, name: "Two" },
 ];
 
-const OUTCOMES: { copies: Copies; name: string; text: string }[] = [
-  { copies: 2, name: "Two sickle copies", text: "Sickle cell disease" },
-  { copies: 1, name: "One sickle copy", text: "Sickle cell trait, usually without symptoms" },
-  { copies: 0, name: "No sickle copy", text: "Neither the disease nor the trait" },
-];
+type Props = {
+  gene: string;
+  /** What a changed copy is called, such as "sickle". */
+  copyName: string;
+  /** What two, one and no changed copies mean. */
+  meanings: { two: string; one: string; none: string };
+};
 
-/** Pick the sickle copies of two parents and see what each child can inherit. */
-export function Inheritance() {
+/** Pick the changed copies of two parents and see what each child can inherit. */
+export function Inheritance({ gene, copyName, meanings }: Props) {
+  const outcomes: { copies: Copies; name: string; text: string }[] = [
+    { copies: 2, name: `Two ${copyName} copies`, text: meanings.two },
+    { copies: 1, name: `One ${copyName} copy`, text: meanings.one },
+    { copies: 0, name: `No ${copyName} copy`, text: meanings.none },
+  ];
   const [first, setFirst] = useState<Copies>(1);
   const [second, setSecond] = useState<Copies>(1);
   const children = childrenOf(first, second);
+  const capitalised = copyName.charAt(0).toUpperCase() + copyName.slice(1);
 
   return (
     <figure>
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-8">
         <Choice
-          label="Sickle copies of one parent"
+          label={`${capitalised} copies of one parent`}
           options={OPTIONS}
           value={first}
           onChange={setFirst}
         />
         <Choice
-          label="Sickle copies of the other parent"
+          label={`${capitalised} copies of the other parent`}
           options={OPTIONS}
           value={second}
           onChange={setSecond}
         />
       </div>
 
-      <p className="mt-10 text-ink-soft">Four equally likely ways to inherit HBB</p>
+      <p className="mt-10 text-ink-soft">Four equally likely ways to inherit {gene}</p>
       <ul className="mt-3 grid grid-cols-4 gap-2 sm:gap-4">
         {children.map(([one, two], index) => {
-          const { name } = OUTCOMES.find(({ copies }) => copies === Number(one) + Number(two))!;
+          const { name } = outcomes.find(({ copies }) => copies === Number(one) + Number(two))!;
           return (
             <li
               key={index}
               className="flex justify-center gap-3 rounded-lg border border-line bg-surface py-6 sm:gap-5 sm:py-8"
             >
-              <GeneCopy isSickle={one} />
-              <GeneCopy isSickle={two} />
+              <GeneCopy isChanged={one} />
+              <GeneCopy isChanged={two} />
               <span className="sr-only">{name}</span>
             </li>
           );
@@ -58,7 +66,7 @@ export function Inheritance() {
       </ul>
 
       <dl aria-live="polite" className="mt-8 border-t border-ink">
-        {OUTCOMES.map(({ copies, name, text }) => {
+        {outcomes.map(({ copies, name, text }) => {
           const chance = chanceOf(children, copies);
           return (
             <div
@@ -83,11 +91,11 @@ export function Inheritance() {
   );
 }
 
-/** One copy of the gene. The sickle copy has a crimson band where the letter is different. */
-function GeneCopy({ isSickle }: { isSickle: boolean }) {
+/** One copy of the gene. A changed copy has a crimson band where the letter is different. */
+function GeneCopy({ isChanged }: { isChanged: boolean }) {
   return (
     <span className="relative h-16 w-2.5 rounded-full bg-[#8b8b87] sm:h-20 sm:w-3" aria-hidden>
-      {isSickle && (
+      {isChanged && (
         <span className="absolute -inset-x-1.5 top-4 h-2.5 animate-appear rounded-xs bg-crimson" />
       )}
     </span>

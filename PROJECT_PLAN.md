@@ -382,8 +382,8 @@ download → verify checksum → staging tables → clean → check → publish 
 | `/gene/[symbol]` | Gene summary, exon map, variant map |
 | `/condition/[key]` | A disease or trait, and the genes with variants reported for it |
 | `/protein/[accession]` | Protein and 3D structure |
-| `/learn` | The guides that exist |
-| `/learn/sickle-cell` | How one letter causes sickle cell disease. Each guide gets a page of its own |
+| `/learn` | The list of guides |
+| `/learn/…` | One page for each guide |
 | `/data` | Sources, versions, method and limits |
 | `/about` | Story, disclaimer, contact |
 
@@ -570,16 +570,28 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 - Names without `c.`, such as `BRCA1 185delAG`, get a warning instead of an answer: older papers count from another letter.
 - 73 genes have extra transcripts for clinical use, on which variants have other names. Both searches check all of them, so `MUTYH Y179C` is found and labelled. For a transcript we don't have, we say so and don't guess.
 
-**First guide, built on 31 December 2026:** `/learn/sickle-cell` follows one letter from the gene to the shape of a blood cell. Visitors can take the oxygen away, choose what the parents have, and answer three questions.
+**Guides, built on 31 December 2026:** six guides under `/learn`, each on a different way in which a change can act. The Learn page and the home page list them, and each variant page links to its guide.
 
-- The page lists its ten sources. The contact between two sickle hemoglobins was measured in the experimental structure 2HBS: Val6 of one touches Phe85 and Leu88 of the next.
-- The letters, the steps and the 3D shape use our own data. If the API is down, the guide explains those steps in words.
-- A genetics reader has not checked it yet.
+| Guide | Shows | Visitors can |
+|---|---|---|
+| `/learn/sickle-cell` | One letter swapped (HBB) | Take the oxygen away, choose what the parents have |
+| `/learn/cystic-fibrosis` | One amino acid lost (CFTR) | See where the channel goes, with and without medicine |
+| `/learn/brca1` | The reading shifts (BRCA1) | Take out one, two or three letters, compare risks |
+| `/learn/milk` | A letter outside the gene (LCT) | Choose an age and the number of copies |
+| `/learn/silent-changes` | No change in the protein, and the exception (LMNA) | Change random letters of HBB |
+| `/learn/uncertain-results` | How variants are judged | Compare ClinVar's real answers for BRCA1 |
+
+- Every guide lists its sources and the day we compared it with them. A genetics reader has not checked them yet.
+- We don't use the common figure that 68% of people digest milk sugar badly. The study behind it was retracted in 2025.
+- The contact between two sickle hemoglobins was measured in the experimental structure 2HBS: Val6 of one touches Phe85 and Leu88 of the next.
+- If the API is down, the guides explain the main steps in words.
+- The home page now lets visitors switch between five conditions, because one example made the site look like it was only about sickle cell disease.
+- Parts of a page that arrive late no longer take part in the page-change animation (`components/late.tsx`). Two late parts could cancel each other.
 
 **Still open:**
 
 - D0: show the site to five students or teachers. The site itself now replaces the prototype.
-- D7: the other five guides, share images, and a check of the guides by a genetics reader.
+- D7: share images, and a check of the guides by a genetics reader.
 - D8: the final check on real phones and with a screen reader.
 
 **Done when:** every page works on phone and desktop and meets section 21.
