@@ -11,7 +11,11 @@ from app.modules.genes.repository import find_gene
 from app.modules.proteins.models import Protein
 from app.modules.proteins.repository import find_protein
 from app.modules.search import repository
-from app.modules.search.interpret import interpret, read_protein_change
+from app.modules.search.interpret import (
+    interpret,
+    is_change_without_gene,
+    read_protein_change,
+)
 from app.modules.search.protein_changes import find_protein_change
 from app.modules.search.schemas import (
     IdentifierKind,
@@ -198,7 +202,13 @@ async def _add_text_matches(session: AsyncSession, findings: _Findings, text: st
     if len(text) >= _SHORTEST_WORDS:
         conditions = await repository.find_conditions_by_text(session, text, _CONDITIONS)
         proteins = await repository.find_proteins_by_name(session, text, _PROTEINS)
-        if not (genes or conditions or proteins or findings.suggestions):
+        nothing_found = not (genes or conditions or proteins or findings.suggestions)
+        if nothing_found and is_change_without_gene(text):
+            findings.message = (
+                f"Many genes can have {text}. Write the name of the gene first, as in “HBB E7V”."
+            )
+            return
+        if nothing_found:
             await _add_similar_names(session, findings, text)
             return
     # A gene that merely mentions a disease in its name should not come before the disease.

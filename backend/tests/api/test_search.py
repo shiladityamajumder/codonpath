@@ -58,9 +58,36 @@ def test_understands_older_numbering(api: TestClient):
     assert result["suggestions"][0]["note"] == "In older numbering, E6V means p.Glu7Val."
 
 
+@pytest.mark.parametrize("text", ["HBB E27X", "HBB Glu27Stop", "HBB p.(Glu27Ter)", "E27X HBB"])
+def test_finds_an_early_stop_however_it_is_written(api: TestClient, text: str):
+    result = search(api, text)
+
+    assert result["interpretations"][0]["identifier"] == "HBB p.Glu27Ter"
+    assert found(result)[0] == ("variant", "11-5226943-C-A")
+    assert result["message"] is None
+
+
+def test_says_what_the_older_sign_x_means(api: TestClient):
+    assert search(api, "HBB E27X")["suggestions"][0]["note"] == "X is an older sign for a stop."
+    older = search(api, "HBB E26X")["suggestions"][0]["note"]
+    assert older == "In older numbering, E26X means p.Glu27Ter."
+
+
+def test_the_same_amino_acid_twice_means_no_change(api: TestClient):
+    assert found(search(api, "HBB G57G"))[0] == ("variant", "11-5226721-G-A")
+
+
 @pytest.mark.parametrize(
     ("text", "message"),
     [
+        ("HBB X7V", "Position 7 of HBB is glutamate (Glu), not the stop."),
+        ("HBB E150X", "The protein of HBB has only 147 amino acids."),
+        ("HBB E7_A9del", "Position 9 of HBB is lysine (Lys), not alanine (Ala)."),
+        ("HBB X148Q", "ClinVar has no variant HBB p.Ter148Gln."),
+        (
+            "G542X",
+            "Many genes can have G542X. Write the name of the gene first, as in “HBB E7V”.",
+        ),
         ("HBB A7V", "Position 7 of HBB is glutamate (Glu), not alanine (Ala)."),
         ("HBB E999V", "The protein of HBB has only 147 amino acids."),
         ("HBB E7W", "ClinVar has no variant HBB p.Glu7Trp."),

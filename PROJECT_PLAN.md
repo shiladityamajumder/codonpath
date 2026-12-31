@@ -562,12 +562,14 @@ D0 and D1 can start during phase 4. The others need the API. Each step ends with
 - Before marking a place, the page checks that the shape has the expected amino acid there. Of 24 random variants, 22 were marked on the right one and 2 had no matching shape.
 - The drawing shows the usual protein. The page says that it doesn't show how the change alters the shape.
 
+**Search names, added on 31 December 2026:** search now also reads the older ways to write a protein change: early stops (`CFTR G542X`, `G542Stop`), lost amino acids (`CFTR ΔF508`, `EGFR E746_A750del`), long frameshift names (`BRCA1 Q1756Pfs*74`) and unchanged amino acids (`HBB G57G`). If the gene is missing, it asks for it. None of the 45,633 gene symbols is mistaken for a change.
+
 **Still open:**
 
 - D0: show the site to five students or teachers. The site itself now replaces the prototype.
 - D7: guides for `/learn`, and share images. There is no Learn page or link until a guide exists.
 - D8: the final check on real phones and with a screen reader.
-- Search doesn't know the short form for an early stop, such as `CFTR G542X`.
+- Search doesn't read DNA names yet, such as `CFTR c.1624G>T`.
 
 **Done when:** every page works on phone and desktop and meets section 21.
 

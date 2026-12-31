@@ -14,7 +14,7 @@ from app.modules.proteins.repository import find_proteins
 from app.modules.search import repository
 from app.modules.search.interpret import ProteinChangeQuery
 from app.modules.search.schemas import Suggestion, SuggestionKind
-from app.science.amino_acids import AMINO_ACIDS, find_amino_acid
+from app.science.amino_acids import find_amino_acid
 from app.science.genetic_code import STOP, translate_coding_sequence
 
 _VARIANTS_PER_CHANGE = 3
@@ -39,7 +39,8 @@ async def find_protein_change(
     transcript = await find_main_transcript(session, gene.id) if gene else None
     if gene is None or transcript is None or transcript.coding_sequence is None:
         return None
-    protein = translate_coding_sequence(transcript.coding_sequence).rstrip(STOP)
+    # The stop counts as the last position, so that the loss of the stop can be found as well.
+    protein = translate_coding_sequence(transcript.coding_sequence).rstrip(STOP) + STOP
 
     names, suggestions = [], []
     for shift in (0, *await _older_starts(session, transcript)):
@@ -50,7 +51,7 @@ async def find_protein_change(
         found = await repository.find_protein_changes(
             session, transcript.id, position, name, _VARIANTS_PER_CHANGE
         )
-        note = f"In older numbering, {query.typed} means {name}." if shift else None
+        note = _note(query, name, is_older_numbering=shift > 0, count=len(found))
         if found:
             names.append(f"{gene.symbol} {name}")
         suggestions += [
@@ -80,7 +81,21 @@ async def _older_starts(session: AsyncSession, transcript: Transcript) -> list[i
     return [1, *(end for end in ends if end != 1)]
 
 
+def _note(
+    query: ProteinChangeQuery, name: str, *, is_older_numbering: bool, count: int
+) -> str | None:
+    if is_older_numbering:
+        return f"In older numbering, {query.typed} means {name}."
+    if query.after == "Ter" and query.typed[-1] in "Xx":
+        return "X is an older sign for a stop."
+    if query.has_frameshift_details and count > 1:
+        return "Several changes shift the frame here. Compare their DNA names."
+    return None
+
+
 def _has_residue(protein: str, position: int, three_letter: str) -> bool:
+    if three_letter == "Ter":
+        return position == len(protein)
     amino_acid = find_amino_acid(three_letter)
     return (
         amino_acid is not None
@@ -90,16 +105,22 @@ def _has_residue(protein: str, position: int, three_letter: str) -> bool:
 
 
 def _explain(symbol: str, protein: str, query: ProteinChangeQuery) -> str:
-    if query.position > len(protein):
-        return f"The protein of {symbol} has only {len(protein):,} amino acids."
-    name = query.name_at(query.position)
-    if _has_residue(protein, query.position, query.before):
-        return f"ClinVar has no variant {symbol} {name}."
-    asked = find_amino_acid(query.before)
-    found = AMINO_ACIDS.get(protein[query.position - 1])
-    if asked is None or found is None:
-        return f"{symbol} {name} does not exist."
-    return (
-        f"Position {query.position} of {symbol} is {found.name.lower()} ({found.three_letter}),"
-        f" not {asked.name.lower()} ({asked.three_letter})."
-    )
+    length = len(protein) - 1
+    last_position = query.last[1] if query.last else query.position
+    if last_position > length + (query.before == "Ter"):
+        return f"The protein of {symbol} has only {length:,} amino acids."
+    for residue, position in (
+        (query.before, query.position),
+        *([query.last] if query.last else []),
+    ):
+        if not _has_residue(protein, position, residue):
+            found = _describe(protein[position - 1])
+            return f"Position {position} of {symbol} is {found}, not {_describe(residue)}."
+    return f"ClinVar has no variant {symbol} {query.name_at(query.position)}."
+
+
+def _describe(residue: str) -> str:
+    if residue in (STOP, "Ter"):
+        return "the stop"
+    amino_acid = find_amino_acid(residue)
+    return f"{amino_acid.name.lower()} ({amino_acid.three_letter})" if amino_acid else residue

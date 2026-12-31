@@ -45,7 +45,7 @@ export default function HomePage() {
             protein.
           </p>
           <div className="relative z-10 animate-rise [animation-delay:0.16s]">
-            <SearchBox examples={["HBB", "rs334", "HBB E6V", "sickle cell"]} />
+            <SearchBox examples={["HBB", "rs334", "CFTR G542X", "sickle cell"]} />
           </div>
         </div>
         <GenePlayground />

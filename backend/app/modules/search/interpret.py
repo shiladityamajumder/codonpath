@@ -19,16 +19,30 @@ _UNIPROT = re.compile(r"[OPQ]\d[A-Z0-9]{3}\d|[A-NR-Z]\d(?:[A-Z][A-Z0-9]{2}\d){1,
 # Checked against all 45,633 HGNC symbols, which include HLA-A, C4B_2 and HOXA@.
 _GENE_SYMBOL = re.compile(r"[A-Z][A-Z0-9_@-]{0,24}", re.IGNORECASE)
 _GENE_SHAPED_LIKE_RSID = "RS1"  # The retinoschisin gene.
-_PROTEIN_CHANGE = re.compile(
-    r"(?P<gene>[A-Z][A-Z0-9_@-]{0,24})[\s:]+(?:p\.)?"
-    r"(?P<typed>(?P<before>[A-Z]{3}|[A-Z])(?P<position>[1-9]\d{0,4})(?P<after>del|dup|fs|[A-Z]{3}|[A-Z*]))",
+
+# Protein changes, in the current notation and in the older ones that papers and teachers use.
+_RESIDUE = r"(?:[A-Z]{3}|[A-Z])"
+_POSITION = r"[1-9]\d{0,4}"
+_STOP_SIGNS = ("*", "X", "TER", "STOP")
+_DELTA = "Δ∆δ"  # The Greek capital, the mathematical sign and the Greek small letter.
+_CHANGE = re.compile(
+    # ΔF508, deltaF508 and delF508.
+    rf"(?:[{_DELTA}]|delta\s?|del\s?|d)(?P<lost>{_RESIDUE})(?P<lost_at>{_POSITION})"
+    # G542X, Gly542Ter, F508del, E746_A750del, G57= and Q1756Pfs*74.
+    rf"|(?P<before>\*|{_RESIDUE})(?P<position>{_POSITION})"
+    rf"(?:[_-](?P<last>{_RESIDUE})(?P<last_at>{_POSITION}))?"
+    rf"(?P<after>{_RESIDUE}?fs(?:(?:ter|[*x])\d*)?|del|dup|stop|[*=x{_DELTA}]|{_RESIDUE})",
     re.IGNORECASE,
 )
+_WITH_GENE = re.compile(
+    r"(?P<gene>[A-Z][A-Z0-9_@-]{0,24})(?:\s*:\s*|\s+)(?P<change>.+)", re.IGNORECASE
+)
+_EXTRA_WORD = re.compile(r"\s+(?:mutation|variant)$", re.IGNORECASE)
 
 
 @dataclass(frozen=True, slots=True)
 class ProteinChangeQuery:
-    """`HBB E7V`, taken apart. Residues have three-letter codes."""
+    """`HBB E7V`, taken apart. Residues have three-letter codes, and `Ter` is a stop."""
 
     gene: str
     before: str
@@ -36,9 +50,20 @@ class ProteinChangeQuery:
     after: str
     # The change as the user wrote it: E7V.
     typed: str
+    # The other end of a longer part, such as (Ala, 750) in E746_A750del.
+    last: tuple[str, int] | None = None
+
+    @property
+    def has_frameshift_details(self) -> bool:
+        """Q1756Pfs*74 also gives the new residue and the new stop. We look up only Q1756fs."""
+        return self.after == "fs" and not self.typed.lower().endswith(f"{self.position}fs")
 
     def name_at(self, position: int) -> str:
-        return f"p.{self.before}{position}{self.after}"
+        name = f"{self.before}{position}"
+        if self.last:
+            residue, last_position = self.last
+            name += f"_{residue}{last_position + position - self.position}"
+        return f"p.{name}{self.after}"
 
 
 def interpret(text: str) -> list[Interpretation]:
@@ -47,17 +72,60 @@ def interpret(text: str) -> list[Interpretation]:
 
 
 def read_protein_change(text: str) -> ProteinChangeQuery | None:
-    match = _PROTEIN_CHANGE.fullmatch(text)
+    text = _EXTRA_WORD.sub("", text)
+    first, _, second = text.partition(" ")
+    # Some people write the gene last: G542X CFTR.
+    found = _read_with_gene(text) or _read_with_gene(f"{second} {first}")
+    if found or " " in text:
+        return found
+    gene, _, change = text.rpartition("-")  # CFTR-G542X
+    return _read_change(gene.upper(), change) if gene else None
+
+
+def is_change_without_gene(text: str) -> bool:
+    """`G542X` alone. Many genes have such a change."""
+    return _read_change("", text) is not None
+
+
+def _read_with_gene(text: str) -> ProteinChangeQuery | None:
+    match = _WITH_GENE.fullmatch(text)
+    return _read_change(match["gene"].upper(), match["change"]) if match else None
+
+
+def _read_change(gene: str, typed: str) -> ProteinChangeQuery | None:
+    typed = typed.removeprefix("p.").strip()
+    if typed.startswith("(") and typed.endswith(")"):
+        typed = typed[1:-1]  # p.(Gly542Ter): predicted from the DNA, not seen in the protein.
+    match = _CHANGE.fullmatch(typed)
     if not match:
         return None
-    before = to_three_letter(match["before"])
-    kind = match["after"].lower()
-    after = kind if kind in ("del", "dup", "fs") else to_three_letter(kind)
+    before = _read_residue(match["lost"] or match["before"])
+    after = "del" if match["lost"] else _read_result(match["after"])
+    position = int(match["lost_at"] or match["position"])
     if before is None or after is None:
         return None
-    return ProteinChangeQuery(
-        match["gene"].upper(), before, int(match["position"]), after, match["typed"]
-    )
+    if after == before:
+        after = "="
+    last = None
+    if match["last"]:
+        residue, last_position = _read_residue(match["last"]), int(match["last_at"])
+        if residue is None or last_position <= position or after not in ("del", "dup"):
+            return None
+        last = (residue, last_position)
+    return ProteinChangeQuery(gene, before, position, after, typed, last)
+
+
+def _read_result(typed: str) -> str | None:
+    kind = typed.lower()
+    if kind in ("del", "dup", "="):
+        return kind
+    if typed in _DELTA:
+        return "del"
+    return "fs" if "fs" in kind else _read_residue(typed)
+
+
+def _read_residue(typed: str) -> str | None:
+    return "Ter" if typed.upper() in _STOP_SIGNS else to_three_letter(typed)
 
 
 def _exact_identifiers(text: str) -> list[Interpretation]:
@@ -75,7 +143,7 @@ def _exact_identifiers(text: str) -> list[Interpretation]:
 
 
 def _protein_change(text: str) -> list[Interpretation]:
-    """`HBB E7V`, `HBB Glu7Val` and `HBB:p.Glu7Val` all become `HBB p.Glu7Val`."""
+    """`HBB E7V`, `HBB Glu7Val` and `HBB:p.(Glu7Val)` all become `HBB p.Glu7Val`."""
     change = read_protein_change(text)
     if change is None:
         return []
