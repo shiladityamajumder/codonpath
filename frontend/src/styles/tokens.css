@@ -28,6 +28,12 @@
   --color-crimson-light: #ff5c78;
   --color-teal-light: #5cc9be;
 
+  /* How sure AlphaFold is about a part of a shape, from very sure to unsure. For night only. */
+  --color-certain-1: #9be8df;
+  --color-certain-2: #55b9af;
+  --color-certain-3: #42817b;
+  --color-certain-4: #6b6b67;
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-rise: rise 0.7s var(--ease-out) both;

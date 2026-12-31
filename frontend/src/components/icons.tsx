@@ -43,3 +43,19 @@ export function ExpandIcon({ className = "size-4" }: Props) {
     </svg>
   );
 }
+
+export function PlusIcon({ className = "size-4" }: Props) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} {...STROKE} aria-hidden>
+      <path d="M8 2.5v11M2.5 8h11" />
+    </svg>
+  );
+}
+
+export function MinusIcon({ className = "size-4" }: Props) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} {...STROKE} aria-hidden>
+      <path d="M2.5 8h11" />
+    </svg>
+  );
+}

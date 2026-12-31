@@ -15,7 +15,7 @@ We build in phases, in order. A phase starts only when the one before it meets i
 | 2. Database | Schema created by migrations | Done |
 | 3. Data loading | Real, checked data in PostgreSQL | Done |
 | 4. Backend API | All v1 endpoints working and documented | Done |
-| 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | D1 to D5 built, in review |
+| 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | D1 to D6 built, in review |
 | 6. Full testing | Tested end to end, fast and accessible | Not started |
 | 7. Go live | Public site on our own domain | Not started |
 | 8. Promote and grow | Real users and feedback | Not started |
@@ -548,16 +548,23 @@ D0 and D1 can start during phase 4. The others need the API. Each step ends with
 | D3. Variant page, no motion (built) | Answer, path, evidence, sources | All reference variants match the sources |
 | D4. Steps and Present mode (built) | Path animation, full-screen mode | Works by keyboard and with reduced motion |
 | D5. Gene page (built) | Variant map, filters, exons | TTN, the largest gene, stays smooth |
-| D6. Protein and 3D | Feature view first, 3D second | The right residue is marked, and the page is complete without 3D |
+| D6. Protein and 3D (built) | Feature view first, 3D second | The right residue is marked, and the page is complete without 3D |
 | D7. Home, Learn, Sources, sharing | Guides, sources page, share images | A genetics reader has checked the guides |
 | D8. Final check | Browser, accessibility, speed and user tests | Section 21 is met |
 
-**Built on 30 December 2026, waiting for review:** D1 to D5, and from D7 the home and sources pages. The home page starts with the real HBB gene, in which visitors can change any letter. Checked with real data: 95 random pages at phone size, and an automatic accessibility check of 13 pages.
+**Built on 30 December 2026:** D1 to D5, and from D7 the home and sources pages. The home page starts with the real HBB gene, in which visitors can change any letter. Checked with real data: 95 random pages at phone size, and an automatic accessibility check of 13 pages.
+
+**D6, built on 31 December 2026:** the variant page shows the change in the protein in words and in 3D, and the protein page can mark any part that UniProt lists.
+
+- The drawing uses Mol\* 5.14. Its code is about 840 KB compressed and is downloaded only when a visitor gets near the drawing.
+- The visitor's browser gets the shape straight from AlphaFold. This works from our pages, so we don't host the files.
+- Colours show AlphaFold's confidence in four steps of teal and grey, and crimson marks the change. We don't use AlphaFold's own blue and orange, which would clash with the brand.
+- Before marking a place, the page checks that the shape has the expected amino acid there. Of 24 random variants, 22 were marked on the right one and 2 had no matching shape.
+- The drawing shows the usual protein. The page says that it doesn't show how the change alters the shape.
 
 **Still open:**
 
 - D0: show the site to five students or teachers. The site itself now replaces the prototype.
-- D6: the 3D viewer. Pages link to AlphaFold until then.
 - D7: guides for `/learn`, and share images. There is no Learn page or link until a guide exists.
 - D8: the final check on real phones and with a screen reader.
 - Search doesn't know the short form for an early stop, such as `CFTR G542X`.
@@ -594,7 +601,7 @@ D0 and D1 can start during phase 4. The others need the API. Each step ends with
 | A source changes its format | Scheduled live check, checks before publishing, previous data stays in place |
 | Wrong residue highlighted | Only map proteins with identical sequences |
 | The database outgrows a small server | Measured: 2.7 GB. A load needs about twice that for a few minutes, because old and new data exist side by side |
-| AlphaFold files don't load on our site | A scripted download was refused (error 403) on 30 December 2026. Test from a browser before D6. If it fails, host the files ourselves, which CC BY 4.0 allows with credit |
+| AlphaFold's files stop loading on our site | They load from a browser (checked on 31 December 2026), but AlphaFold could change that. The page then says so and still works without 3D. If it lasts, host the files ourselves, which CC BY 4.0 allows with credit |
 | Animation makes the site slow | Correct static page first, animation second, speed limits checked automatically |
 | Scope keeps growing | Anything outside section 4 waits until after launch |
 

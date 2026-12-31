@@ -9,6 +9,8 @@ import { PageLoading } from "@/components/page-loading";
 import { Section } from "@/components/section";
 import { SourceSection } from "@/components/source-list";
 import { FeatureTracks } from "@/features/protein/feature-tracks";
+import { ProteinShape } from "@/features/protein/protein-shape";
+import type { ProteinDetail } from "@/lib/api/client";
 import { getProtein } from "@/lib/api/server";
 import { formatCount } from "@/lib/format";
 
@@ -36,7 +38,7 @@ async function Protein({ params }: Pick<Props, "params">) {
   const result = await getProtein(decodeURIComponent((await params).accession));
   if (!result.ok) return <LoadFailed {...result} />;
   const protein = result.data;
-  const { accession, name, length, structure, properties, genes } = protein;
+  const { accession, name, length, properties, genes } = protein;
   const [lead, ...more] = protein.function?.split(/\n+/) ?? [];
 
   return (
@@ -73,6 +75,7 @@ async function Protein({ params }: Pick<Props, "params">) {
         <div className="shell section-space">
           <h2 className="mb-10 max-w-3xl title-lg">Parts of the protein</h2>
           <FeatureTracks features={protein.features} length={length} />
+          <Shape protein={protein} />
         </div>
       </div>
 
@@ -100,22 +103,6 @@ async function Protein({ params }: Pick<Props, "params">) {
         </p>
       </Section>
 
-      {structure && (
-        <Section title="Its predicted shape" intro="A prediction by AlphaFold, not an experiment.">
-          <p className="lead">
-            AlphaFold’s average confidence is {structure.meanConfidence.toFixed(0)} out of 100.{" "}
-            {structure.meanConfidence >= 70
-              ? "Some parts can still be less certain."
-              : "That is low, so don’t draw conclusions from this shape."}
-          </p>
-          <p className="mt-5">
-            <ExternalLink href={`https://alphafold.ebi.ac.uk/entry/${accession}`}>
-              See the 3D shape at AlphaFold
-            </ExternalLink>
-          </p>
-        </Section>
-      )}
-
       <Section title="Sequence" intro="One letter for each amino acid, in groups of ten.">
         <p className="max-h-96 overflow-y-auto font-mono leading-8" tabIndex={0}>
           {protein.sequence.match(/.{1,10}/g)?.map((group, index) => (
@@ -127,6 +114,42 @@ async function Protein({ params }: Pick<Props, "params">) {
       </Section>
       <SourceSection sources={protein.sources} />
     </>
+  );
+}
+
+function Shape({ protein: { accession, name, structure, features } }: { protein: ProteinDetail }) {
+  return (
+    <section className="mt-20 grid gap-x-10 gap-y-8 border-t border-night-line pt-16 lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        <h2 className="title-lg">Its predicted shape</h2>
+        {structure ? (
+          <>
+            <p className="mt-6 lead">
+              On average, AlphaFold is {structure.meanConfidence.toFixed(0)} out of 100 sure of it.{" "}
+              {structure.meanConfidence >= 70
+                ? "Some parts can still be less certain."
+                : "That is low, so don’t draw conclusions from this shape."}
+            </p>
+            <p className="mt-4 text-on-night-soft">
+              This is a prediction, not an experiment. Inside the body a protein can move, and it
+              often works together with others.
+            </p>
+            <p className="mt-6">
+              <ExternalLink href={`https://alphafold.ebi.ac.uk/entry/${accession}`}>
+                Open it at AlphaFold
+              </ExternalLink>
+            </p>
+          </>
+        ) : (
+          <p className="mt-6 lead">AlphaFold has no shape for this protein.</p>
+        )}
+      </div>
+      {structure && (
+        <div className="min-w-0 lg:col-span-8">
+          <ProteinShape name={name} modelUrl={structure.modelUrl} features={features} />
+        </div>
+      )}
+    </section>
   );
 }
 

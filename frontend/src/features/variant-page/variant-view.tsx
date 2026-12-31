@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { ExternalLink } from "@/components/external-link";
 import { Facts } from "@/components/facts";
 import { Section } from "@/components/section";
 import { SourceSection } from "@/components/source-list";
@@ -11,6 +10,7 @@ import { VariantStory } from "@/features/variant-story/variant-story";
 import { CONSEQUENCES, explain } from "@/features/variant-story/wording";
 import type { VariantDetail, VariantEffect } from "@/lib/api/client";
 import { formatCount } from "@/lib/format";
+import { ProteinPlace } from "./protein-place";
 
 const KINDS: Record<VariantDetail["kind"], string> = {
   single_nucleotide: "One letter swapped",
@@ -40,9 +40,9 @@ export function VariantView({ variant }: { variant: VariantDetail }) {
       )}
       <ClinvarSection variant={variant} />
       {effect?.substitution && <ChemistrySection substitution={effect.substitution} />}
-      <Names variant={variant} effect={effect} />
+      {effect?.protein && <ProteinPlace effect={effect} protein={effect.protein} />}
+      <Names variant={variant} effect={effect} isFirst={Boolean(effect?.protein)} />
       {others.length > 0 && <OtherEffects effects={others} />}
-      {effect?.protein && <ProteinSection protein={effect.protein} />}
       <SourceSection sources={variant.sources} />
     </>
   );
@@ -103,12 +103,14 @@ function Opening({ variant, effect }: { variant: VariantDetail; effect?: Variant
   );
 }
 
-function Names({ variant, effect }: { variant: VariantDetail; effect?: VariantEffect }) {
+type NamesProps = { variant: VariantDetail; effect?: VariantEffect; isFirst: boolean };
+
+function Names({ variant, effect, isFirst }: NamesProps) {
   const { chromosome, position, ref, alt, genomeBuild, rsid, kind } = variant;
   const mono = (text: string | null | undefined) =>
     text && <span className="font-mono text-[0.95em]">{text}</span>;
   return (
-    <Section title="Names and location">
+    <Section title="Names and location" first={isFirst}>
       <Facts
         facts={[
           ["Gene", effect && `${effect.geneSymbol}, ${effect.geneName}`],
@@ -158,29 +160,6 @@ function OtherEffects({ effects }: { effects: VariantEffect[] }) {
           </li>
         ))}
       </ul>
-    </Section>
-  );
-}
-
-function ProteinSection({ protein }: { protein: NonNullable<VariantEffect["protein"]> }) {
-  const { accession, name, length, structure } = protein;
-  return (
-    <Section title="The protein">
-      <p className="text-2xl font-medium tracking-tight">
-        <Link href={`/protein/${accession}`} className="text-link">
-          {name}
-        </Link>
-      </p>
-      <p className="mt-2 text-ink-soft">
-        {formatCount(length)} amino acids, UniProt {accession}
-      </p>
-      {structure && (
-        <p className="mt-6">
-          <ExternalLink href={`https://alphafold.ebi.ac.uk/entry/${accession}`}>
-            See its predicted 3D shape at AlphaFold
-          </ExternalLink>
-        </p>
-      )}
     </Section>
   );
 }
