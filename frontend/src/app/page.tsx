@@ -103,6 +103,11 @@ async function SickleCellStory() {
           effect={variant.data.effects[0]}
           title="Follow the sickle cell change, step by step"
         />
+        <p className="mt-10">
+          <Link href="/learn/sickle-cell" className="text-link">
+            Read how this letter causes the disease
+          </Link>
+        </p>
       </div>
     </div>
   );

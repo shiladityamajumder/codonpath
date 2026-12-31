@@ -101,7 +101,7 @@ function CodonField({ edit, after, onChange }: FieldProps) {
             aria-label={`Codon ${index + 1}, ${letters}, ${AMINO_ACIDS[translate(letters)].name}`}
             onClick={() => select(index + 1)}
             style={{ "--delay": `${index * 5}ms` } as CSSProperties}
-            className="h-7 animate-appear rounded-[3px] text-[#73736f] [animation-delay:var(--delay)] hover:bg-line hover:text-ink aria-pressed:bg-ink aria-pressed:text-white sm:h-8"
+            className="h-7 animate-appear rounded-[3px] text-[#6b6b67] [animation-delay:var(--delay)] hover:bg-line hover:text-ink aria-pressed:bg-ink aria-pressed:text-white sm:h-8"
           >
             {[...shown].map((letter, place) => (
               <span

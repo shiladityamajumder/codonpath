@@ -382,7 +382,8 @@ download → verify checksum → staging tables → clean → check → publish 
 | `/gene/[symbol]` | Gene summary, exon map, variant map |
 | `/condition/[key]` | A disease or trait, and the genes with variants reported for it |
 | `/protein/[accession]` | Protein and 3D structure |
-| `/learn/[topic]` | Interactive explainers |
+| `/learn` | The guides that exist |
+| `/learn/sickle-cell` | How one letter causes sickle cell disease. Each guide gets a page of its own |
 | `/data` | Sources, versions, method and limits |
 | `/about` | Story, disclaimer, contact |
 
@@ -569,10 +570,16 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 - Names without `c.`, such as `BRCA1 185delAG`, get a warning instead of an answer: older papers count from another letter.
 - 73 genes have extra transcripts for clinical use, on which variants have other names. Both searches check all of them, so `MUTYH Y179C` is found and labelled. For a transcript we don't have, we say so and don't guess.
 
+**First guide, built on 31 December 2026:** `/learn/sickle-cell` follows one letter from the gene to the shape of a blood cell. Visitors can take the oxygen away, choose what the parents have, and answer three questions.
+
+- The page lists its ten sources. The contact between two sickle hemoglobins was measured in the experimental structure 2HBS: Val6 of one touches Phe85 and Leu88 of the next.
+- The letters, the steps and the 3D shape use our own data. If the API is down, the guide explains those steps in words.
+- A genetics reader has not checked it yet.
+
 **Still open:**
 
 - D0: show the site to five students or teachers. The site itself now replaces the prototype.
-- D7: guides for `/learn`, and share images. There is no Learn page or link until a guide exists.
+- D7: the other five guides, share images, and a check of the guides by a genetics reader.
 - D8: the final check on real phones and with a screen reader.
 
 **Done when:** every page works on phone and desktop and meets section 21.

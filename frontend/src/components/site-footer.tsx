@@ -17,6 +17,11 @@ export function SiteFooter() {
         </p>
         <ul className="flex gap-7 lg:col-span-3 lg:justify-end">
           <li>
+            <Link href="/learn" className="text-link">
+              Learn
+            </Link>
+          </li>
+          <li>
             <Link href="/data" className="text-link">
               Data
             </Link>

@@ -142,7 +142,7 @@ function RangeForm({
   onRange: Props["onRange"];
 }) {
   const field =
-    "h-11 w-24 rounded-lg border border-[#73736f] bg-night-raised px-3 text-on-night tabular-nums";
+    "h-11 w-24 rounded-lg border border-[#6b6b67] bg-night-raised px-3 text-on-night tabular-nums";
   return (
     <form
       key={`${range?.from}-${range?.to}`}
@@ -180,7 +180,7 @@ function RangeForm({
       </label>
       <button
         type="submit"
-        className="min-h-11 rounded-lg border border-[#73736f] px-5 transition-colors hover:border-on-night"
+        className="min-h-11 rounded-lg border border-[#6b6b67] px-5 transition-colors hover:border-on-night"
       >
         Show
       </button>
