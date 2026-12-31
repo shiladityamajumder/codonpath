@@ -25,7 +25,7 @@ export function pageFor({ kind, identifier }: Pick<Suggestion, "kind" | "identif
 export function onlyAnswer({ interpretations, suggestions }: SearchResult): string | null {
   const [exact, ...otherMeanings] = interpretations;
   if (!exact || otherMeanings.length > 0) return null;
-  if (exact.kind === "protein_change") {
+  if (exact.kind === "protein_change" || exact.kind === "dna_change") {
     const [variant, ...others] = suggestions;
     return variant && others.length === 0 ? pageFor(variant) : null;
   }

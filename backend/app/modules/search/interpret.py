@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from app.modules.search.schemas import IdentifierKind, Interpretation
 from app.modules.variants.identifiers import find_variant_id
 from app.science.amino_acids import to_three_letter
+from app.science.dna_name import DnaName, read_dna_name
 
 _RSID = re.compile(r"rs[1-9]\d{0,11}", re.IGNORECASE)
 _ENSEMBL_GENE = re.compile(r"ENSG\d{11}", re.IGNORECASE)
@@ -37,6 +38,13 @@ _CHANGE = re.compile(
 _WITH_GENE = re.compile(
     r"(?P<gene>[A-Z][A-Z0-9_@-]{0,24})(?:\s*:\s*|\s+)(?P<change>.+)", re.IGNORECASE
 )
+# NM_000492.4(CFTR):c.1624G>T (p.Gly542Ter), as ClinVar writes it.
+_WITH_TRANSCRIPT = re.compile(
+    r"(?:[A-Z][A-Z0-9_@-]{0,24}\s+)?(?P<transcript>(?:N[MR]_\d{6,9}|ENST\d{11})(?:\.\d+)?)"
+    r"(?:\([A-Z][A-Z0-9_@-]{0,24}\))?(?:\s*:\s*|\s+)(?P<change>.+)",
+    re.IGNORECASE,
+)
+_PROTEIN_AFTER_DNA = re.compile(r"[\s,]+\(?p\.\S+$", re.IGNORECASE)
 _EXTRA_WORD = re.compile(r"\s+(?:mutation|variant)$", re.IGNORECASE)
 
 
@@ -66,9 +74,36 @@ class ProteinChangeQuery:
         return f"p.{name}{self.after}"
 
 
+@dataclass(frozen=True, slots=True)
+class DnaChangeQuery:
+    """`CFTR c.1624G>T`, taken apart. Either the gene or the transcript is given."""
+
+    gene: str
+    transcript: str
+    name: DnaName
+
+
 def interpret(text: str) -> list[Interpretation]:
     """Every possible meaning. Empty when the text can only be ordinary words."""
-    return _exact_identifiers(text) or _protein_change(text) or _protein_or_gene(text)
+    return (
+        _exact_identifiers(text)
+        or _dna_change(text)
+        or _protein_change(text)
+        or _protein_or_gene(text)
+    )
+
+
+def read_dna_change(text: str) -> DnaChangeQuery | None:
+    text = _PROTEIN_AFTER_DNA.sub("", _EXTRA_WORD.sub("", text))
+    if match := _WITH_TRANSCRIPT.fullmatch(text):
+        name = read_dna_name(match["change"])
+        return DnaChangeQuery("", match["transcript"].upper(), name) if name else None
+    first, _, second = text.partition(" ")
+    for order in (text, f"{second} {first}"):
+        match = _WITH_GENE.fullmatch(order)
+        if match and (name := read_dna_name(match["change"])):
+            return DnaChangeQuery(match["gene"].upper(), "", name)
+    return None
 
 
 def read_protein_change(text: str) -> ProteinChangeQuery | None:
@@ -83,8 +118,8 @@ def read_protein_change(text: str) -> ProteinChangeQuery | None:
 
 
 def is_change_without_gene(text: str) -> bool:
-    """`G542X` alone. Many genes have such a change."""
-    return _read_change("", text) is not None
+    """`G542X` or `c.1624G>T` alone. Many genes have such a change."""
+    return _read_change("", text) is not None or read_dna_name(text) is not None
 
 
 def _read_with_gene(text: str) -> ProteinChangeQuery | None:
@@ -140,6 +175,14 @@ def _exact_identifiers(text: str) -> list[Interpretation]:
     if _ENSEMBL_GENE.fullmatch(text):
         return [Interpretation(kind=IdentifierKind.GENE, identifier=text.upper())]
     return []
+
+
+def _dna_change(text: str) -> list[Interpretation]:
+    change = read_dna_change(text)
+    if change is None:
+        return []
+    identifier = f"{change.transcript or change.gene} {change.name}"
+    return [Interpretation(kind=IdentifierKind.DNA_CHANGE, identifier=identifier)]
 
 
 def _protein_change(text: str) -> list[Interpretation]:

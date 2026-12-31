@@ -1,13 +1,13 @@
 """SQL for the search box. Every query must stay fast enough to run while someone types."""
 
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 
 from sqlalchemy import ColumnElement, and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import InstrumentedAttribute
 
-from app.modules.genes.models import Gene, GeneAlias
+from app.modules.genes.models import Gene, GeneAlias, Transcript
 from app.modules.proteins.models import Protein, ProteinFeature
 from app.modules.variants.models import (
     ClinvarKind,
@@ -178,6 +178,46 @@ async def find_protein_changes(
         .limit(limit)
     )
     return [(row[0], row[1]) for row in rows]
+
+
+async def find_transcript(session: AsyncSession, accession: str) -> tuple[Transcript, Gene] | None:
+    """By RefSeq or Ensembl accession. The version may differ from ours."""
+    pattern = _pattern(accession.split(".")[0]) + ".%"
+    column = Transcript.ensembl_id if accession.startswith("ENST") else Transcript.refseq_id
+    row = (
+        await session.execute(
+            select(Transcript, Gene)
+            .join(Gene, Gene.id == Transcript.gene_id)
+            .where(column.like(pattern))
+        )
+    ).first()
+    return (row[0], row[1]) if row else None
+
+
+async def find_dna_changes(
+    session: AsyncSession,
+    transcript_id: int,
+    names: Collection[str],
+    public_id: str | None,
+    limit: int,
+) -> Sequence[tuple[Variant, VariantConsequence]]:
+    """By their place on the chromosome, which is quick, or else by their name."""
+    query = (
+        select(Variant, VariantConsequence)
+        .join(VariantConsequence, VariantConsequence.variant_id == Variant.id)
+        .where(VariantConsequence.transcript_id == transcript_id)
+        .order_by(Variant.position, Variant.alt)
+        .limit(limit)
+    )
+    conditions = []
+    if public_id:
+        conditions.append(Variant.public_id == public_id)
+    if names:
+        conditions.append(VariantConsequence.hgvs_c.in_(names))
+    for condition in conditions:
+        if rows := (await session.execute(query.where(condition))).all():
+            return [(row[0], row[1]) for row in rows]
+    return []
 
 
 async def find_cut_off_ends(session: AsyncSession, protein_id: int) -> list[int]:

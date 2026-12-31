@@ -11,9 +11,12 @@ from app.modules.genes.repository import find_gene
 from app.modules.proteins.models import Protein
 from app.modules.proteins.repository import find_protein
 from app.modules.search import repository
+from app.modules.search.changes import ChangeAnswer
+from app.modules.search.dna_changes import find_dna_change
 from app.modules.search.interpret import (
     interpret,
     is_change_without_gene,
+    read_dna_change,
     read_protein_change,
 )
 from app.modules.search.protein_changes import find_protein_change
@@ -67,8 +70,15 @@ async def search(session: AsyncSession, releases: Releases, query: str) -> Searc
             case IdentifierKind.VARIANT:
                 await _add_variant(session, releases, findings, meaning)
                 only_text = False
+            case IdentifierKind.DNA_CHANGE:
+                if dna_change := read_dna_change(text):
+                    answer = await find_dna_change(session, releases, dna_change)
+                    _add_change(findings, meaning.kind, answer)
+                only_text = not findings.suggestions and findings.message is None
             case IdentifierKind.PROTEIN_CHANGE:
-                await _add_protein_change(session, findings, text)
+                if protein_change := read_protein_change(text):
+                    answer = await find_protein_change(session, protein_change)
+                    _add_change(findings, meaning.kind, answer)
                 # "Factor V 5" and the like are shaped like a change, but are ordinary words.
                 only_text = not findings.suggestions and findings.message is None
     if only_text:
@@ -180,18 +190,14 @@ async def _add_variant(
     )
 
 
-async def _add_protein_change(session: AsyncSession, findings: _Findings, text: str) -> None:
-    query = read_protein_change(text)
-    if query is None:
-        return
-    answer = await find_protein_change(session, query)
+def _add_change(findings: _Findings, kind: IdentifierKind, answer: ChangeAnswer | None) -> None:
     if answer is None:
         return
     findings.message = answer.message
     findings.add(*answer.suggestions)
-    if answer.name:
+    if answer.suggestions:
         findings.interpretations.append(
-            Interpretation(kind=IdentifierKind.PROTEIN_CHANGE, identifier=answer.name)
+            Interpretation(kind=kind, identifier=answer.suggestions[0].title)
         )
 
 
@@ -204,8 +210,9 @@ async def _add_text_matches(session: AsyncSession, findings: _Findings, text: st
         proteins = await repository.find_proteins_by_name(session, text, _PROTEINS)
         nothing_found = not (genes or conditions or proteins or findings.suggestions)
         if nothing_found and is_change_without_gene(text):
+            example = "HBB E7V" if read_protein_change(f"HBB {text}") else "HBB c.20A>T"
             findings.message = (
-                f"Many genes can have {text}. Write the name of the gene first, as in “HBB E7V”."
+                f"Many genes can have {text}. Write the name of the gene first, as in “{example}”."
             )
             return
         if nothing_found:

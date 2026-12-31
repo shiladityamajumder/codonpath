@@ -141,3 +141,15 @@ test("suggests while typing, and opens a disease with the keyboard", async () =>
   expect(screen.getByLabelText(/search a gene/i)).toHaveFocus();
   expect(screen.queryByRole("link")).toBeNull();
 });
+
+test("opens the variant behind a DNA name", async () => {
+  apiReturns(200, {
+    query: "HBB c.20A>T",
+    interpretations: [{ kind: "dna_change", identifier: "HBB c.20A>T" }],
+    suggestions: [suggestion("variant", "11-5227002-T-A", "HBB c.20A>T")],
+    message: null,
+  });
+  await searchFor("HBB c.20A>T");
+
+  expect(push).toHaveBeenCalledWith("/variant/11-5227002-T-A");
+});

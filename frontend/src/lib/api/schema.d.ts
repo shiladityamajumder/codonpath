@@ -469,7 +469,7 @@ export interface components {
      * IdentifierKind
      * @enum {string}
      */
-    IdentifierKind: "gene" | "variant" | "rsid" | "protein" | "protein_change";
+    IdentifierKind: "gene" | "variant" | "rsid" | "protein" | "protein_change" | "dna_change";
     /**
      * Interpretation
      * @description One possible meaning of the text the user typed.

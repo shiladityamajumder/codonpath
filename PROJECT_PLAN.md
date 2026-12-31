@@ -53,7 +53,7 @@ It is **not** for patients interpreting their own test results. Every variant pa
 
 | Feature | What the user gets |
 |---|---|
-| Smart search | One box for gene, rsID, protein ID or protein change (`HBB E7V`) or disease name, with suggestions |
+| Smart search | One box for gene, rsID, protein ID, protein change (`HBB E7V`), DNA name (`HBB c.20A>T`) or disease name, with suggestions |
 | Variant page | The full story above, with an animated step-by-step view |
 | Present mode | The variant page in full screen, one step at a time, for teaching |
 | Gene page | Gene summary, exon map, and a map of known variants along the protein |
@@ -564,12 +564,16 @@ D0 and D1 can start during phase 4. The others need the API. Each step ends with
 
 **Search names, added on 31 December 2026:** search now also reads the older ways to write a protein change: early stops (`CFTR G542X`, `G542Stop`), lost amino acids (`CFTR ΔF508`, `EGFR E746_A750del`), long frameshift names (`BRCA1 Q1756Pfs*74`) and unchanged amino acids (`HBB G57G`). If the gene is missing, it asks for it. None of the 45,633 gene symbols is mistaken for a change.
 
+It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `HBB c.92+1G>A`) or a transcript (`NM_000492.4:c.1624G>T`). Each letter is checked against the gene, and changes that ClinVar doesn't have are calculated where possible. Of 1,499 random real names, 1,498 led to the right variant.
+
+- Names without `c.`, such as `BRCA1 185delAG`, get a warning instead of an answer: older papers count from another letter.
+- 73 genes have extra transcripts for clinical use, on which variants have other names. Both searches check all of them, so `MUTYH Y179C` is found and labelled. For a transcript we don't have, we say so and don't guess.
+
 **Still open:**
 
 - D0: show the site to five students or teachers. The site itself now replaces the prototype.
 - D7: guides for `/learn`, and share images. There is no Learn page or link until a guide exists.
 - D8: the final check on real phones and with a screen reader.
-- Search doesn't read DNA names yet, such as `CFTR c.1624G>T`.
 
 **Done when:** every page works on phone and desktop and meets section 21.
 

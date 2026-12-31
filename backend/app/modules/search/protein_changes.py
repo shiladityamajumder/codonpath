@@ -4,14 +4,14 @@ Older papers often leave out the parts that are cut off a protein. Sickle cell d
 and p.Glu7Val today; factor V Leiden is R506Q there and p.Arg534Gln today.
 """
 
-from dataclasses import dataclass
+from functools import partial
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.genes.models import Transcript
-from app.modules.genes.repository import find_gene, find_main_transcript
+from app.modules.genes.models import Gene, Transcript
 from app.modules.proteins.repository import find_proteins
 from app.modules.search import repository
+from app.modules.search.changes import ChangeAnswer, combine, find_named_gene, note_transcript
 from app.modules.search.interpret import ProteinChangeQuery
 from app.modules.search.schemas import Suggestion, SuggestionKind
 from app.science.amino_acids import find_amino_acid
@@ -20,41 +20,50 @@ from app.science.genetic_code import STOP, translate_coding_sequence
 _VARIANTS_PER_CHANGE = 3
 
 
-@dataclass(frozen=True, slots=True)
-class ProteinChangeAnswer:
-    # The current name, with the gene. Empty when we have no such variant.
-    name: str | None
-    suggestions: list[Suggestion]
-    message: str | None = None
-
-
 async def find_protein_change(
     session: AsyncSession, query: ProteinChangeQuery
-) -> ProteinChangeAnswer | None:
+) -> ChangeAnswer | None:
     """Empty when the first word is not a gene."""
-    gene = await find_gene(session, query.gene)
-    if gene is None:
-        aliases = await repository.find_genes_by_alias(session, query.gene)
-        gene = aliases[0][0] if aliases else None
-    transcript = await find_main_transcript(session, gene.id) if gene else None
-    if gene is None or transcript is None or transcript.coding_sequence is None:
+    named = await find_named_gene(session, query.gene)
+    if named is None or named[1][0].coding_sequence is None:
         return None
-    # The stop counts as the last position, so that the loss of the stop can be found as well.
-    protein = translate_coding_sequence(transcript.coding_sequence).rstrip(STOP) + STOP
+    gene, transcripts = named
+    current, older = [], []
+    for transcript in transcripts:
+        # The stop counts as the last position, so that the loss of the stop can be found as well.
+        coding = transcript.coding_sequence or ""
+        protein = translate_coding_sequence(coding).rstrip(STOP) + STOP
+        find = partial(_find_on_transcript, session, query, gene, transcript, protein)
+        current.append(await find(0))
+        older += [await find(shift) for shift in await _older_starts(session, transcript)]
+    return combine([*current, *older])
 
-    names, suggestions = [], []
-    for shift in (0, *await _older_starts(session, transcript)):
-        position = query.position + shift
-        if not _has_residue(protein, position, query.before):
-            continue
-        name = query.name_at(position)
-        found = await repository.find_protein_changes(
-            session, transcript.id, position, name, _VARIANTS_PER_CHANGE
-        )
-        note = _note(query, name, is_older_numbering=shift > 0, count=len(found))
-        if found:
-            names.append(f"{gene.symbol} {name}")
-        suggestions += [
+
+async def _find_on_transcript(
+    session: AsyncSession,
+    query: ProteinChangeQuery,
+    gene: Gene,
+    transcript: Transcript,
+    protein: str,
+    shift: int,
+) -> ChangeAnswer:
+    """`shift` is how many residues the numbering of the user leaves out."""
+    position = query.position + shift
+    if not _has_residue(protein, position, query.before):
+        return ChangeAnswer(message=_explain(gene.symbol, protein, query))
+    name = query.name_at(position)
+    found = await repository.find_protein_changes(
+        session, transcript.id, position, name, _VARIANTS_PER_CHANGE
+    )
+    if not found:
+        return ChangeAnswer(message=_explain(gene.symbol, protein, query))
+    note: str | None
+    if shift:
+        note = f"In older numbering, {query.typed} means {name}."
+    else:
+        note = note_transcript(transcript) or _note(query, len(found))
+    return ChangeAnswer(
+        [
             Suggestion(
                 kind=SuggestionKind.VARIANT,
                 identifier=variant.public_id,
@@ -67,9 +76,7 @@ async def find_protein_change(
             )
             for variant, effect in found
         ]
-    if suggestions:
-        return ProteinChangeAnswer(names[0], suggestions)
-    return ProteinChangeAnswer(None, [], _explain(gene.symbol, protein, query))
+    )
 
 
 async def _older_starts(session: AsyncSession, transcript: Transcript) -> list[int]:
@@ -81,11 +88,7 @@ async def _older_starts(session: AsyncSession, transcript: Transcript) -> list[i
     return [1, *(end for end in ends if end != 1)]
 
 
-def _note(
-    query: ProteinChangeQuery, name: str, *, is_older_numbering: bool, count: int
-) -> str | None:
-    if is_older_numbering:
-        return f"In older numbering, {query.typed} means {name}."
+def _note(query: ProteinChangeQuery, count: int) -> str | None:
     if query.after == "Ter" and query.typed[-1] in "Xx":
         return "X is an older sign for a stop."
     if query.has_frameshift_details and count > 1:

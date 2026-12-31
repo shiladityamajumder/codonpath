@@ -11,6 +11,7 @@ class IdentifierKind(StrEnum):
     RSID = "rsid"
     PROTEIN = "protein"
     PROTEIN_CHANGE = "protein_change"
+    DNA_CHANGE = "dna_change"
 
 
 class Interpretation(APIModel):

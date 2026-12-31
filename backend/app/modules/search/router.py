@@ -16,7 +16,7 @@ router = APIRouter(prefix="/search", tags=["Search"])
 async def search(
     q: Annotated[
         str,
-        Query(min_length=1, max_length=64, examples=["HBB", "rs334", "HBB E7V", "sickle"]),
+        Query(min_length=1, max_length=120, examples=["HBB", "rs334", "HBB E7V", "sickle"]),
     ],
     session: SessionDep,
     releases: ReleasesDep,

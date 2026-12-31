@@ -123,7 +123,7 @@ export function SearchBox({ examples = [], autoFocus, onCrimson = false, onLeave
               setText(event.target.value);
               void suggest(event.target.value);
             }}
-            maxLength={64}
+            maxLength={120}
             autoComplete="off"
             autoCapitalize="none"
             autoFocus={autoFocus}

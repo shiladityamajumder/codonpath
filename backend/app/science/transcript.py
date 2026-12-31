@@ -103,6 +103,21 @@ class TranscriptModel:
             return Location(next_base - 1, after_exon)
         return Location(next_base, -before_next)
 
+    def find_reading(self, location: Location) -> int | None:
+        """The opposite of `locate_reading`. Empty when no intron begins or ends at this letter."""
+        base, intron = location.base, location.intron
+        index = min(max(bisect_right(self.exon_bases, base) - 1, 0), len(self.exons) - 1)
+        reading = self.exon_starts[index] + base - self.exon_bases[index]
+        if intron == 0:
+            return reading
+        # The intron after this exon, or the one before it.
+        before = index if intron > 0 else index - 1
+        if not 0 <= before < len(self.exons) - 1:
+            return None
+        edge = self.exon_ends[index] if intron > 0 else self.exon_starts[index]
+        length = self.exon_starts[before + 1] - self.exon_ends[before] - 1
+        return reading + intron if reading == edge and abs(intron) <= length else None
+
     def exon_end_after(self, base: int) -> int:
         """Last letter of the exon that contains `base`."""
         return self.exon_bases[bisect_right(self.exon_bases, base)] - 1

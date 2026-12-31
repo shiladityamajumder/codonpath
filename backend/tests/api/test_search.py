@@ -78,8 +78,91 @@ def test_the_same_amino_acid_twice_means_no_change(api: TestClient):
 
 
 @pytest.mark.parametrize(
+    "text",
+    [
+        "HBB c.20A>T",
+        "hbb c.20a>t",
+        "c.20A→T HBB",
+        "NM_000518.5:c.20A>T",
+        "NM_000518.5(HBB):c.20A>T (p.Glu7Val)",
+        "ENST00000335295:c.20A>T",
+    ],
+)
+def test_finds_a_dna_name_however_it_is_written(api: TestClient, text: str):
+    result = search(api, text)
+
+    assert result["interpretations"] == [{"kind": "dna_change", "identifier": "HBB c.20A>T"}]
+    [suggestion] = result["suggestions"]
+    assert (suggestion["kind"], suggestion["identifier"]) == ("variant", "11-5227002-T-A")
+    assert suggestion["context"] == "p.Glu7Val, rs334"
+    assert suggestion["note"] is None
+
+
+def test_a_dna_name_with_an_older_transcript_version_says_so(api: TestClient):
+    [suggestion] = search(api, "NM_000518.4:c.20A>T")["suggestions"]
+
+    assert suggestion["identifier"] == "11-5227002-T-A"
+    assert suggestion["note"] == "We use the current version of this transcript, NM_000518.5."
+
+
+@pytest.mark.parametrize(
+    ("text", "variant", "name"),
+    [
+        ("HBB c.20A>G", "11-5227002-T-C", "c.20A>G"),
+        ("HBB c.20_22delinsTTT", "11-5227000-CCT-AAA", "c.20_22delinsTTT"),
+        ("HBB c.4_6del", "11-5227015-GCAC-G", "c.4_6del"),
+        # Letter 31 is G as well, and names use the last possible place.
+        ("HBB c.30_31insGG", "11-5226991-C-CCC", "c.31_32insGG"),
+    ],
+)
+def test_calculates_a_dna_name_that_clinvar_does_not_have(
+    api: TestClient, text: str, variant: str, name: str
+):
+    [suggestion] = search(api, text)["suggestions"]
+
+    assert suggestion["identifier"] == variant
+    assert "Not in ClinVar" in suggestion["note"]
+    # The page of the variant must exist, and give the same name.
+    effect = api.get(f"variants/{variant}").json()["effects"][0]
+    assert effect["hgvsC"] == name
+    assert suggestion["title"] == f"HBB {name}"
+
+
+@pytest.mark.parametrize(
     ("text", "message"),
     [
+        ("HBB c.20G>T", "Letter 20 in the coding sequence of HBB is A, not G."),
+        (
+            "HBB c.20_22delCCC",
+            "Letters 20 to 22 in the coding sequence of HBB are AGG, not CCC.",
+        ),
+        ("HBB c.445A>C", "The coding sequence of HBB has only 444 letters."),
+        ("HBB c.22_20del", "The positions in c.22_20del are in the wrong order."),
+        ("HBB c.92+7A>C", "ClinVar has no variant HBB c.92+7A>C."),
+        (
+            "HBB c.91+1G>A",
+            "HBB has no place 91+1. Letter 91 is not at that end of an exon, or the intron is"
+            " shorter.",
+        ),
+        (
+            "HBB 20A>T",
+            "DNA names start with “c.”, as in CFTR c.1624G>T. Older papers without it often count"
+            " from another letter, so check the number first.",
+        ),
+        (
+            "NM_999999.1:c.20A>T",
+            "We don't have NM_999999.1. We use one main transcript for each gene, and other"
+            " transcripts can number their letters differently.",
+        ),
+        (
+            "c.20A>T",
+            "Many genes can have c.20A>T. Write the name of the gene first, as in “HBB c.20A>T”.",
+        ),
+        (
+            "ABO c.261del",
+            "We can't look up DNA names in ABO. Its main transcript has no place on the"
+            " chromosomes of GRCh38.",
+        ),
         ("HBB X7V", "Position 7 of HBB is glutamate (Glu), not the stop."),
         ("HBB E150X", "The protein of HBB has only 147 amino acids."),
         ("HBB E7_A9del", "Position 9 of HBB is lysine (Lys), not alanine (Ala)."),
@@ -147,4 +230,4 @@ def test_text_without_letters_is_refused(api: TestClient):
 
 def test_missing_and_oversized_text_are_refused(api: TestClient):
     assert api.get("search").json()["code"] == "invalid_input"
-    assert api.get("search", params={"q": "A" * 65}).status_code == 422
+    assert api.get("search", params={"q": "A" * 121}).status_code == 422
