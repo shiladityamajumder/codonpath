@@ -202,3 +202,19 @@ class ConditionGene(Base):
     variant_count: Mapped[int]
     # Reported as pathogenic or likely pathogenic when inherited.
     pathogenic_count: Mapped[int]
+
+
+class GeneVariantCount(Base):
+    """How many variants the main transcript of a gene has. Genes without any have no row.
+
+    Counting them for all genes takes seconds, so the loader does it once.
+    """
+
+    __tablename__ = "gene_variant_count"
+
+    gene_id: Mapped[int] = mapped_column(
+        ForeignKey("gene.id", ondelete="CASCADE"), primary_key=True
+    )
+    variant_count: Mapped[int]
+    # Reported as pathogenic or likely pathogenic when inherited.
+    pathogenic_count: Mapped[int]

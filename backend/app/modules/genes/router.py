@@ -5,10 +5,11 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Path, Query, Request, Response
 
 from app.core.errors import Problem
+from app.core.paging import PageNumber
 from app.db.session import SessionDep
 from app.modules.genes import service
 from app.modules.genes.repository import VariantFilter
-from app.modules.genes.schemas import GeneDetail, GeneVariantPage, VariantMap
+from app.modules.genes.schemas import GeneDetail, GenePage, GeneVariantPage, VariantMap
 from app.modules.sources.service import ReleasesDep, cache_by_release
 from app.modules.variants.models import ClassificationGroup
 from app.science.consequence import Consequence
@@ -24,6 +25,17 @@ GeneName = Annotated[
     str, Path(max_length=30, description="Symbol, Ensembl ID or HGNC ID", examples=["HBB"])
 ]
 Residue = Annotated[int | None, Query(ge=1, le=100_000)]
+
+
+@router.get("")
+async def list_genes(
+    session: SessionDep,
+    releases: ReleasesDep,
+    chromosome: Annotated[str, Query(pattern="^([1-9]|1[0-9]|2[0-2]|X|Y)$")],
+    page: PageNumber = 1,
+) -> GenePage:
+    """All genes of a chromosome that have an agreed reference transcript."""
+    return await service.list_genes(session, releases, chromosome, page)
 
 
 @router.get("/{symbol}")

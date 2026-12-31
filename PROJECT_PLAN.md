@@ -185,6 +185,7 @@ codonpath/
 │   │   │   ├── variants/
 │   │   │   ├── proteins/
 │   │   │   ├── search/
+│   │   │   ├── explore/         # topics and chromosomes, for people without a search term
 │   │   │   └── sources/         # data versions and credits
 │   │   ├── science/             # codons, translation, amino-acid chemistry
 │   │   └── providers/           # Ensembl live lookup, shared HTTP client
@@ -196,7 +197,7 @@ codonpath/
 │   └── Dockerfile
 ├── frontend/
 │   ├── src/
-│   │   ├── app/                 # routes: /, /variant, /gene, /protein, /learn, /data
+│   │   ├── app/                 # routes: /, /variant, /gene, /protein, /explore, /learn, /data
 │   │   ├── features/            # variant-story, gene-map, structure-viewer, search
 │   │   ├── components/          # shared buttons, cards, badges
 │   │   ├── lib/                 # API client, generated types, helpers
@@ -340,12 +341,15 @@ download → verify checksum → staging tables → clean → check → publish 
 | Endpoint | Returns |
 |---|---|
 | `GET /api/v1/search?q=` | Exact matches and suggestions across genes, variants, proteins and conditions |
+| `GET /api/v1/explore` | Well-known conditions by topic, and the chromosomes with their most reported genes |
+| `GET /api/v1/genes?chromosome=` | All genes of a chromosome, in order, 100 per page |
 | `GET /api/v1/genes/{symbol}` | Summary, transcripts, exons, linked protein |
 | `GET /api/v1/genes/{symbol}/variants` | Filtered, paged variants |
 | `GET /api/v1/genes/{symbol}/variant-map` | Compact points for the variant map |
 | `GET /api/v1/variants/{id}` | One change: its effect, the letters around it, chemistry, protein, structure, ClinVar |
 | `GET /api/v1/rsids/{rsid}` | All changes for that rsID, with those only Ensembl knows |
 | `GET /api/v1/proteins/{accession}` | Function, properties, features, structure |
+| `GET /api/v1/conditions?letter=` | All conditions from A to Z, 100 per page |
 | `GET /api/v1/conditions/{key}` | A disease, and the genes with variants reported for it |
 | `GET /api/v1/sources` | Data versions, dates, credits and what we left out |
 | `GET /health/live`, `/health/ready` | Monitoring |
@@ -382,6 +386,9 @@ download → verify checksum → staging tables → clean → check → publish 
 | `/gene/[symbol]` | Gene summary, exon map, variant map |
 | `/condition/[key]` | A disease or trait, and the genes with variants reported for it |
 | `/protein/[accession]` | Protein and 3D structure |
+| `/explore` | Diseases by topic, a map of the chromosomes, and the way to the full lists |
+| `/explore/conditions/[letter]` | Every condition that starts with a letter |
+| `/explore/chromosomes/[name]` | Every gene on a chromosome |
 | `/learn` | The list of guides |
 | `/learn/…` | One page for each guide |
 | `/data` | Sources, versions, method and limits |
@@ -587,6 +594,14 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 - If the API is down, the guides explain the main steps in words.
 - The home page now lets visitors switch between five conditions, because one example made the site look like it was only about sickle cell disease.
 - Parts of a page that arrive late no longer take part in the page-change animation (`components/late.tsx`). Two late parts could cancel each other.
+
+**Explore, built on 31 December 2026:** `/explore` is for visitors who don't know yet what to search for. The header, the footer and the home page link to it.
+
+- **Topics:** 50 well-known conditions in nine groups. The choice and the short descriptions are ours, in `backend/app/modules/explore/topics.py`. We compared those of the diseases with MedlinePlus Genetics. The gene and the link come from the data, and a condition that ClinVar drops disappears by itself.
+- **Chromosomes:** drawn to scale, and lighter where more genes begin. Each shows the eight genes with the most variants reported as pathogenic, and where they lie.
+- **Full lists:** 22,717 conditions by first letter, and the genes of each chromosome in order. A gene without a place, such as ABO, is not in these lists.
+- The loader now counts the variants of each gene once (`gene_variant_count`). Counting them for all genes takes about 4 seconds.
+- Search now names the genes with the most pathogenic variants first. By all reports, ALS type 1 listed DCTN1 before SOD1.
 
 **Still open:**
 

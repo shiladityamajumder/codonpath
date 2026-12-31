@@ -8,6 +8,7 @@ from app.modules.variants.models import (
     ClinvarRecordCondition,
     Condition,
     ConditionGene,
+    GeneVariantCount,
     Variant,
     VariantConsequence,
 )
@@ -21,6 +22,7 @@ __all__ = [
     "Exon",
     "Gene",
     "GeneAlias",
+    "GeneVariantCount",
     "Protein",
     "ProteinFeature",
     "ProteinLink",

@@ -2,17 +2,24 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path
+from fastapi import APIRouter, Depends, Path, Query
 
 from app.core.errors import NotFoundError, Problem
+from app.core.paging import PAGE_SIZE, PageNumber, count_pages
 from app.db.session import SessionDep
 from app.modules.conditions import repository
-from app.modules.conditions.schemas import ConditionDetail, ConditionGeneInfo
+from app.modules.conditions.schemas import (
+    ConditionDetail,
+    ConditionGeneInfo,
+    ConditionListItem,
+    ConditionPage,
+)
 from app.modules.sources.models import Source
 from app.modules.sources.service import ReleasesDep, cache_by_release
 from app.modules.variants.schemas import ConditionRef
 
 _MOST_GENES = 100
+_GENES_NAMED = 3
 
 router = APIRouter(
     prefix="/conditions",
@@ -20,6 +27,38 @@ router = APIRouter(
     dependencies=[Depends(cache_by_release)],
     responses={404: {"model": Problem}},
 )
+
+
+@router.get("")
+async def list_conditions(
+    session: SessionDep,
+    releases: ReleasesDep,
+    letter: Annotated[
+        str, Query(pattern="^([A-Z]|other)$", description="First letter of the name")
+    ] = "A",
+    page: PageNumber = 1,
+) -> ConditionPage:
+    """All conditions that start with a letter. `other` is for names such as "3-M syndrome"."""
+    first = None if letter == "other" else letter
+    total = await repository.count_conditions(session, first)
+    page_count = count_pages(total, page)
+    found = await repository.list_conditions(session, first, (page - 1) * PAGE_SIZE, PAGE_SIZE)
+    genes = await repository.find_top_genes(session, [condition.id for condition in found])
+    return ConditionPage(
+        conditions=[
+            ConditionListItem(
+                key=ConditionRef.of(condition).key,
+                name=condition.name,
+                gene_count=len(genes.get(condition.id, [])),
+                genes=genes.get(condition.id, [])[:_GENES_NAMED],
+            )
+            for condition in found
+        ],
+        total=total,
+        page=page,
+        page_count=page_count,
+        sources=releases.refs(Source.CLINVAR, Source.HGNC),
+    )
 
 
 # Some names contain a slash, so the key may be more than one part of the address.

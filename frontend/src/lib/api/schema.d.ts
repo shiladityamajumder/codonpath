@@ -64,6 +64,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/explore": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Overview
+     * @description Well-known conditions by topic, and all chromosomes with their most reported genes.
+     */
+    get: operations["get_overview_api_v1_explore_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/genes": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Genes
+     * @description All genes of a chromosome that have an agreed reference transcript.
+     */
+    get: operations["list_genes_api_v1_genes_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/genes/{symbol}": {
     parameters: {
       query?: never;
@@ -188,6 +228,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/conditions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Conditions
+     * @description All conditions that start with a letter. `other` is for names such as "3-M syndrome".
+     */
+    get: operations["list_conditions_api_v1_conditions_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/conditions/{key}": {
     parameters: {
       query?: never;
@@ -267,6 +327,30 @@ export interface components {
      * @enum {string}
      */
     Charge: "negative" | "positive" | "mostly_neutral" | "neutral";
+    /** ChromosomeGene */
+    ChromosomeGene: {
+      /** Symbol */
+      symbol: string;
+      /** Name */
+      name: string;
+      /** Start */
+      start: number;
+      /** Pathogeniccount */
+      pathogenicCount: number;
+    };
+    /** ChromosomeInfo */
+    ChromosomeInfo: {
+      /** Name */
+      name: string;
+      /** Length */
+      length: number;
+      /** Genecount */
+      geneCount: number;
+      /** Genesperpart */
+      genesPerPart: number[];
+      /** Topgenes */
+      topGenes: components["schemas"]["ChromosomeGene"][];
+    };
     /**
      * ClassificationGroup
      * @description Coarse groups for filters and colours. Not a classification of our own.
@@ -340,6 +424,33 @@ export interface components {
       /** Pathogeniccount */
       pathogenicCount: number;
     };
+    /** ConditionListItem */
+    ConditionListItem: {
+      /** Key */
+      key: string;
+      /** Name */
+      name: string;
+      /** Genecount */
+      geneCount: number;
+      /** Genes */
+      genes: string[];
+    };
+    /**
+     * ConditionPage
+     * @description Conditions in alphabetical order.
+     */
+    ConditionPage: {
+      /** Conditions */
+      conditions: components["schemas"]["ConditionListItem"][];
+      /** Total */
+      total: number;
+      /** Page */
+      page: number;
+      /** Pagecount */
+      pageCount: number;
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
     /** ConditionRef */
     ConditionRef: {
       /** Key */
@@ -386,6 +497,19 @@ export interface components {
       /** End */
       end: number;
     };
+    /** ExploreOverview */
+    ExploreOverview: {
+      /** Topics */
+      topics: components["schemas"]["Topic"][];
+      /** Conditioncount */
+      conditionCount: number;
+      /** Chromosomes */
+      chromosomes: components["schemas"]["ChromosomeInfo"][];
+      /** Partlength */
+      partLength: number;
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
     /** FeatureInfo */
     FeatureInfo: {
       /** Kind */
@@ -422,6 +546,37 @@ export interface components {
       aliases: components["schemas"]["AliasInfo"][];
       /** Transcripts */
       transcripts: components["schemas"]["TranscriptInfo"][];
+      /** Sources */
+      sources: components["schemas"]["SourceRef"][];
+    };
+    /** GeneListItem */
+    GeneListItem: {
+      /** Symbol */
+      symbol: string;
+      /** Name */
+      name: string;
+      /** Start */
+      start: number;
+      /** End */
+      end: number;
+      /** Variantcount */
+      variantCount: number;
+      /** Pathogeniccount */
+      pathogenicCount: number;
+    };
+    /**
+     * GenePage
+     * @description The genes of one chromosome, in the order in which they lie on it.
+     */
+    GenePage: {
+      /** Genes */
+      genes: components["schemas"]["GeneListItem"][];
+      /** Total */
+      total: number;
+      /** Page */
+      page: number;
+      /** Pagecount */
+      pageCount: number;
       /** Sources */
       sources: components["schemas"]["SourceRef"][];
     };
@@ -798,6 +953,24 @@ export interface components {
      * @enum {string}
      */
     SuggestionKind: "gene" | "variant" | "rsid" | "protein" | "condition";
+    /** Topic */
+    Topic: {
+      /** Title */
+      title: string;
+      /** Conditions */
+      conditions: components["schemas"]["TopicCondition"][];
+    };
+    /** TopicCondition */
+    TopicCondition: {
+      /** Key */
+      key: string;
+      /** Name */
+      name: string;
+      /** Summary */
+      summary: string;
+      /** Gene */
+      gene: string | null;
+    };
     /**
      * TranscriptInfo
      * @description A reference transcript (MANE). It has no position in a few genes, such as ABO.
@@ -1020,6 +1193,94 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["SearchResult"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_overview_api_v1_explore_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExploreOverview"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  list_genes_api_v1_genes_get: {
+    parameters: {
+      query: {
+        chromosome: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GenePage"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
         };
       };
       /** @description Unprocessable Content */
@@ -1338,6 +1599,57 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ProteinDetail"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  list_conditions_api_v1_conditions_get: {
+    parameters: {
+      query?: {
+        /** @description First letter of the name */
+        letter?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConditionPage"];
         };
       };
       /** @description Not Found */

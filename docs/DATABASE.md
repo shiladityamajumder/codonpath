@@ -21,6 +21,7 @@ erDiagram
     condition ||--o{ clinvar_record_condition : "named in"
     condition ||--o{ condition_gene : "reported in"
     gene ||--o{ condition_gene : "has reports for"
+    gene ||--o| gene_variant_count : "has in total"
 ```
 
 `transcript`, `protein`, `structure` and `clinvar_record` also link to `data_release`. Smaller tables,
@@ -69,6 +70,7 @@ Tested on 30 December 2026 with 4,629,624 real ClinVar variants, on a developmen
 | A misspelled gene name | 2 ms |
 | A disease by part of its name | 2 ms, or 14 ms when misspelled |
 | All genes behind the most common condition | 830 ms when counted, so `condition_gene` keeps the counts |
+| The most reported genes of every chromosome | 4 s when counted, so `gene_variant_count` keeps the counts. The whole Explore page takes about 50 ms |
 | First page of variants in TTN, the gene with the most (41,426) | under 1 ms |
 | Variant map for BRCA1 | 20 to 30 ms |
 | Variant map for TTN, the slowest case | 80 to 150 ms |
@@ -85,7 +87,7 @@ makes PostgreSQL read all 34,981 coding variants of TTN to show the first 50.
 3. Check it: row counts, the reference variants, and our own calculation against ClinVar's.
 4. Publish everything in one transaction, or nothing.
 
-ClinVar is too large for one transaction. Four processes build new copies of its six tables in a
+ClinVar is too large for one transaction. Four processes build new copies of its seven tables in a
 schema called `incoming`. When the checks pass, the copies replace the old tables in a moment. If a
 load stops halfway, the live data is untouched, and the next load clears what was left.
 

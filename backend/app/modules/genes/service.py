@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.cache import Cache
 from app.core.errors import InvalidInputError, NotFoundError
+from app.core.paging import PAGE_SIZE, count_pages
 from app.modules.conditions.repository import find_condition
 from app.modules.genes import repository
 from app.modules.genes.models import Gene, Transcript
@@ -17,6 +18,8 @@ from app.modules.genes.schemas import (
     AliasInfo,
     ExonInfo,
     GeneDetail,
+    GeneListItem,
+    GenePage,
     GeneProtein,
     GeneVariant,
     GeneVariantPage,
@@ -36,6 +39,21 @@ _CLASSIFICATIONS = list(ClassificationGroup)
 _NONE = -1
 _ONE_DAY = 24 * 3600
 _CURSOR = re.compile(r"(\d+|-):(\d+)")
+
+
+async def list_genes(
+    session: AsyncSession, releases: Releases, chromosome: str, page: int
+) -> GenePage:
+    total = await repository.count_genes_on(session, chromosome)
+    page_count = count_pages(total, page)
+    found = await repository.list_genes_on(session, chromosome, (page - 1) * PAGE_SIZE, PAGE_SIZE)
+    return GenePage(
+        genes=[GeneListItem.model_validate(gene) for gene in found],
+        total=total,
+        page=page,
+        page_count=page_count,
+        sources=releases.refs(Source.HGNC, Source.MANE, Source.CLINVAR),
+    )
 
 
 async def get_gene(session: AsyncSession, releases: Releases, name: str) -> GeneDetail:

@@ -33,6 +33,12 @@ export default function HomePage() {
           <div className="relative z-10 animate-rise [animation-delay:0.16s]">
             <SearchBox examples={["BRCA1", "cystic fibrosis", "CFTR G542X", "rs334"]} />
           </div>
+          <p className="mt-8 animate-rise [animation-delay:0.24s]">
+            Not sure what to look for?{" "}
+            <Link href="/explore" className="text-link">
+              Explore by topic or chromosome
+            </Link>
+          </p>
         </div>
         <GenePlayground />
       </div>

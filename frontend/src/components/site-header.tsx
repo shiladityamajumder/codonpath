@@ -17,7 +17,7 @@ export function SiteHeader() {
           <LogoMark className="w-6 max-[24rem]:hidden" />
           {SITE_NAME}
         </Link>
-        <div className="flex items-center gap-4 sm:gap-7">
+        <div className="flex items-center gap-4 max-[22rem]:gap-2 sm:gap-7">
           <nav aria-label="Main">
             <Suspense fallback={<NavLinks />}>
               <MainNav />

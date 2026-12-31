@@ -3,6 +3,7 @@
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from sqlalchemy import Select, and_, exists, func, select, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -13,6 +14,7 @@ from app.modules.variants.models import (
     ClinvarKind,
     ClinvarRecord,
     ClinvarRecordCondition,
+    GeneVariantCount,
     Variant,
     VariantConsequence,
 )
@@ -41,6 +43,58 @@ async def find_gene(session: AsyncSession, name: str) -> Gene | None:
     found = previous.all()
     # Some old symbols belonged to several genes. Then we can't tell which one is meant.
     return found[0] if len(found) == 1 else None
+
+
+@dataclass(frozen=True, slots=True)
+class PlacedGene:
+    """A gene with the place of its main transcript, and how many variants that has."""
+
+    symbol: str
+    name: str
+    chromosome: str
+    start: int
+    end: int
+    variant_count: int
+    pathogenic_count: int
+
+
+def select_placed_genes() -> Select[*tuple[Any, ...]]:
+    """Without the few genes that have no place on the main chromosomes, such as ABO."""
+    return (
+        select(
+            Gene.symbol,
+            Gene.name,
+            Transcript.chromosome,
+            Transcript.start_position,
+            Transcript.end_position,
+            func.coalesce(GeneVariantCount.variant_count, 0),
+            func.coalesce(GeneVariantCount.pathogenic_count, 0),
+        )
+        .join(Transcript, Transcript.gene_id == Gene.id)
+        .outerjoin(GeneVariantCount, GeneVariantCount.gene_id == Gene.id)
+        .where(Transcript.mane_status == ManeStatus.SELECT, Transcript.chromosome.is_not(None))
+    )
+
+
+async def count_genes_on(session: AsyncSession, chromosome: str) -> int:
+    query = select(func.count(Transcript.id)).where(
+        Transcript.mane_status == ManeStatus.SELECT, Transcript.chromosome == chromosome
+    )
+    return await session.scalar(query) or 0
+
+
+async def list_genes_on(
+    session: AsyncSession, chromosome: str, offset: int, limit: int
+) -> list[PlacedGene]:
+    """In the order in which they lie on the chromosome."""
+    rows = await session.execute(
+        select_placed_genes()
+        .where(Transcript.chromosome == chromosome)
+        .order_by(Transcript.start_position, Gene.id)
+        .offset(offset)
+        .limit(limit)
+    )
+    return [PlacedGene(*row) for row in rows]
 
 
 async def find_aliases(session: AsyncSession, gene_id: int) -> Sequence[GeneAlias]:

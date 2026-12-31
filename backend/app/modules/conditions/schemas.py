@@ -13,6 +13,25 @@ class ConditionGeneInfo(APIModel):
     pathogenic_count: int
 
 
+class ConditionListItem(APIModel):
+    # Use it in /conditions/{key}.
+    key: str
+    name: str
+    gene_count: int
+    # At most 3, those with the most pathogenic variants first.
+    genes: list[str]
+
+
+class ConditionPage(APIModel):
+    """Conditions in alphabetical order."""
+
+    conditions: list[ConditionListItem]
+    total: int
+    page: int
+    page_count: int
+    sources: list[SourceRef]
+
+
 class ConditionDetail(APIModel):
     """A disease or trait, and the genes in which ClinVar has variants reported for it.
 

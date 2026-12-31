@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, InvalidInputError
+from app.modules.conditions.repository import find_top_genes
 from app.modules.genes.models import Gene
 from app.modules.genes.repository import find_gene
 from app.modules.proteins.models import Protein
@@ -251,7 +252,7 @@ def _is_close(gene: Gene, text: str) -> bool:
 async def _suggest_conditions(
     session: AsyncSession, conditions: Sequence[Condition]
 ) -> list[Suggestion]:
-    genes = await repository.find_top_genes(session, [condition.id for condition in conditions])
+    genes = await find_top_genes(session, [condition.id for condition in conditions])
     return [
         Suggestion(
             kind=SuggestionKind.CONDITION,

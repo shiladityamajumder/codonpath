@@ -19,6 +19,7 @@ _TABLES = (
     "condition",
     "clinvar_record_condition",
     "condition_gene",
+    "gene_variant_count",
 )
 # Each process needs about 300 MB, and PostgreSQL does as much work as they do.
 _PARALLEL_PIECES = 4
@@ -50,6 +51,7 @@ def _load_pieces(release: Release, pieces: Pieces) -> Report:
     report.skipped["repeated row"] += total.counts["repeated row"]
     _check_counts(report, pieces, total)
     report.checks["genes_with_conditions"] = _count_genes_per_condition(release.connection)
+    report.checks["genes_with_variants"] = _count_variants_per_gene(release.connection)
 
     swap.add_indexes_and_links(release.connection, url, _TABLES)
     wrong = reference_variants.check(release.connection, schema="incoming")
@@ -75,6 +77,17 @@ def _count_genes_per_condition(connection: Connection) -> int:
         " JOIN incoming.clinvar_record USING (variant_id, kind)"
         " JOIN incoming.variant_consequence USING (variant_id)"
         " JOIN transcript ON transcript.id = transcript_id GROUP BY condition_id, gene_id"
+    ).rowcount
+
+
+def _count_variants_per_gene(connection: Connection) -> int:
+    return connection.execute(
+        "INSERT INTO incoming.gene_variant_count (gene_id, variant_count, pathogenic_count)"
+        " SELECT gene_id, count(*), count(*) FILTER (WHERE classification_group = 'pathogenic')"
+        " FROM transcript JOIN incoming.variant_consequence AS effect"
+        " ON effect.transcript_id = transcript.id LEFT JOIN incoming.clinvar_record AS record"
+        " ON record.variant_id = effect.variant_id AND record.kind = 'germline'"
+        " WHERE mane_status = 'select' GROUP BY gene_id"
     ).rowcount
 
 

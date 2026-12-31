@@ -63,6 +63,27 @@ class GeneDetail(APIModel):
     sources: list[SourceRef]
 
 
+class GeneListItem(APIModel):
+    symbol: str
+    name: str
+    start: int
+    end: int
+    # Of the main reference transcript.
+    variant_count: int
+    # Reported as pathogenic or likely pathogenic when inherited.
+    pathogenic_count: int
+
+
+class GenePage(APIModel):
+    """The genes of one chromosome, in the order in which they lie on it."""
+
+    genes: list[GeneListItem]
+    total: int
+    page: int
+    page_count: int
+    sources: list[SourceRef]
+
+
 class GeneVariant(APIModel):
     id: str
     kind: VariantKind

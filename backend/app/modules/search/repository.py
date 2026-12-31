@@ -1,7 +1,6 @@
 """SQL for the search box. Every query must stay fast enough to run while someone types."""
 
-from collections import defaultdict
-from collections.abc import Collection, Iterable, Sequence
+from collections.abc import Collection, Sequence
 
 from sqlalchemy import ColumnElement, and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -122,22 +121,6 @@ async def find_similar_conditions(
         .limit(limit)
     )
     return rows.all()
-
-
-async def find_top_genes(
-    session: AsyncSession, condition_ids: Iterable[int]
-) -> dict[int, list[str]]:
-    """Gene symbols per condition, the most reported first."""
-    rows = await session.execute(
-        select(ConditionGene.condition_id, Gene.symbol)
-        .join(Gene, Gene.id == ConditionGene.gene_id)
-        .where(ConditionGene.condition_id.in_(list(condition_ids)))
-        .order_by(ConditionGene.variant_count.desc(), Gene.symbol)
-    )
-    symbols = defaultdict(list)
-    for condition_id, symbol in rows:
-        symbols[condition_id].append(symbol)
-    return symbols
 
 
 async def find_proteins_by_name(session: AsyncSession, text: str, limit: int) -> Sequence[Protein]:

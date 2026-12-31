@@ -178,6 +178,23 @@ def test_counts_the_genes_of_each_condition(loaders: Loaders) -> None:
     assert 1 <= pathogenic <= variants
 
 
+def test_counts_the_variants_of_each_gene(loaders: Loaders) -> None:
+    for load in (loaders.hgnc, loaders.mane, loaders.clinvar):
+        load()
+
+    counts = rows(
+        loaders.connection,
+        "SELECT symbol, variant_count, pathogenic_count FROM gene_variant_count"
+        " JOIN gene ON gene.id = gene_id",
+    )
+    [pathogenic] = rows(
+        loaders.connection,
+        "SELECT count(*) FROM clinvar_record"
+        " WHERE kind = 'germline' AND classification_group = 'pathogenic'",
+    )
+    assert counts == [("HBB", 10, *pathogenic)]
+
+
 def test_a_failed_check_keeps_the_old_data(
     loaders: Loaders, monkeypatch: pytest.MonkeyPatch
 ) -> None:

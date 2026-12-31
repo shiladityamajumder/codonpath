@@ -17,6 +17,7 @@ from app.core.rate_limit import RateLimitMiddleware
 from app.db.redis import create_redis
 from app.db.session import create_engine, create_session_factory
 from app.modules.conditions.router import router as conditions_router
+from app.modules.explore.router import router as explore_router
 from app.modules.genes.router import router as genes_router
 from app.modules.health.router import router as health_router
 from app.modules.proteins.router import router as proteins_router
@@ -78,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     for router in (
         search_router,
+        explore_router,
         genes_router,
         variants_router,
         proteins_router,

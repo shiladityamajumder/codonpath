@@ -15,7 +15,12 @@ export function SiteFooter() {
           For learning and research only. This is not medical advice. If you have questions about a
           test result, talk to a doctor or a genetic counsellor.
         </p>
-        <ul className="flex gap-7 lg:col-span-3 lg:justify-end">
+        <ul className="flex flex-wrap gap-x-7 gap-y-2 lg:col-span-3 lg:justify-end">
+          <li>
+            <Link href="/explore" className="text-link">
+              Explore
+            </Link>
+          </li>
           <li>
             <Link href="/learn" className="text-link">
               Learn
