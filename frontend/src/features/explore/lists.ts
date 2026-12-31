@@ -9,6 +9,10 @@ export const LETTERS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "other"];
 export const letterHref = (letter: string) => `/explore/conditions/${letter.toLowerCase()}`;
 export const chromosomeHref = (name: string) => `/explore/chromosomes/${name.toLowerCase()}`;
 
+/** Page 1 has the plain address, so that no page has two. */
+export const pageHref = (href: string, page: number) =>
+  page === 1 ? href : `${href}?page=${page}`;
+
 /** Finds "A" for the address part "a". */
 export const readName = (names: string[], text: string) =>
   names.find((name) => name.toLowerCase() === text.toLowerCase());

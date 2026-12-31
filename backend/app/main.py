@@ -22,6 +22,7 @@ from app.modules.genes.router import router as genes_router
 from app.modules.health.router import router as health_router
 from app.modules.proteins.router import router as proteins_router
 from app.modules.search.router import router as search_router
+from app.modules.sitemap.router import router as sitemap_router
 from app.modules.sources.router import router as sources_router
 from app.modules.sources.service import ReleaseMemory
 from app.modules.variants.router import router as variants_router
@@ -85,6 +86,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         proteins_router,
         conditions_router,
         sources_router,
+        sitemap_router,
     ):
         api_v1.include_router(router)
 

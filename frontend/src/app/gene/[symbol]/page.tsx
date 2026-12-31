@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!result.ok) return { title: "Gene" };
   const { symbol, name } = result.data;
   return {
+    // An older name leads to the same page.
+    alternates: { canonical: `/gene/${encodeURIComponent(symbol)}` },
     title: `${symbol}, ${name}`,
     description: `The human gene ${symbol} (${name}): its exons, its protein and its known variants.`,
   };

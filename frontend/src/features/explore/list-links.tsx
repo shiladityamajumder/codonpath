@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { pageNumbers } from "./lists";
+import { pageHref, pageNumbers } from "./lists";
 
 const BOX =
   "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-3 transition-colors";
@@ -43,7 +43,7 @@ export function PageLinks({ href, page, count }: { href: string; page: number; c
               <span className="px-1 text-ink-soft">…</span>
             ) : (
               <Link
-                href={item === 1 ? href : `${href}?page=${item}`}
+                href={pageHref(href, item)}
                 prefetch={false}
                 aria-label={`Page ${item}`}
                 aria-current={item === page ? "page" : undefined}

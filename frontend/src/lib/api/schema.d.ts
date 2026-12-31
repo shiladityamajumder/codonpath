@@ -288,6 +288,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/sitemap/{kind}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Pages
+     * @description The pages that are worth finding in a search engine.
+     */
+    get: operations["list_pages_api_v1_sitemap__kind__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -669,6 +689,16 @@ export interface components {
      * @enum {string}
      */
     Origin: "clinvar" | "calculated" | "ensembl";
+    /**
+     * PageKind
+     * @enum {string}
+     */
+    PageKind: "genes" | "conditions" | "variants";
+    /** PageList */
+    PageList: {
+      /** Keys */
+      keys: string[];
+    };
     /**
      * Place
      * @description Where in the gene the change begins. The number is that of the exon, or of the intron.
@@ -1746,6 +1776,46 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["SourceList"];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  list_pages_api_v1_sitemap__kind__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        kind: components["schemas"]["PageKind"];
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PageList"];
         };
       };
       /** @description Unprocessable Content */

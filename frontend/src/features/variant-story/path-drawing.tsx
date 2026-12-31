@@ -1,6 +1,7 @@
 import type { CodonInfo } from "@/lib/api/client";
 import { AMINO_ACIDS } from "@/lib/science/genetic-code";
 import type { Column } from "./align";
+import { differingLetter, linePaths } from "./path-line";
 
 /** What the drawing shows. Each step adds one thing to the step before. */
 export type Detail = "letters" | "codons" | "amino acids";
@@ -23,11 +24,7 @@ const BOTTOM = 76;
  * They run together, and split where the codons differ.
  */
 export function PathDrawing({ columns, firstCodon, detail, isSwap }: Props) {
-  const splitAt = columns.findIndex(({ changed }) => changed);
-  const splitEnd = columns.findLastIndex(({ changed }) => changed) + 1;
-  const lastAfter = columns.findLastIndex(({ after }) => after !== null);
-  const stops = columns[lastAfter]?.after?.aminoAcid === "*";
-  const line = (y: number, end?: number) => path(columns.length, splitAt, splitEnd, y, end);
+  const { usual, variant } = linePaths(columns, { top: TOP, middle: MIDDLE, bottom: BOTTOM });
 
   return (
     <div className="relative h-72 sm:h-80" aria-hidden>
@@ -36,16 +33,8 @@ export function PathDrawing({ columns, firstCodon, detail, isSwap }: Props) {
         preserveAspectRatio="none"
         className="absolute inset-0 size-full animate-draw fill-none"
       >
-        <path
-          d={line(TOP)}
-          vectorEffect="non-scaling-stroke"
-          className="stroke-[#8b8b87] stroke-3"
-        />
-        <path
-          d={line(BOTTOM, stops ? lastAfter + 0.5 : undefined)}
-          vectorEffect="non-scaling-stroke"
-          className="stroke-crimson stroke-3"
-        />
+        <path d={usual} vectorEffect="non-scaling-stroke" className="stroke-[#8b8b87] stroke-3" />
+        <path d={variant} vectorEffect="non-scaling-stroke" className="stroke-crimson stroke-3" />
       </svg>
 
       {columns.map(({ before, after, changed }, index) => {
@@ -146,19 +135,3 @@ function Node({ left, top, codon, detail, number, mark, isVariant = false }: Nod
     </div>
   );
 }
-
-function differingLetter(before: CodonInfo, after: CodonInfo): number {
-  return [...before.letters].findIndex((letter, place) => letter !== after.letters[place]);
-}
-
-/** The line runs along the middle, moves to height `y` between the two codons, and comes back. */
-function path(length: number, splitAt: number, splitEnd: number, y: number, end = length): string {
-  // The two lines run side by side, not on top of each other.
-  const middle = y < MIDDLE ? MIDDLE - 0.45 : MIDDLE + 0.45;
-  if (splitAt < 0) return `M0 ${middle}H${length}`;
-  const away = `M0 ${middle}H${Math.max(0, splitAt - 0.5)}${curve(splitAt, middle, y)}`;
-  if (splitEnd >= length || end < length) return `${away}H${end}`;
-  return `${away}H${splitEnd - 0.5}${curve(splitEnd, y, middle)}H${length}`;
-}
-
-const curve = (x: number, from: number, to: number) => `C${x} ${from} ${x} ${to} ${x + 0.5} ${to}`;

@@ -186,6 +186,7 @@ codonpath/
 │   │   │   ├── proteins/
 │   │   │   ├── search/
 │   │   │   ├── explore/         # topics and chromosomes, for people without a search term
+│   │   │   ├── sitemap/         # which pages search engines should read
 │   │   │   └── sources/         # data versions and credits
 │   │   ├── science/             # codons, translation, amino-acid chemistry
 │   │   └── providers/           # Ensembl live lookup, shared HTTP client
@@ -351,6 +352,7 @@ download → verify checksum → staging tables → clean → check → publish 
 | `GET /api/v1/proteins/{accession}` | Function, properties, features, structure |
 | `GET /api/v1/conditions?letter=` | All conditions from A to Z, 100 per page |
 | `GET /api/v1/conditions/{key}` | A disease, and the genes with variants reported for it |
+| `GET /api/v1/sitemap/{kind}` | The genes, conditions or variants worth listing in the sitemap |
 | `GET /api/v1/sources` | Data versions, dates, credits and what we left out |
 | `GET /health/live`, `/health/ready` | Monitoring |
 
@@ -603,10 +605,18 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 - The loader now counts the variants of each gene once (`gene_variant_count`). Counting them for all genes takes about 4 seconds.
 - Search now names the genes with the most pathogenic variants first. By all reports, ALS type 1 listed DCTN1 before SOD1.
 
+**Share images and sitemap, built on 31 December 2026:**
+
+- Every page has a picture for chats and social networks. Variants show their real codons in our two-line drawing, genes their exons to scale. The code is in `frontend/src/features/share`.
+- A share image never shows ClinVar's answer. Chats keep an image for a long time, and the answer can change.
+- `/robots.txt` names four sitemaps with 46,558 addresses: 62 fixed pages, 18,808 genes with variants, 4,369 conditions with at least 10 pathogenic variants, and the 23,319 variants that experts have reviewed (three or four stars).
+- Every page names its main address, so `/gene/hbb` and `/gene/HBB?condition=…` count as one page.
+- The public address comes from `NEXT_PUBLIC_SITE_URL`. **It must be set before the build that goes live**, or shared links point to localhost.
+
 **Still open:**
 
 - D0: show the site to five students or teachers. The site itself now replaces the prototype.
-- D7: share images, and a check of the guides by a genetics reader.
+- D7: a check of the guides by a genetics reader.
 - D8: the final check on real phones and with a screen reader.
 
 **Done when:** every page works on phone and desktop and meets section 21.
@@ -619,6 +629,7 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 **Done when:** no serious issue is open and all five can explain what their variant changes.
 
 ### Phase 7: Go live
+- Set `NEXT_PUBLIC_SITE_URL` for the build, then submit the sitemaps in Google Search Console and Bing.
 - Domain, hosting, HTTPS, monitoring and backups, then test a restore and a rollback.
 
 **Done when:** the public site passes the browser tests and alerts reach us.

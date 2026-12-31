@@ -6,7 +6,13 @@ import { LoadFailed, PageMessage } from "@/components/page-message";
 import { PageLoading } from "@/components/page-loading";
 import { SourceSection } from "@/components/source-list";
 import { PageLinks, PartLinks } from "@/features/explore/list-links";
-import { chromosomeHref, CHROMOSOMES, readName, readPage } from "@/features/explore/lists";
+import {
+  chromosomeHref,
+  CHROMOSOMES,
+  pageHref,
+  readName,
+  readPage,
+} from "@/features/explore/lists";
 import { listGenes } from "@/lib/api/server";
 import { formatCount, plural } from "@/lib/format";
 
@@ -17,6 +23,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!name) return { title: "Chromosome" };
   const page = readPage((await searchParams).page);
   return {
+    alternates: { canonical: pageHref(chromosomeHref(name), page) },
     title: `Genes on chromosome ${name}${page > 1 ? `, page ${page}` : ""}`,
     description: `The genes on human chromosome ${name}, in the order in which they lie on it.`,
   };

@@ -4,16 +4,20 @@ import { ViewTransition } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "@/styles/globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME}: ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description:
     "Search a human genetic variant and follow it from DNA to protein, using real, sourced data.",
+  openGraph: { siteName: SITE_NAME, type: "website" },
+  // The page itself, without what follows a "?". Lists with several pages set their own.
+  alternates: { canonical: "./" },
 };
 
 export const viewport: Viewport = { themeColor: "#f8f8f6" };

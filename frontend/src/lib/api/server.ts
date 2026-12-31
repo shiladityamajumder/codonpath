@@ -12,6 +12,7 @@ import {
   type RsidResult,
   type VariantDetail,
 } from "./client";
+import type { ListedKind } from "@/lib/sitemaps";
 import type { components } from "./schema";
 
 export type ConditionDetail = components["schemas"]["ConditionDetail"];
@@ -19,6 +20,7 @@ export type ConditionPage = components["schemas"]["ConditionPage"];
 export type ExploreOverview = components["schemas"]["ExploreOverview"];
 export type ChromosomeInfo = components["schemas"]["ChromosomeInfo"];
 export type GenePage = components["schemas"]["GenePage"];
+export type PageList = components["schemas"]["PageList"];
 export type SourcesOverview = components["schemas"]["SourceList"];
 
 /** Errors are returned, not thrown: a thrown error loses its details when it leaves the cache. */
@@ -104,6 +106,14 @@ export async function listConditions(letter: string, page: number): Promise<Resu
 export async function listGenes(chromosome: string, page: number): Promise<Result<GenePage>> {
   "use cache";
   const result = await load(get<GenePage>("/genes", { chromosome, page }));
+  cacheLife(lifetime(result));
+  return result;
+}
+
+/** The pages for the sitemap. */
+export async function getListedPages(kind: ListedKind): Promise<Result<PageList>> {
+  "use cache";
+  const result = await load(get<PageList>(`/sitemap/${kind}`));
   cacheLife(lifetime(result));
   return result;
 }

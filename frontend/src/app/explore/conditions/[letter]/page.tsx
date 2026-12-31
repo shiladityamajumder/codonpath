@@ -6,7 +6,7 @@ import { LoadFailed, PageMessage } from "@/components/page-message";
 import { PageLoading } from "@/components/page-loading";
 import { SourceSection } from "@/components/source-list";
 import { PageLinks, PartLinks } from "@/features/explore/list-links";
-import { LETTERS, letterHref, readName, readPage } from "@/features/explore/lists";
+import { LETTERS, letterHref, pageHref, readName, readPage } from "@/features/explore/lists";
 import { listConditions } from "@/lib/api/server";
 import { formatCount } from "@/lib/format";
 
@@ -24,6 +24,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!letter) return { title: "Conditions" };
   const page = readPage((await searchParams).page);
   return {
+    alternates: { canonical: pageHref(letterHref(letter), page) },
     title: page > 1 ? `${titleOf(letter)}, page ${page}` : titleOf(letter),
     description: "Diseases and traits named in ClinVar, with the genes they are reported in.",
   };
