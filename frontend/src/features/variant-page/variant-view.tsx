@@ -13,6 +13,8 @@ import { CONSEQUENCES, explain } from "@/features/variant-story/wording";
 import type { VariantDetail, VariantEffect } from "@/lib/api/client";
 import { formatCount } from "@/lib/format";
 import { ProteinPlace } from "./protein-place";
+import { findSwap } from "./swap";
+import { VariantStrand } from "./variant-strand";
 
 const KINDS: Record<VariantDetail["kind"], string> = {
   single_nucleotide: "One letter swapped",
@@ -27,9 +29,11 @@ const KINDS: Record<VariantDetail["kind"], string> = {
 
 export function VariantView({ variant }: { variant: VariantDetail }) {
   const [effect, ...others] = variant.effects;
+  const swap = effect && findSwap(effect);
   return (
     <>
       <Opening variant={variant} effect={effect} />
+      {swap && <VariantStrand gene={effect.geneSymbol} {...swap} />}
       {effect && (effect.reading || effect.place) && (
         <div className="bg-night text-on-night">
           <Reveal className="shell section-space">

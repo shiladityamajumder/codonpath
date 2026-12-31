@@ -76,7 +76,10 @@ export default function HomePage() {
         <figcaption className="shell mt-8 text-ink-soft">
           The start of the same gene, with its partner strand. If the crimson{" "}
           <span className="font-mono text-crimson">A</span> becomes a{" "}
-          <span className="font-mono text-crimson">T</span>, red blood cells can bend into sickles.
+          <span className="font-mono text-crimson">T</span>, red blood cells can bend into sickles.{" "}
+          <Link href="/dna" className="text-ink text-link">
+            See how DNA is copied and read
+          </Link>
         </figcaption>
       </figure>
 

@@ -1,17 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type RefObject,
-} from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 import { ArrowRight } from "@/components/icons";
-import { canAnimate } from "@/components/reveal";
+import { usePlayer } from "@/lib/motion";
 import { AMINO_ACIDS, LETTERS, splitCodons, translate } from "@/lib/science/genetic-code";
 import { describeEdit, type Edit } from "./effect";
 import { HBB_CODING_SEQUENCE, hbbVariantId } from "./hbb";
@@ -31,7 +24,15 @@ const EXAMPLE_TIME = 2_800;
 export function GenePlayground() {
   const [edit, setEdit] = useState(SICKLE_CELL);
   const figure = useRef<HTMLElement>(null);
-  const examples = useExamples(figure, setEdit);
+  const next = useRef(0);
+  const examples = usePlayer(figure, {
+    time: EXAMPLE_TIME,
+    advance() {
+      setEdit(EXAMPLES[next.current]);
+      next.current = (next.current + 1) % EXAMPLES.length;
+      return next.current !== 0;
+    },
+  });
   const result = describeEdit(CODONS, edit);
 
   function change(next: Edit) {
@@ -87,45 +88,6 @@ export function GenePlayground() {
       </div>
     </figure>
   );
-}
-
-/** Plays the examples once when the gene comes into view, unless the visitor was faster. */
-function useExamples(figure: RefObject<HTMLElement | null>, show: (edit: Edit) => void) {
-  const isTouched = useRef(false);
-  const [next, setNext] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!figure.current || !canAnimate()) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (!isTouched.current) play();
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(figure.current);
-    return () => observer.disconnect();
-  }, [figure]);
-
-  useEffect(() => {
-    if (next === null) return;
-    const timer = setTimeout(() => {
-      show(EXAMPLES[next]);
-      setNext(next + 1 < EXAMPLES.length ? next + 1 : null);
-    }, EXAMPLE_TIME);
-    return () => clearTimeout(timer);
-  }, [next, show]);
-
-  function play() {
-    isTouched.current = true;
-    setNext(0);
-  }
-  function stop() {
-    isTouched.current = true;
-    setNext(null);
-  }
-  return { isPlaying: next !== null, play, stop };
 }
 
 type FieldProps = { edit: Edit; after: string; onChange: (edit: Edit) => void };

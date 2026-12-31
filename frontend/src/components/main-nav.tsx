@@ -6,8 +6,9 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/explore", label: "Explore" },
   { href: "/learn", label: "Learn" },
-  { href: "/data", label: "Data" },
-  // The footer has this link too, so small screens leave it out here.
+  { href: "/dna", label: "DNA" },
+  // The footer has these links too, so small screens leave them out here.
+  { href: "/data", label: "Data", isExtra: true },
   { href: "/about", label: "About", isExtra: true },
 ];
 

@@ -1,6 +1,6 @@
 # Codonpath: Product and Engineering Plan (v2)
 
-**Status:** phase 4 built, waiting for review · **Updated:** 30 December 2026 · **Replaces:** plan v1
+**Status:** phases 1 to 5 built, now growing the content (Part K) · **Updated:** 31 December 2026 · **Replaces:** plan v1
 
 > **See what one DNA letter can change.** Search a human genetic variant and follow it from DNA to protein to 3D structure, using real, sourced data.
 
@@ -15,9 +15,10 @@ We build in phases, in order. A phase starts only when the one before it meets i
 | 2. Database | Schema created by migrations | Done |
 | 3. Data loading | Real, checked data in PostgreSQL | Done |
 | 4. Backend API | All v1 endpoints working and documented | Done |
-| 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | D1 to D6 built, in review |
+| 5. Frontend | Complete, responsive, animated site, in steps D0 to D8 | Built, except D0 and the last checks |
+| G. Grow the content | More than variants: DNA itself, games, tools, more evidence, other species (Part K) | G1 built, the others planned |
 | 6. Full testing | Tested end to end, fast and accessible | Not started |
-| 7. Go live | Public site on our own domain | Not started |
+| 7. Go live | Public site on our own domain | On hold: the owner wants more content first |
 | 8. Promote and grow | Real users and feedback | Not started |
 
 ---
@@ -63,7 +64,7 @@ It is **not** for patients interpreting their own test results. Every variant pa
 | Data and sources | Where every fact comes from, its version and its date |
 | Public API docs | Developers can use the same data |
 
-**Later, only if users ask:** saved lists and accounts, side-by-side comparison, population frequency charts, linked publications, more species.
+**Added on 31 December 2026:** the site is no longer limited to variants. Part K lists what comes next, including comparison, population frequency and more species. Saved lists and accounts still wait until users ask.
 
 **Not in v1:** user accounts, uploads of personal genome files, disease prediction, our own machine-learning scores, a mobile app. Leaving out accounts and uploads also means we hold no sensitive personal data.
 
@@ -687,7 +688,8 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 | The database outgrows a small server | Measured: 2.7 GB. A load needs about twice that for a few minutes, because old and new data exist side by side |
 | AlphaFold's files stop loading on our site | They load from a browser (checked on 31 December 2026), but AlphaFold could change that. The page then says so and still works without 3D. If it lasts, host the files ourselves, which CC BY 4.0 allows with credit |
 | Animation makes the site slow | Correct static page first, animation second, speed limits checked automatically |
-| Scope keeps growing | Anything outside section 4 waits until after launch |
+| Scope keeps growing | We add one group of Part K at a time, and each is finished before the next begins. The owner can go live after any of them |
+| Too much content for one person to check | Every page names its sources and the day we compared it. A genetics reader checks the pages before launch |
 
 ## 26. Decisions for the owner
 
@@ -703,3 +705,107 @@ It also reads DNA names, with a gene (`CFTR c.1624G>T`, `BRCA1 c.68_69delAG`, `H
 - We finish and review one phase before starting the next.
 - Claude writes and tests the code and prepares commits. The owner reviews and pushes.
 - Each feature is done when it works on real data, is tested, handles errors, and is documented.
+
+---
+
+# Part K: Beyond variants
+
+**Decided by the owner on 31 December 2026:** we don't go live yet, and we don't limit the site to variants. Codonpath becomes the place to *see* how DNA works. Variants stay its strongest part, because no one else explains them this way.
+
+## 28. What we add, in order
+
+Each group is useful by itself, so we can stop or go live after any of them.
+
+| Group | What visitors get | Why |
+|---|---|---|
+| **G1. Inside DNA** (first part built) | Real shapes in 3D, copying, reading | Beginners need DNA before they need variants |
+| **G2. Play and teach** | Challenges, worksheets, a word list | Brings back students, and gives teachers a reason to share |
+| **G3. DNA workbench** | Small tools that work on any sequence | Daily use by students and laboratories, and many searches lead to such tools |
+| **G4. More evidence** | How common a variant is, comparison, papers | The next questions that people ask about a variant |
+| **G5. Life beyond humans** | The same gene in other animals | Shows evolution with real letters |
+| **G6. Reach** | Other languages, stories, offline use | More people can use what exists |
+
+### G1. Inside DNA
+
+| Feature | State | Data |
+|---|---|---|
+| `/dna`: real DNA, a nucleosome, p53, Taq polymerase and Cas9 in 3D | Built | Protein Data Bank (CC0). Five files, hosted by us |
+| Copying a strand, with a slider | Built | HBB from MANE |
+| A ribosome that reads HBB, with and without the sickle cell letter | Built | HBB from MANE |
+| The DNA strand on variant pages | Built, for swapped letters | Our own data |
+| The strand for lost and added letters | Next | Our own data |
+| From a cell to a letter, in one long zoom: cell, chromosome, spool, helix, pair, atom | Next | Protein Data Bank, our chromosome data |
+| How DNA gets damaged, and how cells repair it | Planned | Needs sources |
+| How genes are switched on and off | Planned | Needs sources |
+| How introns are cut out, on each gene page with its own exons | Planned | Our own data |
+| Real hemoglobin and its sickle form in the sickle cell guide | Planned | Protein Data Bank: 1A3N and 2HBS |
+
+### G2. Play and teach
+
+| Feature | Notes |
+|---|---|
+| Challenges | "Stop this protein with one letter", "Repair this gene", "Find the silent change". The home page's gene already does most of the work |
+| Teacher pack | A worksheet with answers for each guide, made for printing |
+| Word list | Short explanations with a small drawing, linked from every page |
+| Variant of the day | Chosen from variants that experts have reviewed. The same for everyone |
+| More guides | Color blindness, hemophilia, blood types, Huntington's disease (a repeat that grows), Down syndrome (a whole chromosome), genes from the mother only (mitochondria) |
+| Family tree | Pick what the grandparents have and see what the children can inherit |
+
+### G3. DNA workbench
+
+Everything runs in the visitor's browser. **We never receive the sequence**, and the page says so. That keeps our rule of not collecting personal genetic data.
+
+| Tool | What it does |
+|---|---|
+| Translate | DNA to protein in all six reading frames |
+| Turn around | The partner strand, and RNA |
+| Count | Letters, share of G and C, melting temperature |
+| Compare | Two sequences side by side, with the differences marked |
+| Cut | Where well-known enzymes cut |
+| Copy | PCR with two primers, as an animation |
+| Guide finder | Where Cas9 could cut. For learning only |
+
+### G4. More evidence
+
+| Feature | Data | Check first |
+|---|---|---|
+| How common a variant is, in the world and by group | gnomAD | Terms, size, and careful words about groups of people |
+| Compare two variants | Our own data | Nothing |
+| Papers about a variant | PubMed and ClinVar | Terms and limits of use |
+| In which organs a gene is active | GTEx or the Human Protein Atlas | Terms |
+| What a protein works with | Reactome | Terms |
+
+### G5. Life beyond humans
+
+| Feature | Data |
+|---|---|
+| The same protein in chimpanzee, mouse, chicken and fish, letter by letter | Ensembl Compara |
+| Which places never change, and what that tells us about a variant | Same |
+| Genome sizes: a human, an onion, a virus | Needs sources |
+
+### G6. Reach
+
+- **Languages:** Hindi and Bengali first, if the owner agrees. A person who knows both the language and biology must check them.
+- **Stories:** how the double helix was found, how the human genome was read, how sickle cell disease was understood.
+- **Offline:** the guides and `/dna` work in a classroom without internet.
+
+## 29. What we still don't build
+
+- Uploads of personal genome files, diagnosis, or risk scores of our own.
+- A chatbot. It could invent facts, and correct facts are our strongest point.
+- Accounts, until visitors ask for something that needs them.
+
+## 30. Rules for new content
+
+1. Every number has a source that we have read. If we can't check it, we leave it out.
+2. A shape is either measured or predicted, and the page says which.
+3. A simplified drawing says that it is simplified.
+4. Something moves because it explains, and visitors can stop it.
+5. Each new page works on a phone, by keyboard, without motion and without 3D.
+
+## 31. Result of G1, first part (31 December 2026)
+
+- `/dna` has five measured shapes, the copying strand and the ribosome. The menu, the footer, the home page and the Learn page link to it.
+- Both 3D viewers now share their code (`features/structure-viewer/stage.ts` and `use-scene.ts`), and all strand drawings share `features/dna-strand/painter.ts`.
+- We left out how often copying goes wrong and how fast it is, because we could not read a source for the numbers.
+- NCBI's textbook pages block automated reading. We used what the search showed of them, so **a person must still compare those two sources** with the page.

@@ -17,6 +17,7 @@ const PAGES = [
   "/",
   "/explore",
   "/learn",
+  "/dna",
   ...GUIDES.map(({ href }) => href),
   "/data",
   "/about",

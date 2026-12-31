@@ -4,13 +4,13 @@ import { formatDate } from "@/lib/format";
 
 export type GuideSource = { name: string; about: string; href: string };
 
-type Props = { sources: GuideSource[]; checkedOn: string };
+type Props = { sources: GuideSource[]; checkedOn: string; subject?: "guide" | "page" };
 
-export function GuideSources({ sources, checkedOn }: Props) {
+export function GuideSources({ sources, checkedOn, subject = "guide" }: Props) {
   return (
     <Section
       title="Sources"
-      intro={`We last compared this guide with its sources on ${formatDate(checkedOn)}.`}
+      intro={`We last compared this ${subject} with its sources on ${formatDate(checkedOn)}.`}
     >
       <ul className="border-t border-line">
         {sources.map(({ name, about, href }) => (

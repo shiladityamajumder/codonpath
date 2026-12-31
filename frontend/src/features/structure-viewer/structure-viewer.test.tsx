@@ -20,7 +20,7 @@ const { createScene, scene } = vi.hoisted(() => {
   return { scene, createScene: vi.fn() };
 });
 // Mol* needs a graphics card, so these tests check everything around it.
-vi.mock("./scene", () => ({ createScene, NoGraphicsError: class extends Error {} }));
+vi.mock("./scene", () => ({ createScene }));
 
 let comeNear: () => void;
 

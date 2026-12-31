@@ -5,7 +5,7 @@ export function RollingNumber({ children }: { children: string }) {
   return (
     <>
       <span className="sr-only">{children}</span>
-      <span aria-hidden className="inline-flex overflow-clip tabular-nums">
+      <span aria-hidden className="inline-flex overflow-clip whitespace-pre tabular-nums">
         {[...children].map((digit, index) => (
           <span
             key={index}

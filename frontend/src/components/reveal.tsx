@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type HTMLAttributes, type RefObject } from "react";
 
+import { canAnimate } from "@/lib/motion";
+
 type Props = HTMLAttributes<HTMLElement> & {
   as?: "div" | "ul" | "dl";
   /** The children appear one after another, not all together. */
@@ -57,12 +59,4 @@ function show(element: HTMLElement, delay: number) {
   element.style.setProperty("--delay", `${Math.min(delay, MOST_STAGGERED * STAGGER)}ms`);
   element.dataset.reveal = "shown";
   for (const animation of element.getAnimations({ subtree: true })) animation.currentTime = 0;
-}
-
-/** Whether the visitor's browser can show motion, and the visitor wants it. */
-export function canAnimate(): boolean {
-  return (
-    "IntersectionObserver" in window &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
 }

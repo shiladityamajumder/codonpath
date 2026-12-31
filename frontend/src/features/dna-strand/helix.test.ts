@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { firstPair, PAIRS_PER_TURN, pointOn, turnToFace } from "./helix";
+import { firstPair, openness, PAIRS_PER_TURN, pointOn, turnToFace } from "./helix";
 
 describe("pointOn", () => {
   it("turns to the right: the strand on our side goes down from left to right", () => {
@@ -27,8 +27,22 @@ describe("turnToFace", () => {
 
 describe("firstPair", () => {
   it.each([10, 15, 30, 60, 120])("keeps the changed pair in view with %i pairs", (visible) => {
-    const first = firstPair(19, visible);
-    expect(first).toBeGreaterThanOrEqual(0);
+    const first = firstPair(19, visible, 92);
+    expect(19 - first).toBeGreaterThanOrEqual(0);
     expect(19 - first).toBeLessThan(visible);
+  });
+
+  it("puts a short piece in the middle, and never runs past the end of a longer one", () => {
+    expect(firstPair(10, 31, 21)).toBe(-5);
+    expect(firstPair(20, 15, 21)).toBe(6);
+  });
+});
+
+describe("openness", () => {
+  it("opens the pairs one after another, and keeps those ahead closed", () => {
+    const opened = Array.from({ length: 20 }, (_, pair) => openness(pair, 10));
+    expect(opened.slice(0, 5)).toEqual([1, 1, 1, 1, 1]);
+    expect(opened.slice(10)).toEqual(Array(10).fill(0));
+    expect([...opened].sort((a, b) => b - a)).toEqual(opened);
   });
 });
